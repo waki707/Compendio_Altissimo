@@ -21,7 +21,6 @@
     --c-aethelflaed:#7e8c54;
     --c-nephile:#ffee8c;
     --c-thireon:#b8793a;
-    --c-mila:#4a8f8f;
   }
   *{box-sizing:border-box;}
   body{
@@ -338,7 +337,7 @@
 <body>
 
 <header>
-  <div class="eyebrow">Compêndio Tático · Nível 6</div>
+  <div class="eyebrow">Compêndio Tático · Nível 7</div>
   <h1>Compêndio de Combate Altíssimo</h1>
   <p>Ficha online interativa de cada personagem — use durante a sessão pra acompanhar PV, recursos, condições e ações disponíveis, sem se perder entre as várias possibilidades de cada turno.</p>
 </header>
@@ -351,7 +350,7 @@
 
 </div>
 
-<footer>Nível 6 · Proficiência +3 · monta lentamente conforme o grupo evolui</footer>
+<footer>Nível 7 · Proficiência +3</footer>
 
 <script>
 const M = (t,a,d)=>`<span class="spell-meta"><span><b>Tempo de conjuração</b> ${t}</span><span><b>Alcance</b> ${a}</span><span><b>Duração</b> ${d.replace(/^(conc\.,?\s*|concentração,?\s*)/i,'')}</span>${/conc\.|concentraç/i.test(d) ? '<span><b>Concentração</b> Sim</span>' : ''}</span>`;
@@ -383,8 +382,8 @@ const CONDITIONS = ['Caído','Amedrontado','Envenenado','Paralisado','Concentra�
 
 const chars = [
 {
-  id:'berrian', accent:'var(--c-berrian)', name:'Berrian Liadon', subtitle:'Guardião (Senhor das Feras) 6 · Elfo Silvestre',
-  ac:16, hp:52, speed:'13,5m · escalada 13,5m · natação 13,5m', initValue:4, initFormula:'Destreza',
+  id:'berrian', accent:'var(--c-berrian)', name:'Berrian Liadon', subtitle:'Guardião (Senhor das Feras) 7 · Elfo Silvestre',
+  ac:16, hp:60, speed:'13,5m · escalada 13,5m · natação 13,5m', initValue:4, initFormula:'Destreza',
   abilities:[['FOR',10,'+0'],['DES',18,'+4'],['CON',14,'+2'],['INT',8,'-1'],['SAB',16,'+3'],['CAR',8,'-1']],
   saves:'Destreza +7, Força +3',
   classe:'Guardião Senhor das Feras',
@@ -401,7 +400,8 @@ const chars = [
     ['A Fera em Combate','Ela age no seu turno, pode se mover e usar a própria Reação. A única ação que faz sozinha é Esquivar. Para qualquer outra ação, você gasta sua ação bônus.'],
     ['Golpe da Fera','Você pode sacrificar um dos seus ataques da ação Atacar para ordenar o Golpe da Fera. Se você estiver incapacitado, ela age sozinha e não fica presa a Esquivar.'],
     ['Se a Fera Morrer','Na última hora, você pode usar uma ação Usar Magia, gastar um espaço de magia e tocá-la. Ela volta em 1 minuto com todos os PV.'],
-    ['Fera Nova (descanso longo)','A cada descanso longo você pode invocar uma fera diferente, com outro bloco e outra aparência. A antiga desaparece.']
+    ['Fera Nova (descanso longo)','A cada descanso longo você pode invocar uma fera diferente, com outro bloco e outra aparência. A antiga desaparece.'],
+    ['Treinamento Excepcional (7º)','Quando usa uma ação bônus para comandar a Fera Primal a realizar uma ação, você também pode comandá-la a realizar uma ação bônus: Disparada, Desengajar, Esquivar ou Ajudar. Além disso, quando a fera acerta um ataque e causa dano, você pode escolher que esse dano seja Energético em vez do tipo normal.']
   ],
   raceTraits:[
     ['Visão no Escuro','Enxerga na penumbra a até 18 m como se fosse luz plena e na escuridão como se fosse penumbra.'],
@@ -418,7 +418,7 @@ const chars = [
     ['Golpe da Fera (comando)', 6, '1d8+5 contundente. Substitui um ataque da ação Atacar para comandar a fera. Se ela se mover pelo menos 6 m em linha reta em direção ao alvo antes do acerto, causa +1d6 contundente e o alvo Grande ou menor fica Caído.']
   ],
   bonus:['Marca do Predador (3x)','Saraivada de Espinhos','Arma Mágica','Golpe de Zephyr','Palavra Curativa (1x)','Comandar a fera (qualquer ação além de Esquivar)'],
-  resources:[{key:'marca', label:'Marca do Predador', max:3, reset:'long'}, {key:'lvl1', label:'1º Círculo', max:4, reset:'long'}, {key:'lvl2', label:'2º Círculo', max:2, reset:'long'}],
+  resources:[{key:'marca', label:'Marca do Predador', max:3, reset:'long'}, {key:'lvl1', label:'1º Círculo', max:4, reset:'long'}, {key:'lvl2', label:'2º Círculo', max:3, reset:'long'}],
   spells:[
     {group:'Magias sempre aprendidas', items:[
       ['Marca do Predador','ação bônus · conc.',M('ação bônus','27 m','conc., até 1h')+'Marca uma criatura visível como presa: todo ataque seu que acertar ela causa +1d6 de dano Energético extra. Vantagem em Percepção ou Sobrevivência pra rastreá-la. Se o alvo morrer antes do fim da magia, pode transferir a marca pra outro alvo com uma ação bônus.'],
@@ -432,7 +432,8 @@ const chars = [
       ['Arma Mágica','ação bônus',M('ação bônus','toque','1 hora')+'A arma tocada vira mágica e recebe +1 nas jogadas de ataque e de dano.'],
       ['Auxílio','ação',M('ação','9 m','8 horas')+'Até 3 criaturas à sua escolha ganham +5 nos PV máximos e nos PV atuais enquanto durar a magia.'],
       ['Falar com Animais','ação ou ritual',M('ação ou ritual','pessoal','10 minutos')+'Permite comunicação com bestas por 10 minutos; elas entendem você e podem compartilhar informações da região.'],
-      ['Golpe de Zephyr','ação bônus · conc.',M('ação bônus','pessoal','conc., até 1 min')+'Você se move como o vento: até o fim da magia, seu movimento não provoca ataques de oportunidade. Uma vez até o fim da magia, você pode se dar vantagem numa jogada de ataque com arma no seu turno; se o ataque acertar, causa +1d8 de dano Energético extra. Acertando ou errando, seu deslocamento aumenta em 9m até o final desse turno.']
+      ['Golpe de Zephyr','ação bônus · conc.',M('ação bônus','pessoal','conc., até 1 min')+'Você se move como o vento: até o fim da magia, seu movimento não provoca ataques de oportunidade. Uma vez até o fim da magia, você pode se dar vantagem numa jogada de ataque com arma no seu turno; se o ataque acertar, causa +1d8 de dano Energético extra. Acertando ou errando, seu deslocamento aumenta em 9m até o final desse turno.'],
+      ['Localizar Objeto','ação · conc.',M('ação','pessoal (até 300 m)','conc., até 10 min')+'Descreva ou nomeie um objeto familiar. Você sente a direção de sua localização se estiver a até 300 m; se estiver em movimento, você sabe a direção do movimento. Pode localizar um objeto específico que tenha visto de perto (até 9 m) ao menos uma vez, ou o objeto mais próximo de um tipo específico, como uma peça de roupa, joia, móvel, ferramenta ou arma. A magia não localiza o objeto se qualquer espessura de chumbo bloquear um caminho direto entre você e ele.']
     ]},
     {group:'Truques', items:[
       ['Arte Druídica','ação',M('ação','9 m','instantânea')+'Cria efeitos sensoriais menores (faíscas, símbolos, cheiros) — utilidade, não combate.'],
@@ -448,23 +449,25 @@ const chars = [
     traits:[['Vínculo Primal','Adicione seu Bônus de Proficiência a qualquer teste de atributo ou salvaguarda que a fera realizar.']],
     actions:[['Golpe da Fera','<i>Jogada de Ataque Corpo a Corpo:</i> +6, alcance 1,5 m. <i>Dano:</i> 1d8 + 5 de dano Contundente. Se a fera se moveu pelo menos 6 metros em direção ao alvo antes do acerto, o alvo sofre 1d6 pontos de dano adicional do mesmo tipo e tem a condição Caído se for uma criatura Grande ou menor.']]
   },
-  tactic:'Abre o combate usando Marca do Predador (ação bônus) no alvo mais perigoso. Com Ataque Extra, ataca duas vezes por ação. A ação bônus pode ser usada para Saraivada de Espinhos, Arma Mágica ou para comandar a fera, conforme a situação e as maestrias realmente escolhidas. De longe, o Arco Curto causa 1d6+7, e Saraivada de Espinhos entra logo após o acerto. A fera age no seu turno: Esquivar é de graça, qualquer outra ação custa a ação bônus, e você pode sacrificar um ataque da ação Atacar pra ordenar o Golpe da Fera (+6, 1d8+5; se ela correr 6m antes, +1d6 e Caído). Aparar (reação) soma +3 na CA contra corpo a corpo até o próximo turno.'
+  tactic:'Abre o combate usando Marca do Predador (ação bônus) no alvo mais perigoso. Com Ataque Extra, ataca duas vezes por ação. A ação bônus pode ser usada para Saraivada de Espinhos, Arma Mágica ou para comandar a fera, conforme a situação e as maestrias realmente escolhidas. De longe, o Arco Curto causa 1d6+7, e Saraivada de Espinhos entra logo após o acerto. A fera age no seu turno: Esquivar é de graça, qualquer outra ação custa a ação bônus; no nível 7, ao comandá-la a realizar uma ação, você também pode dar uma ação bônus de Disparada, Desengajar, Esquivar ou Ajudar, e pode escolher dano Energético nos acertos da fera. Você pode sacrificar um ataque da ação Atacar pra ordenar o Golpe da Fera (+6, 1d8+5; se ela correr 6m antes, +1d6 e Caído). Aparar (reação) soma +3 na CA contra corpo a corpo até o próximo turno.'
 },
 {
-  id:'matthyas', accent:'var(--c-matthyas)', name:'Matthyas Bisnerk', subtitle:'Ladino (Assassino) 6 · Humano',
-  ac:15, hp:45, speed:'12m (Velocista)', initValue:7, initFormula:'Destreza, proficiência por Alerta',
+  id:'matthyas', accent:'var(--c-matthyas)', name:'Matthyas Bisnerk', subtitle:'Ladino (Assassino) 7 · Humano',
+  ac:15, hp:52, speed:'12m (Velocista)', initValue:7, initFormula:'Destreza, proficiência por Alerta',
   abilities:[['FOR',10,'+0'],['DES',18,'+4'],['CON',15,'+2'],['INT',8,'-1'],['SAB',13,'+1'],['CAR',12,'+1']],
   saves:'Destreza +7, Inteligência +2',
   classe:'Ladino Assassino',
   classTraits:[
-    ['Ataque Furtivo ','+3d6 de dano uma vez por turno, ao acertar com uma arma de Acuidade ou à Distância, com Vantagem na jogada de ataque ou quando um inimigo do alvo estiver a até 1,5 m dele e você não tiver Desvantagem.'],
+    ['Ataque Furtivo ','+4d6 de dano uma vez por turno, ao acertar com uma arma de Acuidade ou à Distância, com Vantagem na jogada de ataque ou quando um inimigo do alvo estiver a até 1,5 m dele e você não tiver Desvantagem.'],
     ['Especialista (Expertise)','Proficiência dobrada em Furtividade e Prestidigitação.'],
     ['Maestria em Armas','Cada tipo de arma possui uma maestria: uma habilidade especial que representa técnicas e exercícios próprios daquela arma. Você pode escolher maestrias para dois tipos de armas e trocar uma escolha ao terminar um descanso longo.'],
     ['Ação Ardilosa','Ação bônus para Correr, Desengajar ou Esconder-se.'],
     ['Mira Firme','Ação bônus: vantagem na próxima jogada de ataque no turno atual — só se não tiver se movido neste turno. Após usar, Deslocamento vira 0 até o fim do turno.'],
     ['Golpe Astuto ','Ao causar Ataque Furtivo, pode sacrificar 1d6 do dano para um efeito: Envenenar (salvaguarda de Constituição CD 15; se falhar, Envenenado por 1 minuto, repetindo a salvaguarda ao fim de cada turno; exige Kit de Veneno consigo) · Retirada (imediatamente após o ataque, move até metade do Deslocamento sem provocar Ataques de Oportunidade) · Tropeço (alvo Grande ou menor faz salvaguarda de Destreza CD 15 ou fica Caído).'],
     ['Esquiva Sobrenatural','Reação, quando um atacante que ele consegue ver acerta um golpe nele: reduz o dano daquele ataque pela metade.'],
-    ['Assassinar ','Você tem Vantagem nas jogadas de Iniciativa. Durante a primeira rodada de cada combate, tem Vantagem nos ataques contra qualquer criatura que ainda não tenha realizado seu turno. Se seu Ataque Furtivo atingir qualquer alvo nessa rodada, o alvo sofre dano adicional do tipo da arma igual ao seu nível de Ladino (+6).'],
+    ['Evasão','Quando for submetido a um efeito que permita salvaguarda de Destreza para sofrer metade do dano, não sofre dano se passar e sofre apenas metade se falhar.'],
+    ['Talento Confiável','Sempre que fizer um teste de atributo que permita adicionar seu bônus de proficiência, trate qualquer resultado 9 ou menor no d20 como 10.'],
+    ['Assassinar ','Você tem Vantagem nas jogadas de Iniciativa. Durante a primeira rodada de cada combate, tem Vantagem nos ataques contra qualquer criatura que ainda não tenha realizado seu turno. Se seu Ataque Furtivo atingir qualquer alvo nessa rodada, o alvo sofre dano adicional do tipo da arma igual ao seu nível de Ladino (+7).'],
     ['Talento: Velocista','Aumenta a Destreza em 1 e o deslocamento em 3m. Correr em terreno difícil não custa deslocamento extra. Ataques de Oportunidade contra ele têm desvantagem.'],
     ['Mão Gélida (item narrativo)','Sua mão esquerda foi substituída por uma mão de gelo. O bônus de dano não está aplicado aos ataques listados.'],
     ['Livro do Deus Ladino (item narrativo)','Quando Matthyas usa a ação bônus para se Esconder, recebe +6 m de deslocamento no próximo turno.']
@@ -478,24 +481,25 @@ const chars = [
     ['Sortudo','Pontos de Sorte = bônus de proficiência, restaurados em Descanso Longo. Gasta 1 ponto pra ter vantagem numa jogada de d20 sua, ou pra impor desvantagem na jogada de ataque de uma criatura contra ele.']
   ],
   actions:[
-    ['Rapieira', 7, '1d8+4 perfurante. Se Ataque Furtivo se aplicar, causa +3d6. Maestria — Vex: ao acertar uma criatura, você tem Vantagem na próxima jogada de ataque contra ela antes do fim do seu próximo turno.'],
-    ['Espada curta', 7, '1d6+4 perfurante. Se Ataque Furtivo se aplicar, causa +3d6. Maestria — Vex: ao acertar uma criatura, você tem Vantagem na próxima jogada de ataque contra ela antes do fim do seu próximo turno.'],
-    ['Besta de mão', 7, '1d6+4 perfurante, alcance 9m/36m. Se Ataque Furtivo se aplicar, causa +3d6. Ataques além de 9m têm Desvantagem. Maestria — Vex: ao acertar uma criatura, você tem Vantagem na próxima jogada de ataque contra ela antes do fim do seu próximo turno.'],
-    ['Adaga', 7, '1d4+4 perfurante, alcance de arremesso 6m/18m. Se Ataque Furtivo se aplicar, causa +3d6. Maestria — Nick: permite incluir o ataque extra da propriedade Leve na ação Atacar, em vez de usar uma Ação Bônus.'],
-    ['Cimitarra', 7, '1d6+4 cortante. Se Ataque Furtivo se aplicar, causa +3d6. Maestria — Nick: permite incluir o ataque extra da propriedade Leve na ação Atacar, em vez de usar uma Ação Bônus.']
+    ['Rapieira', 7, '1d8+4 perfurante. Se Ataque Furtivo se aplicar, causa +4d6. Maestria — Vex: ao acertar uma criatura, você tem Vantagem na próxima jogada de ataque contra ela antes do fim do seu próximo turno.'],
+    ['Espada curta', 7, '1d6+4 perfurante. Se Ataque Furtivo se aplicar, causa +4d6. Maestria — Vex: ao acertar uma criatura, você tem Vantagem na próxima jogada de ataque contra ela antes do fim do seu próximo turno.'],
+    ['Besta de mão', 7, '1d6+4 perfurante, alcance 9m/36m. Se Ataque Furtivo se aplicar, causa +4d6. Ataques além de 9m têm Desvantagem. Maestria — Vex: ao acertar uma criatura, você tem Vantagem na próxima jogada de ataque contra ela antes do fim do seu próximo turno.'],
+    ['Adaga', 7, '1d4+4 perfurante, alcance de arremesso 6m/18m. Se Ataque Furtivo se aplicar, causa +4d6. Maestria — Nick: permite incluir o ataque extra da propriedade Leve na ação Atacar, em vez de usar uma Ação Bônus.'],
+    ['Cimitarra', 7, '1d6+4 cortante. Se Ataque Furtivo se aplicar, causa +4d6. Maestria — Nick: permite incluir o ataque extra da propriedade Leve na ação Atacar, em vez de usar uma Ação Bônus.']
   ],
   bonus:['Ação Ardilosa (Correr / Desengajar / Esconder-se)', 'Mira Firme (vantagem no próximo ataque, só se não se moveu)'],
   resources:[{key:'sortudo', label:'Sortudo', max:3, reset:'long'}, {key:'inspiracao', label:'Inspiração Heroica', max:1, reset:'long'}, {key:'sneak', label:'Ataque Furtivo', max:1, reset:'turn'}],
-  tactic:'Abre o combate buscando Vantagem na Iniciativa. Na primeira rodada, Assassinar concede Vantagem contra criaturas que ainda não tiveram turno; se o Ataque Furtivo acertar nessa rodada, acrescenta +6 de dano do tipo da arma, além do Ataque Furtivo. Em turnos parado (sem se mover), usa Mira Firme pra garantir vantagem no ataque. Golpe Astuto entra quando vale a pena trocar dano bruto por controle (Envenenar/Tropeço) ou reposicionamento seguro (Retirada). Daí em diante, segue o mesmo padrão da Surina: se estiver perto do alvo ou com um aliado adjacente a ele, usa isso pra manter o furtivo ativo; senão, prioriza se esconder de novo antes de atacar. Evita ficar parado perto do inimigo — ataca e desengaja (Ação Ardilosa) sempre que possível.'
+  tactic:'Abre o combate buscando Vantagem na Iniciativa. Na primeira rodada, Assassinar concede Vantagem contra criaturas que ainda não tiveram turno; se o Ataque Furtivo acertar nessa rodada, acrescenta +7 de dano do tipo da arma, além do Ataque Furtivo. Em turnos parado (sem se mover), usa Mira Firme pra garantir vantagem no ataque. Golpe Astuto entra quando vale a pena trocar dano bruto por controle (Envenenar/Tropeço) ou reposicionamento seguro (Retirada). Daí em diante, segue o mesmo padrão da Surina: se estiver perto do alvo ou com um aliado adjacente a ele, usa isso pra manter o furtivo ativo; senão, prioriza se esconder de novo antes de atacar. Evita ficar parado perto do inimigo — ataca e desengaja (Ação Ardilosa) sempre que possível.'
 },
 {
-  id:'surina', accent:'var(--c-surina)', name:'Surina Narghat', subtitle:'Ladina (Assaltante) 6 · Draconato Vermelho',
-  ac:13, hp:33, speed:'12m (Mobile)', initValue:2, initFormula:'Destreza',
+  id:'surina', accent:'var(--c-surina)', name:'Surina Narghat', subtitle:'Ladina (Assaltante) 7 · Draconato Vermelho',
+  ac:13, hp:38, speed:'12m (Mobile)', initValue:2, initFormula:'Destreza',
   abilities:[['FOR',9,'-1'],['DES',15,'+2'],['CON',10,'+0'],['INT',11,'+0'],['SAB',14,'+2'],['CAR',14,'+2']],
   saves:'Destreza +5, Inteligência +3',
   classe:'Ladina Assaltante',
   classTraits:[
-    ['Ataque Furtivo','+3d6 de dano uma vez por turno, com vantagem ou aliado adjacente ao alvo.'],
+    ['Ataque Furtivo','+4d6 de dano uma vez por turno, com vantagem ou aliado adjacente ao alvo.'],
+    ['Evasão','Quando for submetida a um efeito que permita salvaguarda de Destreza para sofrer metade do dano, não sofre dano se passar e sofre apenas metade se falhar.'],
     ['Esquiva Sobrenatural','Reação, quando um atacante que ela consegue ver acerta um golpe nela: reduz o dano daquele ataque pela metade.'],
     ['Perícia (Expertise)','Duas perícias com o dobro do bônus de proficiência — confirme quais.'],
     ['Ação Ardilosa','Ação bônus para Disparada, Desengajar ou Esconder-se.'],
@@ -507,26 +511,26 @@ const chars = [
     ['Ancestralidade Dracônica (Vermelho)','Resistência a dano de fogo. (O sopro de fogo em si está listado nas Ações, já que é usável em combate.)']
   ],
   actions:[
-    ['Rapieira', 5, '1d8+2 perfurante (+3d6 se furtivo se aplicar).'],
-    ['Espada curta', 5, '1d6+2 perfurante.'],
-    ['Adaga', 5, '1d4+2 perfurante, arremessável 6m/18m.'],
-    ['Sopro de Fogo (recarga)', null, 'CD 11 Destreza, 2d6 fogo em cone de 4,5m — ótimo contra grupos, guarde pra quando valer a pena.']
+    ['Rapieira', 5, '1d8+2 perfurante (+4d6 se Ataque Furtivo se aplicar).'],
+    ['Espada curta', 5, '1d6+2 perfurante (+4d6 se Ataque Furtivo se aplicar).'],
+    ['Adaga', 5, '1d4+2 perfurante, arremessável 6m/18m (+4d6 se Ataque Furtivo se aplicar).'],
+    ['Sopro de Fogo (recarga)', null, 'CD 11 Destreza, 3d6 fogo em cone de 4,5m — ótimo contra grupos, guarde pra quando valer a pena.']
   ],
   bonus:['Ação Ardilosa / Mãos Rápidas'],
   resources:[{key:'sneak', label:'Ataque Furtivo disponível (este turno)', max:1, reset:'turn'},{key:'breath', label:'Sopro de Fogo', max:1, reset:'short'}],
-  tactic:'Chega perto, bate, desengaja — hit-and-run. Com CA e PV mais baixos do grupo, evite deixá-la trocando golpe direto com um inimigo forte. O sopro de fogo é ótimo como abertura contra 2+ inimigos agrupados, mas só recarrega num descanso, então use com critério.'
+  tactic:'No nível 7, ganha Evasão e Ataque Furtivo 4d6; os PV passam a 38 usando a média de 5 PV por nível de Ladina (CON +0). Chega perto, bate, desengaja — hit-and-run. Com CA e PV mais baixos do grupo, evite deixá-la trocando golpe direto com um inimigo forte. O sopro de fogo é ótimo como abertura contra 2+ inimigos agrupados, mas só recarrega num descanso, então use com critério.'
 },
 {
-  id:'aethelflaed', accent:'var(--c-aethelflaed)', name:'Æthelflæd Blackwood', subtitle:'Druida (Círculo da Lua) 6 · Meio-elfa',
-  ac:14, hp:45, speed:'9m', initValue:1, initFormula:'Destreza',
+  id:'aethelflaed', accent:'var(--c-aethelflaed)', name:'Æthelflæd Blackwood', subtitle:'Druida (Círculo da Lua) 7 · Meio-elfa',
+  ac:14, hp:52, speed:'9m', initValue:1, initFormula:'Destreza',
   abilities:[['FOR',10,'+0'],['DES',13,'+1'],['CON',15,'+2'],['INT',12,'+1'],['SAB',18,'+4'],['CAR',10,'+0']],
   saves:'Inteligência +4, Sabedoria +7',
   classe:'Druida Círculo da Lua',
   classTraits:[
-    ['Conjuração','Pode preparar até 9 magias por vez (nível + Sabedoria). O repertório dela tem 17 magias entre 1º, 2º e 3º círculo — escolha 9 pra ter preparadas a cada descanso longo. 4 espaços de 1º círculo, 3 de 2º, 3 de 3º. CD 15, ataque de magia +7.'],
+    ['Conjuração','Conhece 3 truques. Pode preparar até 11 magias por vez (nível de druida 7 + modificador de Sabedoria +4), escolhidas entre os níveis para os quais possui espaços. Mantém o repertório atual de 17 magias de 1º a 3º círculo; nenhuma magia foi adicionada ou substituída. Espaços: 4 de 1º círculo, 3 de 2º, 3 de 3º e 1 de 4º. CD 15, ataque de magia +7.'],
     ['Ataque Primordial','Seus ataques na forma de besta contam como mágicos para ultrapassar resistência e imunidade a ataques e danos não-mágicos.'],
     ['Forma Selvagem de Combate','Transforma como ação bônus (em vez de ação). Enquanto transformada, pode gastar um espaço de magia como ação bônus pra curar 1d8 PV por círculo do espaço.'],
-    ['Formas Circulares','A partir do 2º nível, pode virar besta de ND até 1 (não só 1/4), sem voar nem nadar ainda. No 6º nível o limite de ND sobe (nível ÷ 3), nadar libera no 4º nível e voar só no 8º.']
+    ['Formas Circulares','Pode se transformar em bestas de ND até 2 (nível de druida ÷ 3, arredondado para baixo). Pode escolher bestas com deslocamento de natação; formas com deslocamento de voo só ficam disponíveis no 8º nível. Cada uso de Forma Selvagem dura até 3 horas no nível 7.']
   ],
   raceTraits:[
     ['Visão no Escuro','Enxerga na penumbra a até 18 m como se fosse luz plena e na escuridão como se fosse penumbra.'],
@@ -538,7 +542,7 @@ const chars = [
     ['Arco longo', 4, '1d8+1 perfurante, alcance 45/180m.']
   ],
   bonus:['Transformar-se em Forma Selvagem (ação bônus)'],
-  resources:[{key:'lvl1', label:'1º Círculo', max:4, reset:'long'},{key:'lvl2', label:'2º Círculo', max:3, reset:'long'},{key:'lvl3', label:'3º Círculo', max:3, reset:'long'},{key:'wildshape', label:'Forma Selvagem', max:2, reset:'short'}],
+  resources:[{key:'lvl1', label:'1º Círculo', max:4, reset:'long'},{key:'lvl2', label:'2º Círculo', max:3, reset:'long'},{key:'lvl3', label:'3º Círculo', max:3, reset:'long'},{key:'lvl4', label:'4º Círculo', max:1, reset:'long'},{key:'wildshape', label:'Forma Selvagem', max:2, reset:'short'}],
   wildShapes:[
     {"name": "Lobo Atroz", "nd": "1", "env": "Fera Grande", "ac": 14, "hp": 22, "hpDice": "3d10+6", "speed": "15m", "str": ["17", "+3"], "dex": ["15", "+2"], "con": ["15", "+2"], "actions": [{"name": "Mordida", "bonus": 5, "dmg": "8 (1d10+3) perfurante. Se o alvo for Grande ou menor, fica caído."}], "traits": [{"name": "Táticas de Grupo", "desc": "Vantagem em uma jogada de ataque contra uma criatura se ao menos um aliado do lobo, sem estar incapacitado, estiver a até 1,5m dela."}, {"name": "Perícias e sentidos", "desc": "Furtividade +4, Percepção +5. Percepção passiva 15, visão no escuro 18m."}]},
     {"name": "Urso Pardo", "nd": "1", "env": "Fera Grande", "ac": 11, "hp": 22, "hpDice": "3d10+6", "speed": "12m, escalada 9m", "str": ["17", "+3"], "dex": ["12", "+1"], "con": ["15", "+2"], "actions": [{"name": "Ataques Múltiplos", "bonus":null, "dmg": "Um ataque de Mordida e um de Garra."}, {"name": "Mordida", "bonus": 5, "dmg": "7 (1d8+3) perfurante."}, {"name": "Garra", "bonus": 5, "dmg": "5 (1d4+3) cortante. Se o alvo for Grande ou menor, fica caído."}], "traits": [{"name": "Perícias e sentidos", "desc": "Percepção +3. Percepção passiva 13, visão no escuro 18m."}]},
@@ -582,29 +586,30 @@ const chars = [
   tactic:'Com Bordão Místico ativo, luta corpo a corpo usando Sabedoria; Convocar Relâmpagos é ótima contra grupos espalhados (dano repetido a cada turno, sem gastar espaço de novo); Muralha de Vento pode bloquear arqueiros e voadores pequenos, ou cobrir uma retirada; Dissipar Magia resolve um efeito mágico perigoso num aliado ou inimigo; Emaranhar/Onda Trovejante também são boas contra grupos. Conjurar Animais soma corpos extras na linha de frente antes de um combate difícil. Quando o combate pedir uma linha de frente extra, escolhe a forma selvagem mais adequada à situação: Lobo Terrível ou Hiena pra dano/controle, Urso Marrom pro maior dano bruto, Aranha Gigante pra imobilizar à distância, Macaco pra escalar e alternar corpo a corpo/distância, Cavalo de Guerra pra mobilidade extrema.'
 },
 {
-  id:'nephile', accent:'var(--c-nephile)', name:'Nephile Corven', subtitle:'Clériga (Domínio da Vida) 6 · Meio-elfa',
-  ac:15, hp:39, speed:'9m', initValue:2, initFormula:'Destreza',
+  id:'nephile', accent:'var(--c-nephile)', name:'Nephile Corven', subtitle:'Clériga (Domínio da Vida) 7 · Meio-elfa',
+  ac:15, hp:45, speed:'9m', initValue:2, initFormula:'Destreza',
   abilities:[['FOR',9,'-1'],['DES',14,'+2'],['CON',12,'+1'],['INT',11,'+0'],['SAB',16,'+3'],['CAR',15,'+2']],
   saves:'Sabedoria +6, Carisma +5',
   classe:'Clériga Domínio da Vida',
   classTraits:[
-    ['Conjuração','<br>• <span class="hl">CD das magias</span> = 14<br>• <span class="hl">Modificador de ataque mágico</span> = +6<br>• 9 magias preparadas e 4 truques<br>• Magias com a propriedade Ritual podem ser conjuradas como ritual, sem gastar espaços de magia; a conjuração demora 10 minutos adicionais<br>• A lista de magias preparadas pode ser <span class="hl">redefinida a cada descanso longo</span><br>• Você possui 6 magias sempre aprendidas do seu domínio'],
+    ['Conjuração','<br>• <span class="hl">CD das magias</span> = 14<br>• <span class="hl">Modificador de ataque mágico</span> = +6<br>• 10 magias preparadas e 4 truques<br>• Magias com a propriedade Ritual podem ser conjuradas como ritual, sem gastar espaços de magia; a conjuração demora 10 minutos adicionais<br>• A lista de magias preparadas pode ser <span class="hl">redefinida a cada descanso longo</span><br>• Você possui 8 magias sempre preparadas do seu domínio'],
     ['Discípula da Vida','Magias de cura que restauram PV curam uma quantidade extra igual a 2 + o nível da magia (do espaço usado). Ex: magia de 1º círculo cura +3 a mais; de 2º círculo, +4 a mais.'],
     ['Curandeira Abençoada','Quando conjura uma magia de 1º círculo ou superior que restaura PV de outra criatura, Nephile recupera PV para si mesma em quantidade igual a 2 + o círculo do espaço de magia usado. Esse bônus cura Nephile, não aumenta a cura recebida pelo alvo.'],
-    ['Canalizar Divindade: Preservar Vida','Você pode usar Canalizar Divindade para distribuir até 30 PV (5 × nível de clériga) entre criaturas a até 9 m, sem ultrapassar metade dos PV máximos de cada uma. Nephile tem 2 usos de Canalizar Divindade, recuperados ao terminar um descanso curto ou longo.'],
-    ['Canalizar Divindade: Destruir Mortos-Vivos','A partir do 5º nível, ao usar a versão de Expulsar Mortos-Vivos: mortos-vivos de ND 1/2 ou menos que falharem no TR de Sabedoria são destruídos automaticamente, em vez de só ficarem amedrontados.']
+    ['Canalizar Divindade: Preservar Vida','Você pode usar Canalizar Divindade para distribuir até 35 PV (5 × nível de clériga) entre criaturas a até 9 m, sem ultrapassar metade dos PV máximos de cada uma. Nephile tem 2 usos de Canalizar Divindade, recuperados ao terminar um descanso curto ou longo.'],
+    ['Canalizar Divindade: Destruir Mortos-Vivos','A partir do 5º nível, ao usar a versão de Expulsar Mortos-Vivos: mortos-vivos de ND 1/2 ou menos que falharem no TR de Sabedoria são destruídos automaticamente, em vez de só ficarem amedrontados.'],
+    ['Magias do Domínio da Vida — 4º círculo','Proteção contra a Morte e Guardião da Fé ficam sempre preparadas e não contam no limite de magias preparadas.']
   ],
   raceTraits:[
     ['Visão no Escuro','Enxerga na penumbra a até 18 m como se fosse luz plena e na escuridão como se fosse penumbra.'],
     ['Ancestral Feérico','Vantagem em testes de resistência contra ficar encantado. Imune a ser posto pra dormir por magia.'],
-    ['Versatilidade de Perícia','Proficiência em duas perícias à escolha — confirme quais.']
+    ['Versatilidade de Perícia','Possui a característica racial Versatilidade de Perícia.']
   ],
   actions:[
     ['Martelo de guerra', -1, '1d8-1 contundente. Clériga não tem proficiência com armas marciais (só simples), então o ataque não soma o bônus de proficiência — só o modificador de Força.'],
     ['Besta leve', 5, '1d8+2 perfurante, alcance 24m/96m. Tem a propriedade Duas Mãos — precisa das duas mãos livres pra atirar, então não dá pra usar junto com o escudo.']
   ],
   bonus:['Arma Espiritual','Escudo da Fé'],
-  resources:[{key:'lvl1', label:'1º Círculo', max:4, reset:'long'},{key:'lvl2', label:'2º Círculo', max:3, reset:'long'},{key:'lvl3', label:'3º Círculo', max:3, reset:'long'},{key:'channel', label:'Canalizar Divindade', max:2, reset:'short'}],
+  resources:[{key:'lvl1', label:'1º Círculo', max:4, reset:'long'},{key:'lvl2', label:'2º Círculo', max:3, reset:'long'},{key:'lvl3', label:'3º Círculo', max:3, reset:'long'},{key:'lvl4', label:'4º Círculo', max:1, reset:'long'},{key:'channel', label:'Canalizar Divindade', max:2, reset:'short'}],
   spells:[
     {group:'Truques', items:[
       ['Chama Sagrada','ação · alcance 18m',M('ação','18 m','instantânea')+'O alvo faz um teste de resistência de Destreza; sofre 1d8 de dano radiante se falhar. A cobertura normal não ajuda o alvo a evitar esta magia.'],
@@ -635,20 +640,21 @@ const chars = [
       ['Zona da Verdade','ação',M('ação','18 m','10 minutos')+'Cria uma esfera de 4,5 m de raio. Criaturas que falharem no TR de Carisma não conseguem mentir deliberadamente na área; você sabe quem passou ou falhou.']
     ]}
   ],
-  tactic:'Fica atrás da linha de frente, ou entra no meio do combate se conjurar Espíritos Guardiões (ação normal) — a emanação de 4,5m causa dano contínuo em quem passar perto ou começar o turno ali, então vale a pena ela se aproximar depois de conjurar. Guarda o Preservar Vida (até 30 PV pra distribuir) pra depois de uma rodada ruim, não gasta cedo com dano pequeno. Prefere Raio Guiador ou Infligir Ferimentos como dano — besta leve e martelo de guerra têm limitações (a besta não pode ser usada junto com o escudo, e o martelo não tem proficiência). Revivificar é a rede de segurança se alguém cair — vale lembrar que precisa dos diamantes.'
+  tactic:'Fica atrás da linha de frente, ou entra no meio do combate se conjurar Espíritos Guardiões (ação normal) — a emanação de 4,5m causa dano contínuo em quem passar perto ou começar o turno ali, então vale a pena ela se aproximar depois de conjurar. Guarda o Preservar Vida (até 35 PV pra distribuir) pra depois de uma rodada ruim, não gasta cedo com dano pequeno. Prefere Raio Guiador ou Infligir Ferimentos como dano — besta leve e martelo de guerra têm limitações (a besta não pode ser usada junto com o escudo, e o martelo não tem proficiência). Revivificar é a rede de segurança se alguém cair — vale lembrar que precisa dos diamantes.'
 },
 {
-  id:'thireon', accent:'var(--c-thireon)', name:'Tyrion', subtitle:'Guerreiro (Mestre de Batalha) 6 · Anão da Montanha',
-  ac:16, hp:62, speed:'9m', initValue:-1, initFormula:'Destreza',
+  id:'thireon', accent:'var(--c-thireon)', name:'Tyrion', subtitle:'Guerreiro (Mestre de Batalha) 7 · Anão da Montanha',
+  ac:16, hp:71, speed:'9m', initValue:-1, initFormula:'Destreza',
   abilities:[['FOR',20,'+5'],['DES',8,'-1'],['CON',16,'+3'],['INT',12,'+1'],['SAB',14,'+2'],['CAR',10,'+0']],
   saves:'Força +8, Constituição +6',
   classe:'Guerreiro Mestre de Batalha',
   classTraits:[
     ['Ataque Extra','Pode atacar duas vezes com a ação de Atacar.'],
     ['Estilo de Combate: Combate Duelista','+2 de dano quando empunha uma arma corpo a corpo com uma mão e nenhuma outra arma na outra mão.'],
-    ['Retomar o Fôlego','Ação bônus, uma vez por descanso curto ou longo: recupera 1d10+6 PV.'],
+    ['Retomar o Fôlego','Ação bônus, uma vez por descanso curto ou longo: recupera 1d10+7 PV.'],
     ['Surto de Ação','Uma vez por descanso curto ou longo: uma ação adicional no seu turno.'],
-    ['Combatividade Superior (Mestre de Batalha)','4 dados de superioridade (d8). Recupera todos num descanso curto ou longo. CD das manobras: 16.'],
+    ['Combatividade Superior (Mestre de Batalha)','Conhece cinco manobras. Possui 5 dados de superioridade (d8), que recupera após um descanso curto ou longo. CD das manobras: 16.'],
+    ['Conheça seu Inimigo','A partir do 7º nível, pode passar pelo menos 1 minuto observando ou interagindo com uma criatura fora de combate para descobrir se ela é igual, superior ou inferior a você em até duas destas características: valor de Força, valor de Destreza, valor de Constituição, Classe de Armadura, pontos de vida atuais ou níveis totais de classe.'],
     ['Manobra: Ataque Ameaçador','Ao acertar um ataque com arma: soma o dado ao dano e o alvo faz TR de Sabedoria (CD 16) ou fica amedrontado até o fim do seu próximo turno.'],
     ['Manobra: Ataque Preciso','Antes ou depois de rolar um teste de ataque com arma: gasta 1 dado e soma ao teste — pode transformar um erro em acerto.'],
     ['Manobra: Golpe Arrasador','Ao acertar um ataque: soma o dado ao dano e força o alvo a um TR de Força (CD 16); se falhar, cai caído.']
@@ -668,48 +674,10 @@ const chars = [
     ['Machadinha (corpo a corpo ou arremesso)', 8, '1d6+9 cortante. Alcance normal 6m, máximo 18m (desvantagem entre 6m e 18m).']
   ],
   bonus:['Retomar o Fôlego (1x por descanso)'],
-  resources:[{key:'sup', label:'Dados de Superioridade (d8)', max:4, reset:'short'},{key:'secondwind', label:'Retomar o Fôlego', max:1, reset:'short'},{key:'actionsurge', label:'Surto de Ação', max:1, reset:'short'}],
+  resources:[{key:'sup', label:'Dados de Superioridade (d8)', max:5, reset:'short'},{key:'secondwind', label:'Retomar o Fôlego', max:1, reset:'short'},{key:'actionsurge', label:'Surto de Ação', max:1, reset:'short'}],
   tactic:'Entra na frente e absorve os ataques que iriam nos mais frágeis — CA 16, ou 18 com escudo equipado, e PV altos. Com Ataque Extra, ataca duas vezes por turno; com escudo equipado (Combate Duelista), cada golpe causa 1d8+9 corpo a corpo sem abrir mão da CA 18. Usa Golpe Arrasador pra derrubar o alvo e abrir vantagem pro resto do grupo atacar corpo a corpo; Ataque Ameaçador pra afastar um inimigo perigoso de um aliado frágil; Ataque Preciso no próprio ataque quando um golpe importante errar. Surto de Ação dá uma ação extra além da normal (mais a ação bônus de sempre, se tiver uma disponível) — com dois ataques por ação agora, isso pode significar até 4 ataques numa rodada decisiva. A Machadinha dá uma opção à distância (6m normal, 18m máximo) pra alvos que fogem ou voam.'
 },
-{
-  id:'mila', accent:'var(--c-mila)', name:'Mila Valentine', subtitle:'Monja (Mestre Bêbado) 6 · Tiefling',
-  ac:15, hp:39, speed:'13,5m', initValue:3, initFormula:'Destreza',
-  abilities:[['FOR',8,'-1'],['DES',17,'+3'],['CON',12,'+1'],['INT',9,'-1'],['SAB',14,'+2'],['CAR',15,'+2']],
-  saves:'Força +2, Destreza +6',
-  classe:'Monja Mestre Bêbado',
-  classTraits:[
-    ['Defesa sem Armadura','CA = 10 + Des + Sab = 15 (sem armadura nem escudo).'],
-    ['Artes Marciais','Você pode usar destreza ao invés de força e 1d6 ao invés do dano de seus ataques desarmados ou armas de monge. E pode atacar desarmada com a ação bônus após atacar com uma arma de monge ou desarmada.'],
-    ['Ataque Extra','Pode atacar duas vezes com a ação de Atacar.'],
-    ['Golpe Atordoante','Uma vez por turno, ao acertar um ataque com arma de monge (ou desarmado): pode gastar 1 ki pra forçar TR de Constituição no alvo; se falhar, fica atordoada até o fim do seu próximo turno (não pode agir, não pode se mover, testes de ataque contra ela têm vantagem).'],
-    ['Pontos de Ki (6)','Além do Golpe Atordoante:<br>• <b>Rajada de Golpes (1 ki)</b> +2 ataques desarmados extras<br>• <b>Defesa Paciente (1 ki)</b> usa a ação Esquivar — ataques contra ela ficam com desvantagem se ela ver o atacante, e ela ganha vantagem em TR de Destreza<br>• <b>Redirecionar Ataque (1 ki)</b> (reação, Balanço Bêbado) quando uma criatura errar um ataque corpo a corpo contra ela, o ataque acerta outra criatura à escolha dela — que ela veja e que esteja a 1,5m dela<br>• <b>Passo do Vento (1 ki)</b> +3m +Desengajar, e a distância do salto dobra nesse turno'],
-    ['Movimento sem Armadura','Bônus de deslocamento de +4,5m enquanto sem armadura nem escudo (já somado ao deslocamento de 13,5m).'],
-    ['Golpes de Chi','Seus golpes desarmados contam como armas mágicas para ultrapassar resistência ou imunidade a ataques e danos não-mágicos.'],
-    ['Desviar Projéteis','(Reação) Reduz o dano de um ataque à distância em 1d10+9 (1d10 + Destreza + nível de monja). Se reduzir o dano a 0, pode gastar 1 ki para arremessar o projétil de volta — ataque +6, dano 1d6+3, alcance 6/18m.'],
-    ['Balanço Bêbado (Mestre Bêbado)','<b>Levantar do Chão:</b> quando caída, pode se levantar gastando apenas 1,5m de deslocamento, em vez de metade do deslocamento.<br><b>Redirecionar Ataque:</b> quando uma criatura errar um ataque corpo a corpo contra ela, pode gastar 1 ki como reação para fazer esse ataque acertar outra criatura à sua escolha, desde que a veja e que esteja a 1,5m dela.'],
-    ['Técnica Bêbada (Mestre Bêbado)','Ao usar Rajada de Golpes, ganha automaticamente o benefício da ação Desengajar e seu deslocamento aumenta em 3m até o fim do turno — sem custo de ki adicional. A subclasse também concede proficiência em Atuação e em suprimentos de cervejeiro, caso ainda não as tenha.']
-  ],
-  raceTraits:[
-    ['Visão no Escuro','Enxerga na penumbra a até 18 m como se fosse luz plena e na escuridão como se fosse penumbra.'],
-    ['Resistência Infernal','Resistência a dano de fogo.'],
-    ['Legado Infernal','Conhece Taumaturgia; a partir do 3º nível, pode conjurar Repreensão Infernal como magia de 2º círculo uma vez por descanso longo; a partir do 5º nível, pode conjurar Escuridão uma vez por descanso longo. Carisma é sua habilidade de conjuração para essas magias.']
-  ],
-  actions:[
-    ['Bordão (duas mãos)', 6, '1d8+3 contundente.'],
-    ['Ataque desarmado', 6, '1d6+3 contundente.'],
-    ['Rajada de Golpes (1 ki)', 6, 'Ação bônus: 2 ataques desarmados adicionais, +6 cada, 1d6+3 (substitui o ataque bônus grátis acima nesse turno).']
-  ],
-  bonus:['Ataque desarmado','Rajada de Golpes (1 ki)','Defesa Paciente (1 ki)','Passo do Vento (1 ki)'],
-  resources:[{key:'ki', label:'Ki', max:6, reset:'short'},{key:'legado', label:'Repreensão Infernal', max:1, reset:'long'}],
-  spells:[
-    {group:'Legado Infernal (racial)', items:[
-      ['Taumaturgia','truque · ação · alcance 9m','Efeito menor de manifestação divina/infernal (voz alta, portas abrindo/fechando, olhos brilham, luzes tremulando); utilidade, não combate.'],
-      ['Repreensão Infernal','reação · alcance 18m · 1x descanso longo','Quando sofre dano de uma criatura visível a até 18m, pode usar a reação para envolvê-la em chamas: TR de Destreza (CD 13) ou sofre 3d10 de dano de fogo (metade no sucesso). É conjurada como magia de 2º círculo pelo Legado Infernal.']
-      ,['Escuridão','ação · alcance 18m · 1x descanso longo · concentração até 10 min','Cria uma esfera de escuridão mágica de 4,5m de raio. Visão no escuro não a atravessa; luz não mágica não pode iluminá-la. A magia termina antes se perder a concentração.']
-    ]}
-  ],
-  tactic:'Entra rápido (13,5m de deslocamento) e ataca com o bordão de duas mãos (1d8+3), agora duas vezes por turno com Ataque Extra. Golpe Atordoante é a grande novidade: gastar 1 ki pra tentar atordoar um alvo perigoso pode travar o turno dele por completo — vale mais em um ataque que já vai acertar mesmo. Usa Rajada de Golpes quando quiser ainda mais ataques numa rodada — a Técnica Bêbada já vem junto sem custo extra, então ela bate várias vezes e sai sem sofrer ataque de oportunidade. Guarda a Repreensão Infernal pra revidar um golpe grande que valha a pena (3d10 é dano alto). Gerencia os 6 pontos de ki com cautela: não gasta tudo cedo, guarda pelo menos 1 pra Defesa Paciente se ficar com PV baixo.'
-}
+
 ];
 
 const tabsEl = document.getElementById('tabs');
