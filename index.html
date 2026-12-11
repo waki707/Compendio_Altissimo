@@ -1279,7 +1279,7 @@ function updateSummonStatus(charId){
       return option;
     }));
     quantity.value=String(Math.min(previous,available));
-    quantity.disabled=!selected || tierMismatch || remaining===0;
+    quantity.disabled=!selected || selected.valid===false || tierMismatch || remaining===0;
   }
   if(addButton) addButton.disabled=!selected || selected.valid===false || tierMismatch || remaining===0;
 
