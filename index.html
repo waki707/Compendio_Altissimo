@@ -192,10 +192,10 @@
   }
 
   .tactic{
-    margin-top:10px; padding:14px 16px; border-radius:5px;
-    background:rgba(255,255,255,0.03); border-left:3px solid var(--accent);
-    color:var(--parchment-dim); font-size:15.5px;
-  }
+       margin-top:10px; padding:14px 16px; border-radius:5px;
+       background:rgba(255,255,255,0.03); border-left:3px solid var(--accent);
+       color:var(--parchment-dim); font-size:15.5px; white-space:pre-line;
+     }
   .tactic b{color:var(--parchment);}
 
   /* Conditions */
@@ -218,10 +218,11 @@
   .cond-summary-none{color:var(--parchment-dim); font-family:'EB Garamond',serif; font-style:italic; font-size:13px; text-transform:none;}
   .conditions-box{display:flex; flex-wrap:wrap; gap:8px; padding:0 14px 14px;}
   .cond-chip{
-    font-family:'JetBrains Mono',monospace; font-size:12.5px;
-    border:1px solid var(--card-border); color:var(--parchment-dim);
-    padding:5px 11px; border-radius:20px; cursor:pointer; transition:all .15s ease;
-  }
+       appearance:none; background:transparent;
+       font-family:'JetBrains Mono',monospace; font-size:12.5px;
+       border:1px solid var(--card-border); color:var(--parchment-dim);
+       padding:5px 11px; border-radius:20px; cursor:pointer; transition:all .15s ease;
+     }
   .cond-chip:hover{border-color:var(--parchment-dim); color:var(--parchment);}
   .cond-chip.active{background:var(--accent); border-color:var(--accent); color:var(--ink); font-weight:700;}
 
@@ -252,33 +253,16 @@
   }
   .res-dots{display:flex; gap:7px; flex-wrap:wrap;}
   .res-dot{
-    width:16px; height:16px; border-radius:50%;
-    border:2px solid var(--accent);
-    background:var(--accent);
-    cursor:pointer; transition:background .15s ease; display:inline-block;
-  }
+       appearance:none; padding:0; line-height:1;
+       width:16px; height:16px; border-radius:50%;
+       border:2px solid var(--accent);
+       background:var(--accent);
+       cursor:pointer; transition:background .15s ease; display:inline-block;
+     }
   .res-dot.used{background:transparent;}
 
 
-  .summon-panel{margin:10px 0 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-  .summon-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-  .summon-controls select,.summon-controls button{font:inherit;color:var(--parchment);background:var(--input-bg,rgba(255,255,255,.06));border:1px solid var(--card-border);border-radius:6px;padding:8px 10px;min-height:38px}
-  .summon-controls button{cursor:pointer;border-color:var(--accent);font-weight:700}
-  .summon-group{border:1px solid var(--accent);border-radius:8px;padding:12px;margin:12px 0;background:rgba(255,255,255,.02)}
-  .summon-group-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-  .summon-group-head b{font-family:'Cinzel',serif;color:var(--parchment)}
-  .summon-remove{border:1px solid var(--card-border);background:transparent;color:var(--parchment-dim);border-radius:5px;padding:5px 8px;cursor:pointer}
-  .summon-cards{display:flex;flex-direction:column;gap:10px}.summon-ws-card{margin:0!important}.summon-ws-abilities{grid-template-columns:repeat(3,minmax(0,1fr));max-width:100%}
-  .summon-card{border:1px solid var(--card-border);border-radius:7px;padding:12px;background:rgba(255,255,255,.025);min-width:0}
-  .summon-card h4{font-family:'Cinzel',serif;color:var(--gold);font-size:17px;margin:0 0 5px}
-  .summon-meta{font-size:13px;color:var(--parchment-dim);margin:3px 0}
-  .summon-abilities{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:11px;margin:8px 0}
-  .summon-abilities th,.summon-abilities td{padding:4px 2px;text-align:center;background:rgba(255,255,255,.045)}
-  .summon-abilities th{color:var(--parchment-dim);font-weight:500}
-  .summon-abilities td:first-child{font-weight:700;color:var(--accent)}
-  .summon-card .hp-row{margin:8px 0 10px}
-  .summon-card .hp-tracker{flex-wrap:wrap}
-  .summon-card .hp-input{width:54px}
+
 
   /* Wild shape picker */
   .wildshape-picker{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 16px;}
@@ -339,9 +323,9 @@
   .summon-browser-head p{margin:3px 0 0;color:var(--parchment-dim);font-size:14px;line-height:1.4}
   .summon-kicker{font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--c-aethelflaed)}
   .summon-controls{
-    display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,.55fr);
-    gap:8px;align-items:end;margin:0;padding:0;border:0;border-radius:0;background:transparent
-  }
+       display:grid;grid-template-columns:minmax(0,1fr);
+       gap:8px;align-items:end;margin:0;padding:0;border:0;border-radius:0;background:transparent
+     }
   .summon-field{display:flex;flex-direction:column;gap:5px;min-width:0}
   .summon-field>span{font:10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--parchment-dim)}
   .summon-controls select{
@@ -356,7 +340,10 @@
     font:12px 'JetBrains Mono',monospace;cursor:pointer;white-space:nowrap
   }
   .summon-controls button:hover{background:rgba(126,140,84,.28)}
-  .summon-meta{margin:8px 2px 14px;color:var(--parchment-dim);font:11px 'JetBrains Mono',monospace;line-height:1.6}
+     .summon-clear{border-color:var(--card-border)!important;background:transparent!important;color:var(--parchment-dim)!important}
+     .summon-clear:hover{border-color:var(--c-aethelflaed)!important;color:var(--parchment)!important}
+     .summon-status{margin:8px 2px 14px;color:var(--parchment-dim);font:11px 'JetBrains Mono',monospace;line-height:1.6;min-height:1.5em}
+     .summon-meta{margin:8px 2px 14px;color:var(--parchment-dim);font:11px 'JetBrains Mono',monospace;line-height:1.6}
   .summon-groups-root{display:flex;flex-direction:column;gap:12px;margin-top:10px}
   .summon-nd-section{min-width:0}
   .summon-nd-heading{
@@ -373,7 +360,7 @@
   .summon-group-meta{font:10px 'JetBrains Mono',monospace;color:var(--parchment-dim)}
   .summon-remove{padding:5px 9px;border:1px solid var(--card-border);border-radius:4px;background:transparent;color:var(--parchment-dim);font:10px 'JetBrains Mono',monospace;cursor:pointer}
   .summon-remove:hover{border-color:#b8793a;color:var(--parchment)}
-  .summon-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .summon-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
   .summon-ws-card{margin:0!important;min-width:0;padding:13px 14px!important;border-color:rgba(126,140,84,.65)!important;background:linear-gradient(180deg,rgba(126,140,84,.055),rgba(255,255,255,.018))!important}
   .summon-ws-card .ws-card-head{align-items:flex-start;gap:8px;flex-wrap:wrap}
   .summon-ws-card .ws-card-head b{font-size:16px}
@@ -390,7 +377,7 @@
   .summon-ws-card .entry{font-size:14px;line-height:1.4;margin:5px 0}
   @media(max-width:680px){
     .summon-panel{padding:0;margin-left:0;margin-right:0}
-    .summon-controls{grid-template-columns:minmax(0,1fr) minmax(105px,.55fr);gap:8px}
+    .summon-controls{grid-template-columns:minmax(0,1fr);gap:8px}
     .summon-cards{grid-template-columns:minmax(0,1fr)}
   }
   @media(max-width:420px){
@@ -436,7 +423,8 @@
   .spell-prep-help{width:100%; flex-basis:100%; color:var(--parchment-dim); font-size:14px; margin:0; padding:6px 2px;}
   .spell-prep-help summary{cursor:pointer; color:var(--parchment-dim); font-size:12px; font-family:'JetBrains Mono',monospace;}
   .spell-prep-status{font-size:12px; color:var(--accent); width:100%; min-height:0; flex-basis:100%;}
-  .spell-prep-toolbar:not(.editing) .spell-prep-status{display:none;}
+  .spell-prep-status{display:none;}
+   .statblock.preparing .spell-prep-status{display:block;}
   .spell-option[hidden],.spell-prep-help[hidden],.spell-group[hidden]{display:none!important;}
   .spell-option{display:flex; align-items:stretch; gap:6px; margin:6px 0;}
   .spell-option details.spell{flex:1; min-width:0; margin:0;}
@@ -614,7 +602,7 @@ const chars = [
     ['Cimitarra', 7, '1d6+4 cortante. Se Ataque Furtivo se aplicar, causa +4d6. Maestria — Nick: permite incluir o ataque extra da propriedade Leve na ação Atacar, em vez de usar uma Ação Bônus.']
   ],
   bonus:['Ação Ardilosa (Correr / Desengajar / Esconder-se)', 'Mira Firme (vantagem no próximo ataque, só se não se moveu)'],
-  resources:[{key:'sortudo', label:'Sortudo', max:3, reset:'long'}, {key:'inspiracao', label:'Inspiração Heroica', max:1, reset:'long'}, {key:'sneak', label:'Ataque Furtivo', max:1, reset:'turn'}],
+  resources:[{key:'sortudo', label:'Sortudo', max:3, reset:'long'}, {key:'inspiracao', label:'Inspiração Heroica', max:1, reset:'long'}],
   tactic:'ESTRATÉGIA PRINCIPAL — Abrir o combate buscando uma Iniciativa alta: Assassinar já concede Vantagem na Iniciativa e, na primeira rodada, dá Vantagem nos ataques contra criaturas que ainda não realizaram o turno. Se acertar o Ataque Furtivo nessa rodada, o golpe soma o dano normal da arma +4d6 do Ataque Furtivo +7 de dano adicional do tipo da arma. Depois de atacar, priorizar sair do alcance em vez de permanecer exposto: pode usar Golpe Astuto — Retirada, sacrificando 1d6 do Ataque Furtivo para mover até metade do Deslocamento sem provocar Ataques de Oportunidade; ou usar Ação Ardilosa para Desengajar sem sacrificar dano, se a Ação Bônus estiver livre. OPÇÃO DE CONTROLE — Se aceitar permanecer perto do alvo e correr o risco de receber um ataque, pode trocar 1d6 do Ataque Furtivo por Envenenar (salvaguarda de Constituição CD 15; exige Kit de Veneno; se falhar, fica Envenenado, sofrendo Desvantagem em jogadas de ataque e testes de atributo, não em salvaguardas) ou por Tropeço (salvaguarda de Destreza CD 15; alvo Grande ou menor fica Caído se falhar). IDEIAS ADICIONAIS — Aproveitar Vex da rapieira/espada curta: ao acertar, ganha Vantagem no próximo ataque contra o mesmo alvo antes do fim do próximo turno. Quando não precisar se mover, Mira Firme dá Vantagem no próximo ataque, mas zera o Deslocamento naquele turno. Se precisar se reposicionar sem gastar o dado do Ataque Furtivo, Ação Ardilosa: Desengajar; se precisar escapar e ainda preservar a Ação Bônus, Golpe Astuto: Retirada. Sortudo pode garantir Vantagem num teste de d20 próprio ou impor Desvantagem num ataque contra ele. Se for atingido por um ataque que consiga ver, Esquiva Sobrenatural usa a Reação para reduzir aquele dano pela metade; Evasão ajuda contra efeitos de área que exigem salvaguarda de Destreza. A prioridade é entrar, concentrar o dano e sair — Matthyas é um atacante móvel, não um personagem para ficar tankando golpes.'
 },
 {
@@ -643,7 +631,7 @@ const chars = [
     ['Sopro de Fogo (recarga)', null, 'CD 11 Destreza, 3d6 fogo em cone de 4,5m — ótimo contra grupos, guarde pra quando valer a pena.']
   ],
   bonus:['Ação Ardilosa / Mãos Rápidas'],
-  resources:[{key:'sneak', label:'Ataque Furtivo disponível (este turno)', max:1, reset:'turn'},{key:'breath', label:'Sopro de Fogo', max:1, reset:'short'}],
+  resources:[{key:'breath', label:'Sopro de Fogo', max:1, reset:'short'}],
   tactic:'No nível 7, ganha Evasão e Ataque Furtivo 4d6; os PV são 41: ela rolou 8 no d8 ao subir de nível, em vez de usar a média. A tática é simples: aproxima-se, ataca e usa a Ação Ardilosa para Desengajar com a ação bônus, evitando permanecer engajada e trocar golpes — sua CA e seus PV são baixos. Contra um único inimigo, mantém esse padrão de ataque e retirada. O Sopro de Fogo é para quando houver dois ou mais inimigos agrupados dentro do cone, aproveitando o dano em área; não é necessário gastá-lo contra um alvo isolado.'
 },
 {
@@ -723,7 +711,7 @@ const chars = [
 },
 {
   id:'nephile', accent:'var(--c-nephile)', name:'Nephile Corven', subtitle:'Clériga (Domínio da Vida) 7 · Meio-elfa',
-  prepareLimit:10, prepareGroups:['Magias preparadas (1º círculo)','Magias preparadas (2º círculo)','Magias preparadas (3º círculo)','Magias preparadas (4º círculo)'],
+  prepareLimit:10, prepareGroups:['Magias preparadas (escolhidas)'],
   ac:15, hp:45, speed:'9m', initValue:2, initFormula:'Destreza',
   abilities:[['FOR',9,'-1'],['DES',14,'+2'],['CON',12,'+1'],['INT',11,'+0'],['SAB',16,'+3'],['CAR',15,'+2']],
   saves:'Sabedoria +6, Carisma +5',
@@ -897,7 +885,7 @@ chars.forEach((c,i)=>{
     c.resources.forEach(r=>{
       let dots = '';
       for(let d=0; d<r.max; d++){
-        dots += `<span class="res-dot" data-charid="${c.id}" data-key="${r.key}" data-reset="${r.reset}" data-idx="${d}"></span>`;
+        dots += `<button type="button" class="res-dot" data-charid="${c.id}" data-key="${r.key}" data-reset="${r.reset}" data-idx="${d}" aria-label="${r.label}, uso ${d+1} de ${r.max}" aria-pressed="false"></button>`;
       }
       resourcesHtml += `<div class="res-group"><span class="res-label">${r.label}</span><div class="res-dots">${dots}</div></div>`;
     });
@@ -953,9 +941,9 @@ chars.forEach((c,i)=>{
 
         // Só depois aparecem as magias preparadas, também em ordem de círculo.
         {group:'Magias preparadas (1º círculo)',prepKeyGroup:'Magias preparadas (escolhidas)',items:take(['Infligir Ferimentos','Escudo da Fé','Perdição','Raio Guiador','Comando'])},
-        {group:'Magias preparadas (2º círculo)',prepKeyGroup:'Magias preparadas (escolhidas)',items:take(['Imobilizar Pessoas','Ajuda','Oração Curativa','Falar com os Mortos','Animar Mortos'])},
-        {group:'Magias preparadas (3º círculo)',prepKeyGroup:'Magias preparadas (escolhidas)',items:take(['Espíritos Guardiões','Zona da Verdade'])},
-        {group:'Magias preparadas (4º círculo)',prepKeyGroup:'Magias preparadas (4º círculo)',items:take(['Banimento'])}
+        {group:'Magias preparadas (2º círculo)',prepKeyGroup:'Magias preparadas (escolhidas)',items:take(['Ajuda','Imobilizar Pessoas','Oração Curativa','Zona da Verdade'])},
+        {group:'Magias preparadas (3º círculo)',prepKeyGroup:'Magias preparadas (escolhidas)',items:take(['Animar Mortos','Espíritos Guardiões','Falar com os Mortos'])},
+        {group:'Magias preparadas (4º círculo)',prepKeyGroup:'Magias preparadas (escolhidas)',items:take(['Banimento'])}
       ];
     })() : c.spells;
     groupsToRender.forEach(group=>{
@@ -973,11 +961,12 @@ chars.forEach((c,i)=>{
           ${c.id === 'aethelflaed' && sp[0] === 'Conjurar Animais' ? `
             <div class="summon-panel" id="summon-panel-${c.id}">
               <div class="summon-controls">
-                <label class="summon-field"><span>Animal</span><select id="summon-species-${c.id}" aria-label="Espécie para Conjurar Animais">${['2','1','1/2','1/4'].map(nd=>`<optgroup label="ND ${nd}">${summonBeasts.map((b,i)=>({b,i})).filter(x=>x.b.cr===nd).map(({b,i})=>`<option value="${i}" ${b.valid===false?'disabled':''}>${b.name}${b.valid===false?' · não elegível':''}</option>`).join('')}</optgroup>`).join('')}</select></label>
-                <label class="summon-field summon-count-field"><span>Quantidade</span><select id="summon-count-${c.id}" aria-label="Quantidade de criaturas"><option value="1">1 criatura</option><option value="2">2 criaturas</option></select></label>
-                <button type="button" class="summon-add" data-charid="${c.id}">＋ Criar fichas</button>
-              </div>
-              <div class="summon-groups-root" id="summon-groups-${c.id}"></div>
+                <label class="summon-field"><span>Animal</span><select id="summon-species-${c.id}" aria-label="Espécie para Conjurar Animais">${['1/4','1/2','1','2'].map(nd=>`<optgroup label="ND ${nd}">${summonBeasts.map((b,i)=>({b,i})).filter(x=>x.b.cr===nd).map(({b,i})=>`<option value="${i}" ${b.valid===false?'disabled':''}>${b.name}${b.valid===false?' · não elegível':''}</option>`).join('')}</optgroup>`).join('')}</select></label>
+                                 <button type="button" class="summon-add" data-charid="${c.id}">＋ Adicionar animal</button>
+                                 <button type="button" class="summon-clear" data-charid="${c.id}">Limpar invocação</button>
+                               </div>
+                               <div class="summon-status" id="summon-status-${c.id}" aria-live="polite"></div>
+                               <div class="summon-groups-root" id="summon-groups-${c.id}"></div>
             </div>` : ''}
           ${sp[3] ? `<div class="spell-uses"><div class="res-dots">${Array.from({length:sp[3].max},(_,d)=>`<span class="res-dot" data-charid="${c.id}" data-key="${sp[3].key}" data-reset="${sp[3].reset}" data-idx="${d}"></span>`).join('')}</div></div>` : ''}
         </details></div>`;
@@ -1020,7 +1009,7 @@ chars.forEach((c,i)=>{
       </div>`;
   }
 
-  const condHtml = CONDITIONS.map(cond=>`<span class="cond-chip" data-charid="${c.id}" data-cond="${cond}">${cond}</span>`).join('');
+  const condHtml = CONDITIONS.map(cond=>`<button type="button" class="cond-chip" data-charid="${c.id}" data-cond="${cond}" aria-pressed="false">${cond}</button>`).join('');
 
   block.innerHTML = `
     <div class="card" style="--accent:${c.accent}">
@@ -1031,7 +1020,7 @@ chars.forEach((c,i)=>{
       <div class="hp-row">
         <div class="hp-tracker">
           <b>PV atual</b>
-          <input type="text" class="hp-input" data-id="${c.id}" data-current="${c.hp}" value="${c.hp}" placeholder="ex: -5">
+          <input type="text" class="hp-input" data-id="${c.id}" data-current="${c.hp}" value="${c.hp}" aria-label="Pontos de vida atuais de ${c.name}" placeholder="ex: -5">
           <span>/ ${c.hp}</span>
           <div class="hp-bar"><div class="hp-bar-fill" id="hpbar-${c.id}" style="width:100%; background:${c.accent}"></div></div>
         </div>
@@ -1040,7 +1029,7 @@ chars.forEach((c,i)=>{
       </div>
       <div class="topline">
         <b>Iniciativa</b>
-        <input type="number" class="init-input" data-id="${c.id}" value="${c.initValue}">
+        <input type="number" class="init-input" data-id="${c.id}" value="${c.initValue}" aria-label="Iniciativa de ${c.name}">
         <span style="font-size:12px; opacity:.7;">(${c.initFormula})</span>
       </div>
       <div class="abilities">${abilitiesHtml}</div>
@@ -1095,13 +1084,20 @@ let preparedSpellDrafts = {};
 
 function saveState(){
   try{
-    const state = {hp:{}, wsHp:{}, resUsed:[], condActive:[], activeWildshape:{}, activeTab:null, preparedSpells:preparedSpellSelections};
+    const state = {hp:{}, wsHp:{}, summons:[], initiative:{}, resUsed:[], condActive:[], activeWildshape:{}, activeTab:null, preparedSpells:preparedSpellSelections};
     document.querySelectorAll('.hp-input:not(.ws-hp-input):not(.summon-hp-input)').forEach(inp=>{
       state.hp[inp.dataset.id] = inp.dataset.current;
     });
-    document.querySelectorAll('.ws-hp-input').forEach(inp=>{
-      state.wsHp[inp.dataset.charid] = inp.dataset.current;
-    });
+    document.querySelectorAll('.ws-hp-input:not(.summon-hp-input)[data-charid]').forEach(inp=>{
+           state.wsHp[inp.dataset.charid] = inp.dataset.current;
+         });
+         document.querySelectorAll('.init-input').forEach(inp=>{
+           state.initiative[inp.dataset.id] = inp.value;
+         });
+         document.querySelectorAll('.summon-group').forEach(group=>{
+           const hpInput = group.querySelector('.summon-hp-input');
+           state.summons.push({beastIndex:Number(group.dataset.beastIndex), hp:hpInput ? hpInput.dataset.current : null});
+         });
     document.querySelectorAll('.res-dot.used').forEach(d=>{
       state.resUsed.push(`${d.dataset.charid}|${d.dataset.key}|${d.dataset.idx}`);
     });
@@ -1126,7 +1122,11 @@ function loadState(){
 
   if(state){
     preparedSpellSelections = state.preparedSpells || {};
-    Object.keys(state.hp || {}).forEach(id=>{
+         Object.keys(state.initiative || {}).forEach(id=>{
+           const input = document.querySelector(`.init-input[data-id="${id}"]`);
+           if(input) input.value = state.initiative[id];
+         });
+         Object.keys(state.hp || {}).forEach(id=>{
       const inp = document.querySelector(`.hp-input[data-id="${id}"]`);
       const c = chars.find(ch=>ch.id===id);
       if(inp && c){
@@ -1139,16 +1139,20 @@ function loadState(){
         if(bar) bar.style.width = pct + '%';
       }
     });
-    (state.resUsed || []).forEach(key=>{
+    (state.summons || []).forEach(saved=>{
+       const index = Number(saved.beastIndex);
+       if(Number.isInteger(index) && summonBeasts[index]) addSummonGroup('aethelflaed', index, saved.hp, true);
+     });
+     (state.resUsed || []).forEach(key=>{
       const [charid, rkey, idx] = key.split('|');
       const dot = document.querySelector(`.res-dot[data-charid="${charid}"][data-key="${rkey}"][data-idx="${idx}"]`);
-      if(dot) dot.classList.add('used');
+      if(dot){ dot.classList.add('used'); dot.setAttribute('aria-pressed','true'); }
     });
     const condCharIds = new Set();
     (state.condActive || []).forEach(key=>{
       const [charid, cond] = key.split('|');
       const chip = document.querySelector(`.cond-chip[data-charid="${charid}"][data-cond="${cond}"]`);
-      if(chip){ chip.classList.add('active'); condCharIds.add(charid); }
+      if(chip){ chip.classList.add('active'); chip.setAttribute('aria-pressed','true'); condCharIds.add(charid); }
     });
     condCharIds.forEach(id=>updateCondSummary(id));
     Object.keys(state.activeWildshape || {}).forEach(charId=>{
@@ -1175,7 +1179,7 @@ function loadState(){
     });
   }
   if(state && state.wsHp){
-    document.querySelectorAll('.ws-hp-input').forEach(wsInp=>{
+    document.querySelectorAll('.ws-hp-input:not(.summon-hp-input)[data-charid]').forEach(wsInp=>{
       const cid = wsInp.dataset.charid;
       const c = chars.find(ch=>ch.id===cid);
       if(c && c.beast && state.wsHp[cid] !== undefined){
@@ -1186,8 +1190,9 @@ function loadState(){
       }
     });
   }
-  selectTab((state && state.activeTab) || 'berrian');
-  document.querySelectorAll('.spell-prep-toolbar').forEach(toolbar=>applyPreparedSpellUI(toolbar.dataset.charid, preparedSpellSelections[toolbar.dataset.charid] || []));
+  updateSummonStatus('aethelflaed');
+     selectTab((state && state.activeTab) || 'berrian');
+     document.querySelectorAll('.spell-prep-toolbar').forEach(toolbar=>applyPreparedSpellUI(toolbar.dataset.charid, preparedSpellSelections[toolbar.dataset.charid] || []));
 }
 loadState();
 
@@ -1202,9 +1207,10 @@ recalcHits();
 
 
 
-function renderSummonCard(beast, groupId, index){
+function renderSummonCard(beast, groupId, index, savedHp){
   const cardId=`summon-${groupId}-${index}`;
-  const abilitiesHtml = beast.abilities.map(a=>`
+     const currentHp = savedHp !== null && savedHp !== undefined && Number.isFinite(Number(savedHp)) ? Number(savedHp) : beast.hp;
+     const abilitiesHtml = beast.abilities.map(a=>`
     <div class="ability">
       <div class="lab">${a[0]}</div>
       <div class="val">${a[1]}</div>
@@ -1226,7 +1232,7 @@ function renderSummonCard(beast, groupId, index){
       <div class="hp-row ws-hp-row">
         <div class="hp-tracker">
           <b>PV</b>
-          <input type="text" class="hp-input ws-hp-input summon-hp-input" data-max="${beast.hp}" data-current="${beast.hp}" data-bar-id="${cardId}-bar" value="${beast.hp}" aria-label="Pontos de vida de ${beast.name} ${index+1}" placeholder="ex: -5">
+          <input type="text" class="hp-input ws-hp-input summon-hp-input" data-max="${beast.hp}" data-current="${currentHp}" data-bar-id="${cardId}-bar" value="${currentHp}" aria-label="Pontos de vida de ${beast.name} ${index+1}" placeholder="ex: -5">
           <span>/ ${beast.hp}</span>
           <div class="hp-bar"><div class="hp-bar-fill" id="${cardId}-bar" style="width:100%; background:var(--c-aethelflaed)"></div></div>
         </div>
@@ -1241,16 +1247,47 @@ function renderSummonCard(beast, groupId, index){
       ${bonusHtml ? `<div class="section-title" style="margin-top:14px;">Ações Bônus</div>${bonusHtml}` : ''}
     </article>`;
 }
-function addSummonGroup(charId){
-  const species=document.getElementById(`summon-species-${charId}`);
-  const countEl=document.getElementById(`summon-count-${charId}`);
-  const beast=summonBeasts[Number(species.value)];
-  if(!beast || beast.valid===false) return;
-  const count=Number(countEl.value);
-  const max=beast.cr==='2'?1:beast.cr==='1'?2:beast.cr==='1/2'?4:8;
-  if(!Number.isInteger(count)||count<1||count>max) return;
+function summonLimitFor(cr){ return cr==='2'?1:cr==='1'?2:cr==='1/2'?4:8; }
 
+function updateSummonStatus(charId){
   const root=document.getElementById(`summon-groups-${charId}`);
+  const select=document.getElementById(`summon-species-${charId}`);
+  const status=document.getElementById(`summon-status-${charId}`);
+  if(!root || !select || !status) return;
+  const groups=[...root.querySelectorAll('.summon-group')];
+  const selected=summonBeasts[Number(select.value)];
+  if(groups.length){
+    const tier=groups[0].dataset.summonNd;
+    const max=summonLimitFor(tier);
+    if(selected && selected.cr!==tier){
+      status.textContent=`Esta conjuração já está usando ND ${tier}. Para iniciar outra conjuração, limpe as fichas atuais.`;
+    } else {
+      status.textContent=`ND ${tier}: ${groups.length} de ${max} criatura(s) adicionadas. Você pode escolher outras espécies do mesmo ND até atingir o limite.`;
+    }
+  } else if(selected){
+    status.textContent=`ND ${selected.cr}: limite de ${summonLimitFor(selected.cr)} criatura(s) nesta conjuração. Adicione uma espécie por vez.`;
+  } else {
+    status.textContent='Escolha uma espécie válida para ver o limite desta conjuração.';
+  }
+}
+
+function addSummonGroup(charId, beastIndex, savedHp, restoring=false){
+  const species=document.getElementById(`summon-species-${charId}`);
+  const selectedIndex=Number.isInteger(beastIndex) ? beastIndex : Number(species?.value);
+  const beast=summonBeasts[selectedIndex];
+  if(!beast || beast.valid===false) return;
+  const root=document.getElementById(`summon-groups-${charId}`);
+  if(!root) return;
+  const existing=[...root.querySelectorAll('.summon-group')];
+  const max=summonLimitFor(beast.cr);
+  if(!restoring && existing.length){
+    const activeTier=existing[0].dataset.summonNd;
+    if(activeTier!==beast.cr){ updateSummonStatus(charId); return; }
+    if(existing.length>=max){ updateSummonStatus(charId); return; }
+  }
+  if(restoring && existing.length && existing[0].dataset.summonNd!==beast.cr) return;
+  if(restoring && existing.length>=max) return;
+  if(restoring && existing.length===0 && species) species.value=String(selectedIndex);
 
   let ndSection=root.querySelector(`[data-summon-nd="${beast.cr}"]`);
   if(!ndSection){
@@ -1258,19 +1295,23 @@ function addSummonGroup(charId){
     ndSection.className='summon-nd-section';
     ndSection.dataset.summonNd=beast.cr;
     ndSection.innerHTML=`<div class="summon-nd-heading"><span>ND ${beast.cr}</span><small>Fichas invocadas</small></div><div class="summon-nd-groups"></div>`;
-    const order={'2':0,'1':1,'1/2':2,'1/4':3};
+    const order={'1/4':0,'1/2':1,'1':2,'2':3};
     const before=[...root.querySelectorAll('.summon-nd-section')].find(el=>order[el.dataset.summonNd]>order[beast.cr]);
     root.insertBefore(ndSection,before||null);
   }
 
   const groupId=`${Date.now()}-${Math.floor(Math.random()*100000)}`;
-  const cards=Array.from({length:count},(_,i)=>renderSummonCard(beast,groupId,i)).join('');
+  const card=renderSummonCard(beast,groupId,0,savedHp);
   const group=document.createElement('div');
   group.className='summon-group';
   group.dataset.groupId=groupId;
-  group.innerHTML=`<div class="summon-group-head"><div><b>${count} × ${beast.name}</b><span class="summon-group-meta">ND ${beast.cr} · ${beast.env}</span></div><button type="button" class="summon-remove" data-group-id="${groupId}" aria-label="Remover grupo de ${beast.name}">Remover</button></div><div class="summon-cards">${cards}</div>`;
+  group.dataset.beastIndex=String(selectedIndex);
+  group.dataset.summonNd=beast.cr;
+  group.innerHTML=`<div class="summon-group-head"><div><b>${beast.name}</b><span class="summon-group-meta">ND ${beast.cr} · ${beast.env}</span></div><button type="button" class="summon-remove" data-group-id="${groupId}" aria-label="Remover ${beast.name}">Remover</button></div><div class="summon-cards">${card}</div>`;
   ndSection.querySelector('.summon-nd-groups').appendChild(group);
   recalcHits();
+  updateSummonStatus(charId);
+  if(!restoring) saveState();
 }
 
 function renderWildShape(charId, idx){
@@ -1404,13 +1445,21 @@ function closeSpellPreparation(charId, confirm){
 
 document.addEventListener('click', (e)=>{
   if(e.target.classList.contains('summon-add')){ addSummonGroup(e.target.dataset.charid); return; }
+  if(e.target.classList.contains('summon-clear')){
+    const id=e.target.dataset.charid;
+    const root=document.getElementById(`summon-groups-${id}`);
+    if(root) root.innerHTML='';
+    updateSummonStatus(id);
+    saveState();
+    return;
+  }
   if(e.target.classList.contains('summon-remove')){
     const group=e.target.closest('.summon-group');
     const ndSection=group?.closest('.summon-nd-section');
     group?.remove();
     if(ndSection && !ndSection.querySelector('.summon-group')) ndSection.remove();
-    const root=document.getElementById('summon-groups-aethelflaed');
-
+    updateSummonStatus('aethelflaed');
+    saveState();
     return;
   }
   if(e.target.classList.contains('spell-prep-open')){ openSpellPreparation(e.target.dataset.charid); return; }
@@ -1434,9 +1483,11 @@ document.addEventListener('click', (e)=>{
   }
   if(e.target.classList.contains('res-dot')){
     e.target.classList.toggle('used');
+    e.target.setAttribute('aria-pressed',String(e.target.classList.contains('used')));
   }
   if(e.target.classList.contains('cond-chip')){
     e.target.classList.toggle('active');
+    e.target.setAttribute('aria-pressed',String(e.target.classList.contains('active')));
     updateCondSummary(e.target.dataset.charid);
   }
   if(e.target.closest('.ws-btn')){
@@ -1471,14 +1522,14 @@ document.addEventListener('click', (e)=>{
         if(bb) bb.style.width = '100%';
       }
     }
-    document.querySelectorAll(`.res-dot[data-charid="${id}"][data-reset="long"]`).forEach(d=>d.classList.remove('used'));
-    document.querySelectorAll(`.res-dot[data-charid="${id}"][data-reset="short"]`).forEach(d=>d.classList.remove('used'));
-    document.querySelectorAll(`.cond-chip[data-charid="${id}"]`).forEach(ch=>ch.classList.remove('active'));
+    document.querySelectorAll(`.res-dot[data-charid="${id}"][data-reset="long"]`).forEach(d=>{d.classList.remove('used');d.setAttribute('aria-pressed','false');});
+    document.querySelectorAll(`.res-dot[data-charid="${id}"][data-reset="short"]`).forEach(d=>{d.classList.remove('used');d.setAttribute('aria-pressed','false');});
+    document.querySelectorAll(`.cond-chip[data-charid="${id}"]`).forEach(ch=>{ch.classList.remove('active');ch.setAttribute('aria-pressed','false');});
     updateCondSummary(id);
   }
   if(e.target.classList.contains('short-rest-btn')){
     const id = e.target.dataset.charid;
-    document.querySelectorAll(`.res-dot[data-charid="${id}"][data-reset="short"]`).forEach(d=>d.classList.remove('used'));
+    document.querySelectorAll(`.res-dot[data-charid="${id}"][data-reset="short"]`).forEach(d=>{d.classList.remove('used');d.setAttribute('aria-pressed','false');});
   }
   saveState();
 });
@@ -1515,14 +1566,7 @@ function resolveHpInput(input){
   saveState();
 }
 document.addEventListener('change', (e)=>{
-  if(e.target.id==='summon-species-aethelflaed'){
-    const beast=summonBeasts[Number(e.target.value)];
-    if(beast.valid===false){ document.getElementById('summon-limit-aethelflaed').textContent='Esta ficha não é elegível para Conjurar Animais pelas regras padrão.'; document.getElementById('summon-count-aethelflaed').innerHTML='<option value="0">Indisponível</option>'; return; }
-    const max=beast.cr==='2'?1:beast.cr==='1'?2:beast.cr==='1/2'?4:8;
-    const count=document.getElementById('summon-count-aethelflaed');
-    count.innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}">${i+1} ${i===0?'criatura':'criaturas'}</option>`).join('');
-    document.getElementById('summon-limit-aethelflaed').textContent=`Quantidade máxima para ${beast.name}: ${max}.`;
-  }
+  if(e.target.id==='summon-species-aethelflaed') updateSummonStatus('aethelflaed');
   if(e.target.classList.contains('hp-input')) resolveHpInput(e.target);
 });
 document.addEventListener('focus', (e)=>{
@@ -1540,13 +1584,7 @@ document.addEventListener('keydown', (e)=>{
 });
 
 document.addEventListener('input', (e)=>{
-  if(e.target.classList.contains('init-input')){
-    const id = e.target.dataset.id;
-    let val = parseInt(e.target.value);
-    if(isNaN(val)) val = 0;
-    const qrCell = document.getElementById('qr-init-'+id);
-    if(qrCell) qrCell.textContent = (val >= 0 ? '+' : '') + val;
-  }
+  if(e.target.classList.contains('init-input')) saveState();
 });
 </script>
 
