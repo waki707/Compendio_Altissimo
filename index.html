@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
 <title>Compêndio de Combate Altíssimo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
+    color-scheme:dark;
     --ink:#161310;
     --card:#211c17;
     --card-border:#3a322a;
@@ -257,6 +259,27 @@
   }
   .res-dot.used{background:transparent;}
 
+
+  .summon-panel{margin:10px 0 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+  .summon-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  .summon-controls select,.summon-controls button{font:inherit;color:var(--parchment);background:var(--input-bg,rgba(255,255,255,.06));border:1px solid var(--card-border);border-radius:6px;padding:8px 10px;min-height:38px}
+  .summon-controls button{cursor:pointer;border-color:var(--accent);font-weight:700}
+  .summon-group{border:1px solid var(--accent);border-radius:8px;padding:12px;margin:12px 0;background:rgba(255,255,255,.02)}
+  .summon-group-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .summon-group-head b{font-family:'Cinzel',serif;color:var(--parchment)}
+  .summon-remove{border:1px solid var(--card-border);background:transparent;color:var(--parchment-dim);border-radius:5px;padding:5px 8px;cursor:pointer}
+  .summon-cards{display:flex;flex-direction:column;gap:10px}.summon-ws-card{margin:0!important}.summon-ws-abilities{grid-template-columns:repeat(3,minmax(0,1fr));max-width:100%}
+  .summon-card{border:1px solid var(--card-border);border-radius:7px;padding:12px;background:rgba(255,255,255,.025);min-width:0}
+  .summon-card h4{font-family:'Cinzel',serif;color:var(--gold);font-size:17px;margin:0 0 5px}
+  .summon-meta{font-size:13px;color:var(--parchment-dim);margin:3px 0}
+  .summon-abilities{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:11px;margin:8px 0}
+  .summon-abilities th,.summon-abilities td{padding:4px 2px;text-align:center;background:rgba(255,255,255,.045)}
+  .summon-abilities th{color:var(--parchment-dim);font-weight:500}
+  .summon-abilities td:first-child{font-weight:700;color:var(--accent)}
+  .summon-card .hp-row{margin:8px 0 10px}
+  .summon-card .hp-tracker{flex-wrap:wrap}
+  .summon-card .hp-input{width:54px}
+
   /* Wild shape picker */
   .wildshape-picker{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 16px;}
   .ws-btn{
@@ -307,7 +330,76 @@
   .mb-entry{font-size:16px; color:var(--parchment); margin:6px 0; line-height:1.45;}
   .mb-entry .nm{font-weight:700; font-style:italic; color:var(--parchment);}
   .mb-entry i{color:var(--parchment);}
+
   .hp-tracker input.over{border-color:var(--gold); color:var(--gold);}
+
+  /* Bestiário de Conjurar Animais — mesma linguagem visual das Formas Selvagens */
+  .summon-panel{margin:10px 0 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+  .summon-browser-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .summon-browser-head p{margin:3px 0 0;color:var(--parchment-dim);font-size:14px;line-height:1.4}
+  .summon-kicker{font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--c-aethelflaed)}
+  .summon-controls{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,.55fr);
+    gap:8px;align-items:end;margin:0;padding:0;border:0;border-radius:0;background:transparent
+  }
+  .summon-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .summon-field>span{font:10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--parchment-dim)}
+  .summon-controls select{
+    width:100%;min-width:0;min-height:40px;padding:8px 10px;
+    color:var(--parchment);background:transparent;border:1px solid var(--card-border);
+    border-radius:5px;font:14px 'EB Garamond',serif
+  }
+  .summon-controls button{
+    grid-column:1/-1;width:100%;
+    min-height:40px;padding:8px 13px;border:1px solid var(--c-aethelflaed);
+    border-radius:5px;background:rgba(126,140,84,.16);color:var(--parchment);
+    font:12px 'JetBrains Mono',monospace;cursor:pointer;white-space:nowrap
+  }
+  .summon-controls button:hover{background:rgba(126,140,84,.28)}
+  .summon-meta{margin:8px 2px 14px;color:var(--parchment-dim);font:11px 'JetBrains Mono',monospace;line-height:1.6}
+  .summon-groups-root{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+  .summon-nd-section{min-width:0}
+  .summon-nd-heading{
+    display:flex;align-items:center;gap:10px;margin:0 0 9px;padding:0 0 7px;
+    border:0;padding-bottom:0;color:var(--c-aethelflaed)
+  }
+  .summon-nd-heading span{font:600 15px 'Cinzel',serif;letter-spacing:.04em}
+  .summon-nd-heading small{font:10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--parchment-dim)}
+  .summon-nd-groups{display:flex;flex-direction:column;gap:10px}
+  .summon-group{margin:0;padding:0;border:0;border-radius:0;background:transparent}
+  .summon-group-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 9px}
+  .summon-group-head>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;min-width:0}
+  .summon-group-head b{font:600 14px 'Cinzel',serif;color:var(--parchment)}
+  .summon-group-meta{font:10px 'JetBrains Mono',monospace;color:var(--parchment-dim)}
+  .summon-remove{padding:5px 9px;border:1px solid var(--card-border);border-radius:4px;background:transparent;color:var(--parchment-dim);font:10px 'JetBrains Mono',monospace;cursor:pointer}
+  .summon-remove:hover{border-color:#b8793a;color:var(--parchment)}
+  .summon-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .summon-ws-card{margin:0!important;min-width:0;padding:13px 14px!important;border-color:rgba(126,140,84,.65)!important;background:linear-gradient(180deg,rgba(126,140,84,.055),rgba(255,255,255,.018))!important}
+  .summon-ws-card .ws-card-head{align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .summon-ws-card .ws-card-head b{font-size:16px}
+  .summon-instance{font:10px 'JetBrains Mono',monospace;color:var(--parchment-dim)}
+  .summon-ws-card .topline{font-size:13px;line-height:1.45}
+  .summon-ws-card .hp-tracker{gap:6px;font-size:13px}
+  .summon-ws-card .hp-input{width:52px!important}
+  .summon-ws-abilities{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-width:none;margin:9px 0}
+  .summon-ws-abilities .ability{padding:7px 3px}
+  .summon-ws-abilities .ability .lab{font-size:9px}
+  .summon-ws-abilities .ability .val{font-size:15px}
+  .summon-ws-abilities .ability .mod{font-size:11px}
+  .summon-ws-card .section-title{margin-top:12px!important;font-size:10px}
+  .summon-ws-card .entry{font-size:14px;line-height:1.4;margin:5px 0}
+  @media(max-width:680px){
+    .summon-panel{padding:0;margin-left:0;margin-right:0}
+    .summon-controls{grid-template-columns:minmax(0,1fr) minmax(105px,.55fr);gap:8px}
+    .summon-cards{grid-template-columns:minmax(0,1fr)}
+  }
+  @media(max-width:420px){
+    .summon-group{padding:0}
+    .summon-group-head{align-items:flex-start}
+    .summon-ws-card{padding:11px 10px!important}
+    .summon-ws-card .topline{font-size:12px}
+    .summon-meta{font-size:10px}
+  }
 
 
   /* Spells */
@@ -327,9 +419,37 @@
   details.spell .lvl{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent); font-weight:400; margin-left:auto; padding-left:10px; text-align:right; flex:1 1 0; min-width:0; overflow-wrap:anywhere; word-break:break-word; line-height:1.35;}
   .spell-meta{display:flex; flex-direction:column; gap:2px; margin:0 0 8px; padding:6px 8px; background:rgba(255,255,255,0.04); border-left:2px solid var(--accent); border-radius:3px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--parchment-dim); line-height:1.4;}
   .spell-meta b{color:var(--accent); font-weight:500; margin-right:4px;}
+  .feature-meta{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:0 12px 9px;}
+  .feature-meta-item{min-width:0; padding:7px 9px; border:1px solid var(--card-border); border-radius:4px; background:rgba(255,255,255,.035);}
+  .feature-meta-item .meta-label{display:block; margin-bottom:2px; color:var(--accent); font:10px 'JetBrains Mono',monospace; letter-spacing:.06em; text-transform:uppercase;}
+  .feature-meta-item .meta-value{display:block; color:var(--parchment); font-size:14px; line-height:1.3;}
   details.spell p{margin:0 12px 12px; color:var(--parchment-dim); font-size:15px;}
   details.spell .spell-uses{margin:-4px 12px 12px;}
   .spell-group-title{font-size:13px; color:var(--parchment-dim); font-family:'JetBrains Mono',monospace; margin:14px 0 4px; text-transform:uppercase; letter-spacing:.06em;}
+  .spell-prep-toolbar{display:flex; flex-wrap:nowrap; align-items:center; gap:8px; padding:7px 10px; margin:8px 0 12px; border:1px solid var(--card-border); border-radius:6px; background:rgba(255,255,255,.025); min-height:38px;}
+  .spell-prep-count{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--parchment); margin-right:auto;}
+  .spell-prep-toolbar button,.spell-prep-toggle{border:1px solid var(--accent); border-radius:4px; background:color-mix(in srgb,var(--accent) 13%,transparent); color:var(--parchment); padding:6px 10px; font:12px 'JetBrains Mono',monospace; cursor:pointer;}
+  .spell-prep-toolbar button:hover,.spell-prep-toggle:hover{background:color-mix(in srgb,var(--accent) 25%,transparent);}
+  .spell-prep-controls,.spell-prep-expanded-actions{display:flex; gap:7px;}
+  .spell-prep-expanded-actions[hidden]{display:none;}
+  .spell-prep-controls[hidden]{display:none;}
+  .spell-prep-help{width:100%; flex-basis:100%; color:var(--parchment-dim); font-size:14px; margin:0; padding:6px 2px;}
+  .spell-prep-help summary{cursor:pointer; color:var(--parchment-dim); font-size:12px; font-family:'JetBrains Mono',monospace;}
+  .spell-prep-status{font-size:12px; color:var(--accent); width:100%; min-height:0; flex-basis:100%;}
+  .spell-prep-toolbar:not(.editing) .spell-prep-status{display:none;}
+  .spell-option[hidden],.spell-prep-help[hidden],.spell-group[hidden]{display:none!important;}
+  .spell-option{display:flex; align-items:stretch; gap:6px; margin:6px 0;}
+  .spell-option details.spell{flex:1; min-width:0; margin:0;}
+  .spell-prep-toggle{display:none; align-self:flex-start; flex:0 0 auto; min-width:94px; border-color:var(--card-border); background:rgba(255,255,255,.04);}
+  .statblock.preparing .spell-option.preparable .spell-prep-toggle{display:block;}
+  .spell-prep-toolbar.expanded{flex-wrap:wrap;}
+  .spell-status{display:inline-flex; align-items:center; flex:0 0 auto; border-radius:3px; padding:2px 6px; margin-left:6px; font:10px 'JetBrains Mono',monospace; letter-spacing:.02em; color:var(--parchment-dim); border:1px solid var(--card-border); background:rgba(255,255,255,.035);}
+  .spell-status.prepared{color:var(--ink); border-color:var(--accent); background:var(--accent); font-weight:700;}
+  .spell-status.always{color:#c9a04d; border-color:rgba(201,160,77,.5); background:rgba(201,160,77,.1);}
+  .spell-option.is-prepared details.spell{border:1px solid var(--accent); box-shadow:none;}
+  .spell-option.is-prepared details.spell summary{color:inherit;}
+  .spell-option.is-prepared .spell-prep-toggle{border-color:var(--accent); background:rgba(255,255,255,.04); color:var(--parchment); font-weight:700;}
+  @media(max-width:520px){.spell-option{gap:4px}.spell-prep-toolbar:not(.expanded) .spell-prep-count{font-size:11px}.spell-prep-toolbar:not(.expanded) button{padding:5px 8px;font-size:11px}.spell-prep-toggle{min-width:76px;padding:5px 6px;font-size:10px}}
 
   footer{text-align:center; color:var(--parchment-dim); font-size:13px; padding:20px; opacity:.6;}
 </style>
@@ -361,7 +481,7 @@ const SPELL_META = {
 'Bordão Místico':['ação bônus','toque','1 minuto','Não'],'Druidismo':['ação','9 m','instantânea ou efeito específico','Não'],'Orientação':['ação','toque','conc., até 1 minuto','Sim'],
 'Taumaturgia':['ação','9 m','até 1 minuto','Não'],'Escuridão':['ação','18 m','conc., até 10 minutos','Sim'],'Repreensão Infernal':['reação (quando sofre dano de criatura visível)','18 m','instantânea','Não'],
 'Chama Sagrada':['ação','18 m','instantânea','Não'],'Poupar o Moribundo':['ação','toque','instantânea','Não'],'Bênção':['ação','9 m','conc., até 1 minuto','Sim'],'Curar Ferimentos':['ação','toque','instantânea','Não'],'Arma Espiritual':['ação bônus','18 m','até 1 minuto','Não'],'Sinal de Esperança':['ação','9 m','conc., até 1 minuto','Sim'],'Revivificar':['ação','toque','instantânea','Não'],'Infligir Ferimentos':['ação','toque','instantânea','Não'],'Escudo da Fé':['ação bônus','18 m','conc., até 10 minutos','Sim'],'Perdição':['ação','9 m','conc., até 1 minuto','Sim'],'Raio Guiador':['ação','36 m','1 rodada','Não'],'Comando':['ação','18 m','1 rodada','Não'],'Ajuda':['ação','9 m','8 horas','Não'],'Oração Curativa':['10 minutos','9 m','instantânea','Não'],'Falar com os Mortos':['ação','3 m','10 minutos','Não'],'Animar Mortos':['1 minuto','3 m','instantânea (cria servo por 24 horas)','Não'],'Espíritos Guardiões':['ação','pessoal (emanação de 4,5 m)','conc., até 10 minutos','Sim'],'Zona da Verdade':['ação','18 m','10 minutos','Não'],
-'Criar Chamas':['ação bônus','pessoal','10 minutos','Não'],'Mensagem':['ação','36 m','1 rodada','Não'],'Marca do Predador':['ação bônus','27 m','conc., até 1 hora','Sim'],'Palavra Curativa':['ação bônus','18 m','instantânea','Não'],'Passos Largos':['ação','toque','1 hora','Não'],'Passos sem Rastro':['ação','pessoal (emanação de 9 m)','conc., até 1 hora','Sim'],'Saraivada de Espinhos':['ação bônus (após acertar ataque à distância)','pessoal','instantânea','Não'],'Absorver Elementos':['reação (ao sofrer dano dos tipos indicados)','pessoal','1 rodada','Não'],'Arma Mágica':['ação bônus','toque','1 hora','Não'],'Auxílio':['ação','9 m','8 horas','Não'],'Falar com Animais':['ação (ou ritual)','pessoal','10 minutos','Não'],'Golpe de Zephyr':['ação bônus','pessoal','conc., até 1 minuto','Sim'],'Banimento':['ação','9 m','conc., até 1 minuto','Sim'],'Guardião da Fé':['ação','9 m','8 horas','Não'],'Proteção contra a Morte':['ação','toque','8 horas','Não'],'Inseto Gigante':['ação','9 m','conc., até 10 minutos','Sim'],'Malogro':['ação','9 m','instantânea','Não'],'Metamorfose':['ação','18 m','conc., até 1 hora','Sim'],'Movimentação Livre':['ação','toque','1 hora','Não'],'Muralha de Fogo':['ação','36 m','conc., até 1 minuto','Sim'],'Pele de Pedra':['ação','toque','conc., até 1 hora','Sim'],'Vinha Esmagadora':['ação bônus','9 m','conc., até 1 minuto','Sim']
+'Criar Chamas':['ação bônus','pessoal','10 minutos','Não'],'Mensagem':['ação','36 m','1 rodada','Não'],'Marca do Predador':['ação bônus','27 m','conc., até 1 hora','Sim'],'Palavra Curativa':['ação bônus','18 m','instantânea','Não'],'Passos Largos':['ação','toque','1 hora','Não'],'Passos sem Rastro':['ação','pessoal (emanação de 9 m)','conc., até 1 hora','Sim'],'Salto':['ação bônus','toque','1 minuto','Não'],'Saraivada de Espinhos':['ação bônus (após acertar ataque à distância)','pessoal','instantânea','Não'],'Absorver Elementos':['reação (ao sofrer dano dos tipos indicados)','pessoal','1 rodada','Não'],'Arma Mágica':['ação bônus','toque','1 hora','Não'],'Auxílio':['ação','9 m','8 horas','Não'],'Falar com Animais':['ação (ou ritual)','pessoal','10 minutos','Não'],'Golpe de Zephyr':['ação bônus','pessoal','conc., até 1 minuto','Sim'],'Banimento':['ação','9 m','conc., até 1 minuto','Sim'],'Guardião da Fé':['ação','9 m','8 horas','Não'],'Proteção contra a Morte':['ação','toque','8 horas','Não'],'Inseto Gigante':['ação','9 m','conc., até 10 minutos','Sim'],'Malogro':['ação','9 m','instantânea','Não'],'Metamorfose':['ação','18 m','conc., até 1 hora','Sim'],'Movimentação Livre':['ação','toque','1 hora','Não'],'Muralha de Fogo':['ação','36 m','conc., até 1 minuto','Sim'],'Pele de Pedra':['ação','toque','conc., até 1 hora','Sim'],'Vinha Esmagadora':['ação bônus','9 m','conc., até 1 minuto','Sim']
 };
 function spellSummary(sp){
   const m=SPELL_META[sp[0]];
@@ -383,6 +503,7 @@ const CONDITIONS = ['Caído','Amedrontado','Envenenado','Paralisado','Concentra�
 const chars = [
 {
   id:'berrian', accent:'var(--c-berrian)', name:'Berrian Liadon', subtitle:'Guardião (Senhor das Feras) 7 · Elfo Silvestre',
+  prepareLimit:7, prepareGroups:['Magias aprendidas'],
   ac:16, hp:60, speed:'13,5m · escalada 13,5m · natação 13,5m', initValue:4, initFormula:'Destreza',
   abilities:[['FOR',10,'+0'],['DES',18,'+4'],['CON',14,'+2'],['INT',8,'-1'],['SAB',16,'+3'],['CAR',8,'-1']],
   saves:'Destreza +7, Força +3',
@@ -421,16 +542,17 @@ const chars = [
   resources:[{key:'marca', label:'Marca do Predador', max:3, reset:'long'}, {key:'lvl1', label:'1º Círculo', max:4, reset:'long'}, {key:'lvl2', label:'2º Círculo', max:3, reset:'long'}],
   spells:[
     {group:'Magias sempre aprendidas', items:[
-      ['Marca do Predador','ação bônus · conc.',M('ação bônus','27 m','conc., até 1h')+'Marca uma criatura visível como presa: todo ataque seu que acertar ela causa +1d6 de dano Energético extra. Vantagem em Percepção ou Sobrevivência pra rastreá-la. Se o alvo morrer antes do fim da magia, pode transferir a marca pra outro alvo com uma ação bônus.'],
-      ['Palavra Curativa','ação bônus',M('ação bônus','18 m','instantânea')+'Cura 2d4 + Sabedoria numa criatura visível a até 18m. <b>Uso sem gastar espaço</b> (Iniciado em Magia), 1x por descanso longo:',{key:'palavra',max:1,reset:'long'}],
-      ['Passos Largos','ação',M('ação','toque','1 hora')+'+10 pés (3m) de deslocamento no alvo tocado. <b>Uso sem gastar espaço</b> (racial), 1x por descanso longo:',{key:'largos',max:1,reset:'long'}],
+      ['Marca do Predador','ação bônus · conc.',M('ação bônus','27 m','conc., até 1h')+'Marca uma criatura visível como presa: todo ataque seu que acertar ela causa +1d6 de dano Energético extra. Vantagem em Percepção ou Sobrevivência pra rastreá-la. Se o alvo morrer antes do fim da magia, pode transferir a marca pra outro alvo com uma ação bônus.<br><strong>Em Níveis Superiores:</strong> usando espaço de 3º ou 4º círculo, a concentração pode durar até 8 horas; com espaço de 5º círculo ou superior, até 24 horas.'],
+      ['Palavra Curativa','ação bônus',M('ação bônus','18 m','instantânea')+'Cura 2d4 + Sabedoria numa criatura visível a até 18m. <b>Uso sem gastar espaço</b> (Iniciado em Magia), 1x por descanso longo:<br><strong>Em Níveis Superiores:</strong> a cura aumenta em 1d4 por nível do espaço acima do 1º.',{key:'palavra',max:1,reset:'long'}],
+      ['Passos Largos','ação',M('ação','toque','1 hora')+'+10 pés (3m) de deslocamento no alvo tocado. <b>Uso sem gastar espaço</b> (racial), 1x por descanso longo:<br><strong>Em Níveis Superiores:</strong> afeta uma criatura adicional por nível do espaço acima do 1º.',{key:'largos',max:1,reset:'long'}],
       ['Passos sem Rastro','ação · conc.',M('ação','pessoal (emanação de 9 m)','conc., até 1h')+'Você e cada criatura à sua escolha na emanação de 9 m ganham +10 em testes de Destreza (Furtividade) e não deixam rastros. <b>Uso sem gastar espaço</b> (racial), 1x por descanso longo:',{key:'semrastro',max:1,reset:'long'}]
     ]},
     {group:'Magias aprendidas', items:[
-      ['Saraivada de Espinhos','ação bônus',M('ação bônus (imediatamente após acertar um ataque com arma à distância)','pessoal','instantânea')+'O alvo e cada criatura a até 1,5m fazem TR de Destreza, sofrendo 1d10 perfurante se falharem ou metade no sucesso.'],
+      ['Saraivada de Espinhos','ação bônus',M('ação bônus (imediatamente após acertar um ataque com arma à distância)','pessoal','instantânea')+'O alvo e cada criatura a até 1,5m fazem TR de Destreza, sofrendo 1d10 perfurante se falharem ou metade no sucesso.<br><strong>Em Níveis Superiores:</strong> o dano aumenta em 1d10 por nível do espaço acima do 1º, até o máximo de 6d10.'],
       ['Absorver Elementos','reação',M('reação (ao sofrer dano de ácido, frio, elétrico, fogo ou trovejante)','pessoal','1 rodada')+'Reduz pela metade o dano daquele ataque. Até o fim do seu próximo turno, seu próximo acerto corpo a corpo causa +1d6 de dano extra do mesmo tipo.'],
-      ['Arma Mágica','ação bônus',M('ação bônus','toque','1 hora')+'A arma tocada vira mágica e recebe +1 nas jogadas de ataque e de dano.'],
-      ['Auxílio','ação',M('ação','9 m','8 horas')+'Até 3 criaturas à sua escolha ganham +5 nos PV máximos e nos PV atuais enquanto durar a magia.'],
+      ['Arma Mágica','ação bônus',M('ação bônus','toque','1 hora')+'A arma tocada vira mágica e recebe +1 nas jogadas de ataque e de dano.<br><strong>Em Níveis Superiores:</strong> com espaço de 4º ou 5º círculo, o bônus passa a +2; com espaço de 6º círculo ou superior, passa a +3.'],
+      ['Auxílio','ação',M('ação','9 m','8 horas')+'Até 3 criaturas à sua escolha ganham +5 nos PV máximos e nos PV atuais enquanto durar a magia.<br><strong>Em Níveis Superiores:</strong> cada criatura recebe mais 5 PV máximos e atuais por nível do espaço acima do 2º.'],
+      ['Salto','ação bônus',M('ação bônus','toque','1 minuto','V, S, M (uma perna traseira de gafanhoto)')+'Você toca uma criatura voluntária. Uma vez em cada um dos turnos dela, até o fim da magia, ela pode saltar até 9 m gastando 3 m de deslocamento.<br><strong>Em Níveis Superiores:</strong> você pode afetar uma criatura adicional por nível do espaço acima do 1º.'],
       ['Falar com Animais','ação ou ritual',M('ação ou ritual','pessoal','10 minutos')+'Permite comunicação com bestas por 10 minutos; elas entendem você e podem compartilhar informações da região.'],
       ['Golpe de Zephyr','ação bônus · conc.',M('ação bônus','pessoal','conc., até 1 min')+'Você se move como o vento: até o fim da magia, seu movimento não provoca ataques de oportunidade. Uma vez até o fim da magia, você pode se dar vantagem numa jogada de ataque com arma no seu turno; se o ataque acertar, causa +1d8 de dano Energético extra. Acertando ou errando, seu deslocamento aumenta em 9m até o final desse turno.'],
       ['Localizar Objeto','ação · conc.',M('ação','pessoal (até 300 m)','conc., até 10 min')+'Descreva ou nomeie um objeto familiar. Você sente a direção de sua localização se estiver a até 300 m; se estiver em movimento, você sabe a direção do movimento. Pode localizar um objeto específico que tenha visto de perto (até 9 m) ao menos uma vez, ou o objeto mais próximo de um tipo específico, como uma peça de roupa, joia, móvel, ferramenta ou arma. A magia não localiza o objeto se qualquer espessura de chumbo bloquear um caminho direto entre você e ele.']
@@ -442,14 +564,14 @@ const chars = [
     ]}
   ],
   beast:{
-    name:'Fera da Terra', kind:'Fera Média, Neutra', ac:16, hp:35, init:'+2 (12)', speed:'12 m, Escalada 12 m',
+    name:'Fera da Terra', kind:'Fera Média, Neutra', ac:16, hp:40, init:'+2 (12)', speed:'12 m, Escalada 12 m',
     abilities:[['FOR',14,'+2'],['DES',14,'+2'],['CON',15,'+2'],['INT',8,'-1'],['SAB',14,'+2'],['CAR',11,'+0']],
     senses:'Visão no Escuro 18 m, Percepção Passiva 12',
     languages:'Compreende comum, élfico, dracônico e goblin',
     traits:[['Vínculo Primal','Adicione seu Bônus de Proficiência a qualquer teste de atributo ou salvaguarda que a fera realizar.']],
     actions:[['Golpe da Fera','<i>Jogada de Ataque Corpo a Corpo:</i> +6, alcance 1,5 m. <i>Dano:</i> 1d8 + 5 de dano Contundente. Se a fera se moveu pelo menos 6 metros em direção ao alvo antes do acerto, o alvo sofre 1d6 pontos de dano adicional do mesmo tipo e tem a condição Caído se for uma criatura Grande ou menor.']]
   },
-  tactic:'Abre o combate usando Marca do Predador (ação bônus) no alvo mais perigoso. Com Ataque Extra, ataca duas vezes por ação. A ação bônus pode ser usada para Saraivada de Espinhos, Arma Mágica ou para comandar a fera, conforme a situação e as maestrias realmente escolhidas. De longe, o Arco Curto causa 1d6+7, e Saraivada de Espinhos entra logo após o acerto. A fera age no seu turno: Esquivar é de graça, qualquer outra ação custa a ação bônus; no nível 7, ao comandá-la a realizar uma ação, você também pode dar uma ação bônus de Disparada, Desengajar, Esquivar ou Ajudar, e pode escolher dano Energético nos acertos da fera. Você pode sacrificar um ataque da ação Atacar pra ordenar o Golpe da Fera (+6, 1d8+5; se ela correr 6m antes, +1d6 e Caído). Aparar (reação) soma +3 na CA contra corpo a corpo até o próximo turno.'
+  tactic:'Plano principal: abrir o combate usando Marca do Predador (ação bônus) no alvo prioritário. Com Ataque Extra e as duas armas Leves, a ação Atacar permite três ataques no turno: dois pela característica Ataque Extra e um ataque adicional da propriedade Leve, incorporado à ação pela maestria Nick da Cimitarra. Para derrubar o alvo, começar sacrificando um desses ataques e substituí-lo pelo Golpe da Fera: se a fera se mover pelo menos 6 m em linha reta em direção ao alvo antes de acertar, causa +1d6 e deixa Caída uma criatura Grande ou menor. Depois da queda, fazer os ataques restantes a até 1,5 m para aproveitar a Vantagem da condição Caído. A Espada Curta aplica Vex ao acertar, concedendo Vantagem no próximo ataque contra o mesmo alvo. A ideia é concentrar o dano da fera e dos ataques restantes nesse alvo. Defesa: guardar a Reação para escolher entre Aparar (Duelista Defensivo: +3 na CA contra o ataque corpo a corpo que acertou) ou Absorver Elementos (reduz pela metade dano de ácido, frio, elétrico, fogo ou trovejante); são opções concorrentes para a mesma Reação. Se precisar sobreviver e reposicionar, considerar Golpe de Zephyr para se afastar sem provocar Ataques de Oportunidade, mantendo a possibilidade de causar dano conforme a magia.'
 },
 {
   id:'matthyas', accent:'var(--c-matthyas)', name:'Matthyas Bisnerk', subtitle:'Ladino (Assassino) 7 · Humano',
@@ -463,7 +585,6 @@ const chars = [
     ['Maestria em Armas','Cada tipo de arma possui uma maestria: uma habilidade especial que representa técnicas e exercícios próprios daquela arma. Você pode escolher maestrias para dois tipos de armas e trocar uma escolha ao terminar um descanso longo.'],
     ['Ação Ardilosa','Ação bônus para Correr, Desengajar ou Esconder-se.'],
     ['Mira Firme','Ação bônus: vantagem na próxima jogada de ataque no turno atual — só se não tiver se movido neste turno. Após usar, Deslocamento vira 0 até o fim do turno.'],
-    ['Golpe Astuto ','Ao causar Ataque Furtivo, pode sacrificar 1d6 do dano para um efeito: Envenenar (salvaguarda de Constituição CD 15; se falhar, Envenenado por 1 minuto, repetindo a salvaguarda ao fim de cada turno; exige Kit de Veneno consigo) · Retirada (imediatamente após o ataque, move até metade do Deslocamento sem provocar Ataques de Oportunidade) · Tropeço (alvo Grande ou menor faz salvaguarda de Destreza CD 15 ou fica Caído).'],
     ['Esquiva Sobrenatural','Reação, quando um atacante que ele consegue ver acerta um golpe nele: reduz o dano daquele ataque pela metade.'],
     ['Evasão','Quando for submetido a um efeito que permita salvaguarda de Destreza para sofrer metade do dano, não sofre dano se passar e sofre apenas metade se falhar.'],
     ['Talento Confiável','Sempre que fizer um teste de atributo que permita adicionar seu bônus de proficiência, trate qualquer resultado 9 ou menor no d20 como 10.'],
@@ -471,6 +592,11 @@ const chars = [
     ['Talento: Velocista','Aumenta a Destreza em 1 e o deslocamento em 3m. Correr em terreno difícil não custa deslocamento extra. Ataques de Oportunidade contra ele têm desvantagem.'],
     ['Mão Gélida (item narrativo)','Sua mão esquerda foi substituída por uma mão de gelo. O bônus de dano não está aplicado aos ataques listados.'],
     ['Livro do Deus Ladino (item narrativo)','Quando Matthyas usa a ação bônus para se Esconder, recebe +6 m de deslocamento no próximo turno.']
+  ],
+  cunningFeatures:[
+    ['Envenenar','−1d6 do Ataque Furtivo','Sacrifique 1d6 do Ataque Furtivo. Também exige um Kit de Veneno.','Ao acertar um ataque que permita aplicar Ataque Furtivo.','O alvo faz uma salvaguarda de Constituição (CD 15). Se falhar, fica Envenenado por 1 minuto e pode repetir a salvaguarda ao fim de cada turno, encerrando a condição em caso de sucesso. Enquanto Envenenado, tem Desvantagem em jogadas de ataque e testes de atributo.'],
+    ['Retirada','−1d6 do Ataque Furtivo','Sacrifique 1d6 do Ataque Furtivo.','Imediatamente após acertar um ataque com Ataque Furtivo.','Mova-se até metade do seu Deslocamento sem provocar Ataques de Oportunidade. Ideal para atacar e sair do alcance, preservando sua função de combatente móvel em vez de permanecer na linha de frente.'],
+    ['Tropeço','−1d6 do Ataque Furtivo','Sacrifique 1d6 do Ataque Furtivo.','Ao acertar um ataque que permita aplicar Ataque Furtivo.','O alvo, se for Grande ou menor, faz uma salvaguarda de Destreza (CD 15). Se falhar, fica Caído. Isso pode abrir espaço para ataques corpo a corpo dos aliados com Vantagem, desde que estejam a até 1,5 m do alvo.']
   ],
   raceTraits:[
     ['Deslocamento','9m (base, antes do bônus de Velocista).'],
@@ -489,11 +615,11 @@ const chars = [
   ],
   bonus:['Ação Ardilosa (Correr / Desengajar / Esconder-se)', 'Mira Firme (vantagem no próximo ataque, só se não se moveu)'],
   resources:[{key:'sortudo', label:'Sortudo', max:3, reset:'long'}, {key:'inspiracao', label:'Inspiração Heroica', max:1, reset:'long'}, {key:'sneak', label:'Ataque Furtivo', max:1, reset:'turn'}],
-  tactic:'Abre o combate buscando Vantagem na Iniciativa. Na primeira rodada, Assassinar concede Vantagem contra criaturas que ainda não tiveram turno; se o Ataque Furtivo acertar nessa rodada, acrescenta +7 de dano do tipo da arma, além do Ataque Furtivo. Em turnos parado (sem se mover), usa Mira Firme pra garantir vantagem no ataque. Golpe Astuto entra quando vale a pena trocar dano bruto por controle (Envenenar/Tropeço) ou reposicionamento seguro (Retirada). Daí em diante, segue o mesmo padrão da Surina: se estiver perto do alvo ou com um aliado adjacente a ele, usa isso pra manter o furtivo ativo; senão, prioriza se esconder de novo antes de atacar. Evita ficar parado perto do inimigo — ataca e desengaja (Ação Ardilosa) sempre que possível.'
+  tactic:'ESTRATÉGIA PRINCIPAL — Abrir o combate buscando uma Iniciativa alta: Assassinar já concede Vantagem na Iniciativa e, na primeira rodada, dá Vantagem nos ataques contra criaturas que ainda não realizaram o turno. Se acertar o Ataque Furtivo nessa rodada, o golpe soma o dano normal da arma +4d6 do Ataque Furtivo +7 de dano adicional do tipo da arma. Depois de atacar, priorizar sair do alcance em vez de permanecer exposto: pode usar Golpe Astuto — Retirada, sacrificando 1d6 do Ataque Furtivo para mover até metade do Deslocamento sem provocar Ataques de Oportunidade; ou usar Ação Ardilosa para Desengajar sem sacrificar dano, se a Ação Bônus estiver livre. OPÇÃO DE CONTROLE — Se aceitar permanecer perto do alvo e correr o risco de receber um ataque, pode trocar 1d6 do Ataque Furtivo por Envenenar (salvaguarda de Constituição CD 15; exige Kit de Veneno; se falhar, fica Envenenado, sofrendo Desvantagem em jogadas de ataque e testes de atributo, não em salvaguardas) ou por Tropeço (salvaguarda de Destreza CD 15; alvo Grande ou menor fica Caído se falhar). IDEIAS ADICIONAIS — Aproveitar Vex da rapieira/espada curta: ao acertar, ganha Vantagem no próximo ataque contra o mesmo alvo antes do fim do próximo turno. Quando não precisar se mover, Mira Firme dá Vantagem no próximo ataque, mas zera o Deslocamento naquele turno. Se precisar se reposicionar sem gastar o dado do Ataque Furtivo, Ação Ardilosa: Desengajar; se precisar escapar e ainda preservar a Ação Bônus, Golpe Astuto: Retirada. Sortudo pode garantir Vantagem num teste de d20 próprio ou impor Desvantagem num ataque contra ele. Se for atingido por um ataque que consiga ver, Esquiva Sobrenatural usa a Reação para reduzir aquele dano pela metade; Evasão ajuda contra efeitos de área que exigem salvaguarda de Destreza. A prioridade é entrar, concentrar o dano e sair — Matthyas é um atacante móvel, não um personagem para ficar tankando golpes.'
 },
 {
   id:'surina', accent:'var(--c-surina)', name:'Surina Narghat', subtitle:'Ladina (Assaltante) 7 · Draconato Vermelho',
-  ac:13, hp:38, speed:'12m (Mobile)', initValue:2, initFormula:'Destreza',
+  ac:13, hp:41, speed:'12m (Mobile)', initValue:2, initFormula:'Destreza',
   abilities:[['FOR',9,'-1'],['DES',15,'+2'],['CON',10,'+0'],['INT',11,'+0'],['SAB',14,'+2'],['CAR',14,'+2']],
   saves:'Destreza +5, Inteligência +3',
   classe:'Ladina Assaltante',
@@ -518,10 +644,11 @@ const chars = [
   ],
   bonus:['Ação Ardilosa / Mãos Rápidas'],
   resources:[{key:'sneak', label:'Ataque Furtivo disponível (este turno)', max:1, reset:'turn'},{key:'breath', label:'Sopro de Fogo', max:1, reset:'short'}],
-  tactic:'No nível 7, ganha Evasão e Ataque Furtivo 4d6; os PV passam a 38 usando a média de 5 PV por nível de Ladina (CON +0). Chega perto, bate, desengaja — hit-and-run. Com CA e PV mais baixos do grupo, evite deixá-la trocando golpe direto com um inimigo forte. O sopro de fogo é ótimo como abertura contra 2+ inimigos agrupados, mas só recarrega num descanso, então use com critério.'
+  tactic:'No nível 7, ganha Evasão e Ataque Furtivo 4d6; os PV são 41: ela rolou 8 no d8 ao subir de nível, em vez de usar a média. A tática é simples: aproxima-se, ataca e usa a Ação Ardilosa para Desengajar com a ação bônus, evitando permanecer engajada e trocar golpes — sua CA e seus PV são baixos. Contra um único inimigo, mantém esse padrão de ataque e retirada. O Sopro de Fogo é para quando houver dois ou mais inimigos agrupados dentro do cone, aproveitando o dano em área; não é necessário gastá-lo contra um alvo isolado.'
 },
 {
   id:'aethelflaed', accent:'var(--c-aethelflaed)', name:'Æthelflæd Blackwood', subtitle:'Druida (Círculo da Lua) 7 · Meio-elfa',
+  prepareLimit:11, prepareGroups:['Magias preparadas (1º círculo)','Magias preparadas (2º círculo)','Magias preparadas (3º círculo)','Magias preparadas (4º círculo)'],
   ac:14, hp:52, speed:'9m', initValue:1, initFormula:'Destreza',
   abilities:[['FOR',10,'+0'],['DES',13,'+1'],['CON',15,'+2'],['INT',12,'+1'],['SAB',18,'+4'],['CAR',10,'+0']],
   saves:'Inteligência +4, Sabedoria +7',
@@ -560,42 +687,43 @@ const chars = [
       ['Orientação','ação · toque · conc. 1min','Toca uma criatura voluntária. Antes da magia acabar, o alvo pode rolar 1d4 e somar a um teste de habilidade (perícia ou atributo) à escolha dele — não vale pra ataque nem TR.']
     ]},
     {group:'Magias preparadas (1º círculo)', items:[
-      ['Amizade Animal','ação · 24h, sem conc.','Convence uma besta pequena/média de que você não é ameaça; TR de Sabedoria ou fica encantada por 24h (quebra se você ou aliado a atacar).'],
+      ['Amizade Animal','ação · 24h, sem conc.','Convence uma besta pequena/média de que você não é ameaça; TR de Sabedoria ou fica encantada por 24h (quebra se você ou aliado a atacar).<br><strong>Em Níveis Superiores:</strong> afeta uma besta adicional por nível do espaço acima do 1º.'],
       ['Constrição','ação · alcance 27m · conc. 1min','Vinhas brotam num quadrado de 6m, virando terreno difícil. TR de Força ou fica impedido; solta-se com teste de Força CD 14.'],
       ['Fogo das Fadas','ação · alcance 18m · conc. 1min','Cubo de 6m: cada criatura na área faz TR de Destreza ou fica contornada em luz colorida, emanando penumbra em 3m. Qualquer ataque contra alvo contornado tem vantagem se o atacante puder vê-lo, e o alvo não se beneficia de invisibilidade.'],
-      ['Onda Trovejante','ação · cubo 4,5m','TR de Constituição, 2d8 trovejante (metade no sucesso), empurra 3m quem falhar.']
+      ['Onda Trovejante','ação · cubo 4,5m','TR de Constituição, 2d8 trovejante (metade no sucesso), empurra 3m quem falhar.<br><strong>Em Níveis Superiores:</strong> o dano aumenta em 1d8 por nível do espaço acima do 1º.']
     ]},
     {group:'Magias preparadas (2º círculo)', items:[
       ['Crescer Espinhos','ação · alcance 45m · conc. 10min','Área de 6m de raio vira terreno difícil coberto de espinhos camuflados (Percepção CD da magia pra notar antes de entrar). Quem entra ou se move na área sofre 2d4 perfurante a cada 1,5m percorrido.'],
-      ['Esfera Flamejante','ação · alcance 18m · conc. 1min','Esfera de fogo de 1,5m; quem terminar o turno a até 1,5m dela faz TR de Destreza, sofrendo 2d6 de fogo (metade no sucesso). Ação bônus move a esfera até 9m; se colidir com uma criatura, ela também faz o teste e a esfera para de se mover naquele turno.'],
-      ['Esquentar Metal','ação · alcance 18m · conc. 1min','Escolhe um objeto de metal manufaturado visível; ele fica incandescente e causa 2d8 de fogo em quem o toca fisicamente. Ação bônus nos turnos seguintes repete o dano. Quem estiver segurando/vestindo faz TR de Constituição ou larga o item; se não largar, fica em desvantagem em ataques e testes de atributo até o início do próximo turno dele.'],
-      ['Imobilizar Pessoas','ação · alcance 18m · conc. 1min','Um humanoide faz TR de Sabedoria ou fica paralisado; repete o teste no fim de cada turno dele.'],
+      ['Esfera Flamejante','ação · alcance 18m · conc. 1min','Esfera de fogo de 1,5m; quem terminar o turno a até 1,5m dela faz TR de Destreza, sofrendo 2d6 de fogo (metade no sucesso). Ação bônus move a esfera até 9m; se colidir com uma criatura, ela também faz o teste e a esfera para de se mover naquele turno.<br><strong>Em Níveis Superiores:</strong> o dano aumenta em 1d6 por nível do espaço acima do 2º.'],
+      ['Esquentar Metal','ação · alcance 18m · conc. 1min','Escolhe um objeto de metal manufaturado visível; ele fica incandescente e causa 2d8 de fogo em quem o toca fisicamente. Ação bônus nos turnos seguintes repete o dano. Quem estiver segurando/vestindo faz TR de Constituição ou larga o item; se não largar, fica em desvantagem em ataques e testes de atributo até o início do próximo turno dele.<br><strong>Em Níveis Superiores:</strong> o dano aumenta em 1d8 por nível do espaço acima do 2º.'],
+      ['Imobilizar Pessoas','ação · alcance 18m · conc. 1min','Um humanoide faz TR de Sabedoria ou fica paralisado; repete o teste no fim de cada turno dele.<br><strong>Em Níveis Superiores:</strong> afeta um humanoide adicional por nível do espaço acima do 2º; os alvos precisam estar a até 9m uns dos outros.'],
       ['Passos sem Pegadas','ação · conc. 1h','Cada criatura à sua escolha a até 9m (incluindo você) ganha +10 em testes de Destreza (Furtividade) e não pode ser rastreada por meios não-mágicos.'],
       ['Pele de Árvore','ação · toque · conc. 1h','A CA do alvo tocado não pode ser inferior a 16, independente da armadura que estiver usando.'],
-      ['Raio Lunar','ação · alcance 36m · conc. 1min','Coluna de luz de 1,5m de raio; quem está ou entra na área faz TR de Constituição, sofrendo 2d10 radiante (metade no sucesso). Dano dobra contra metamorfos que falharem. Move 9m como ação bônus.'],
+      ['Raio Lunar','ação · alcance 36m · conc. 1min','Coluna de luz de 1,5m de raio; quem está ou entra na área faz TR de Constituição, sofrendo 2d10 radiante (metade no sucesso). Dano dobra contra metamorfos que falharem. Nos turnos seguintes, você pode mover a coluna até 18m usando uma ação.<br><strong>Em Níveis Superiores:</strong> o dano aumenta em 1d10 por nível do espaço acima do 2º.'],
       ['Restauração Menor','ação · toque','Remove uma condição (cego, surdo, paralisado, envenenado etc.) ou uma doença.'],
       ['Sentido Bestial','ação · toque · conc. 1h (ritual)','Toca uma besta voluntária. Pode usar a ação pra ver e ouvir pelos sentidos dela (inclusive sentidos especiais que ela tenha), ficando cega e surda aos próprios sentidos enquanto isso.']
     ]},
     {group:'Magias preparadas (3º círculo)', items:[
-      ['Convocar Relâmpagos','ação · conc. 10min','Cria uma nuvem de tempestade (cilindro de 3m de altura, 18m de raio) num ponto visível acima de você. Ao conjurar, e em cada turno seguinte usando a ação, chama um raio num ponto sob a nuvem: cada criatura a até 1,5m do ponto faz TR de Destreza, sofrendo 3d10 de elétrico (4d10 se estiver ao ar livre numa tempestade já em curso), metade no sucesso. <strong>Ajuste específico da Ætheoflæd: +2 na CD do teste de resistência desta magia.</strong>'],
-      ['Conjurar Animais','ação · alcance 18m · conc. 1h','Invoca espíritos feéricos em forma de besta pra lutar ao seu lado: escolha 1 besta de ND 2, 2 de ND 1, 4 de ND 1/2, ou 8 de ND 1/4 (o mestre fornece as estatísticas). Elas agem como aliadas, obedecem seus comandos e rolam iniciativa própria.'],
-      ['Dissipar Magia','ação · alcance 36m','Encerra uma magia ativa de nível 3 ou menor num alvo. Contra magia de nível 4+, faz um teste de habilidade de conjuração (CD 10 + nível da magia) pra ver se dissipa.'],
+      ['Convocar Relâmpagos','ação · conc. 10min','Cria uma nuvem de tempestade (cilindro de 3m de altura, 18m de raio) num ponto visível acima de você. Ao conjurar, e em cada turno seguinte usando a ação, chama um raio num ponto sob a nuvem: cada criatura a até 1,5m do ponto faz TR de Destreza, sofrendo 3d10 de elétrico (4d10 se estiver ao ar livre numa tempestade já em curso), metade no sucesso. <strong>Ajuste específico da Ætheoflæd: +2 na CD do teste de resistência desta magia.</strong><br><strong>Em Níveis Superiores:</strong> o dano aumenta em 1d10 por nível do espaço acima do 3º.'],
+      ['Conjurar Animais','ação · alcance 18m · conc. 1h','Invoca espíritos feéricos em forma de besta pra lutar ao seu lado: escolha 1 besta de ND 2, 2 de ND 1, 4 de ND 1/2, ou 8 de ND 1/4 (o mestre fornece as estatísticas). Elas agem como aliadas, obedecem seus comandos e rolam iniciativa própria.<br><strong>Em Níveis Superiores:</strong> com espaço de 5º círculo, invoca o dobro da quantidade escolhida; com 7º, o triplo; com 9º, o quádruplo. Æthelflæd ainda não alcança esses círculos no nível 7.'],
+      ['Dissipar Magia','ação · alcance 36m','Encerra uma magia ativa de nível 3 ou menor num alvo. Contra magia de nível 4+, faz um teste de habilidade de conjuração (CD 10 + nível da magia) pra ver se dissipa.<br><strong>Em Níveis Superiores:</strong> ao usar um espaço de 4º círculo ou superior, encerra automaticamente efeitos de magia no alvo se o nível da magia for igual ou inferior ao espaço usado.'],
       ['Muralha de Vento','ação · alcance 36m · conc. 1min','Cria uma muralha de vento forte (até 15m de comprimento, 4,5m de altura, 0,3m de grossura) num formato contínuo à escolha. Bloqueia fumaça, neblina, gases e projéteis pequenos ou menores; criaturas voadoras pequenas ou menores não conseguem atravessar. Criaturas Grandes ou menores que tentem atravessar fazem TR de Força ou são jogadas de volta.']
     ]},
     {group:'Magias preparadas (4º círculo)', items:[
       ['Inseto Gigante','ação · alcance 9m · conc. 10min',M('ação','9 m','concentração, até 10 minutos','V, S')+'Transforma até 10 centopeias, 3 aranhas, 5 vespas ou 1 escorpião em versões gigantes. Elas obedecem a comandos verbais e agem no seu turno; o Mestre controla estatísticas, ações e movimento. O efeito termina ao chegar a 0 PV ou quando você usa uma ação para encerrá-lo.'],
-      ['Malogro','ação · alcance 9m',M('ação','9 m','instantânea','V, S')+'Uma criatura visível faz um TR de Constituição: sofre 8d8 de dano necrótico se falhar, ou metade se passar. Não afeta mortos-vivos nem constructos.'],
+      ['Malogro','ação · alcance 9m',M('ação','9 m','instantânea','V, S')+'Uma criatura visível faz um TR de Constituição: sofre 8d8 de dano necrótico se falhar, ou metade se passar. Não afeta mortos-vivos nem constructos.<br><strong>Em Níveis Superiores:</strong> o dano aumenta em 1d8 por nível do espaço acima do 4º.'],
       ['Metamorfose','ação · alcance 18m · conc. 1h',M('ação','18 m','concentração, até 1 hora','V, S, M (um casulo de lagarta)')+'Transforma uma criatura visível em uma besta com ND igual ou inferior ao do alvo. Alvo involuntário faz TR de Sabedoria; metamorfos passam automaticamente. A forma assume as estatísticas e os PV da besta; ao voltar, recupera os PV que tinha antes. Não pode falar, conjurar magias nem usar equipamento enquanto transformado.'],
       ['Movimentação Livre','ação · toque · 1h',M('ação','toque','1 hora','V, S, M (fita de couro)')+'O alvo ignora terreno difícil; efeitos mágicos não reduzem seu deslocamento nem o deixam paralisado ou impedido. Pode escapar automaticamente de agarrões e amarras não mágicas gastando 1,5m de deslocamento. Não sofre penalidades de movimento ou ataques por estar submerso.'],
-      ['Muralha de Fogo','ação · alcance 36m · conc. 1min',M('ação','36 m','concentração, até 1 minuto','V, S, M (pequeno pedaço de fósforo)')+'Cria uma muralha opaca de até 18m × 6m (ou anel de 6m de diâmetro). Criaturas na área ao surgir fazem TR de Destreza: 5d8 de fogo, metade no sucesso. Um lado escolhido causa 5d8 a quem terminar o turno a até 3m dele ou dentro da muralha; entrar nela pela primeira vez no turno também causa o dano. O outro lado é inofensivo.'],
+      ['Muralha de Fogo','ação · alcance 36m · conc. 1min',M('ação','36 m','concentração, até 1 minuto','V, S, M (pequeno pedaço de fósforo)')+'Cria uma muralha opaca de até 18m × 6m (ou anel de 6m de diâmetro). Criaturas na área ao surgir fazem TR de Destreza: 5d8 de fogo, metade no sucesso. Um lado escolhido causa 5d8 a quem terminar o turno a até 3m dele ou dentro da muralha; entrar nela pela primeira vez no turno também causa o dano. O outro lado é inofensivo.<br><strong>Em Níveis Superiores:</strong> o dano aumenta em 1d8 por nível do espaço acima do 4º.'],
       ['Pele de Pedra','ação · toque · conc. 1h',M('ação','toque','concentração, até 1 hora','V, S, M (pó de diamante de 100 po, consumido)')+'O alvo voluntário ganha resistência a dano de concussão, cortante e perfurante não mágico.'],
       ['Vinha Esmagadora','ação bônus · alcance 9m · conc. 1min',M('ação bônus','9 m','concentração, até 1 minuto','V, S')+'Uma vinha surge em um espaço desocupado. Uma criatura visível a até 9m dela faz TR de Destreza ou é puxada 6m em direção à vinha. Nos turnos seguintes, você pode usar ação bônus para tentar puxar a mesma criatura ou outra.']
     ]}
   ],
-  tactic:'Com Bordão Místico ativo, luta corpo a corpo usando Sabedoria; Convocar Relâmpagos é ótima contra grupos espalhados (dano repetido a cada turno, sem gastar espaço de novo); Muralha de Vento pode bloquear arqueiros e voadores pequenos, ou cobrir uma retirada; Dissipar Magia resolve um efeito mágico perigoso num aliado ou inimigo; Emaranhar/Onda Trovejante também são boas contra grupos. Conjurar Animais soma corpos extras na linha de frente antes de um combate difícil. Quando o combate pedir uma linha de frente extra, escolhe a forma selvagem mais adequada à situação: Lobo Terrível ou Hiena pra dano/controle, Urso Marrom pro maior dano bruto, Aranha Gigante pra imobilizar à distância, Macaco pra escalar e alternar corpo a corpo/distância, Cavalo de Guerra pra mobilidade extrema.'
+  tactic:'ESTRATÉGIA PRINCIPAL — CONJURAR ANIMAIS + FORMA SELVAGEM: Antes de um combate difícil, conjure Conjurar Animais com sua ação e, em seguida, transforme-se em uma besta usando a ação bônus. A concentração continua durante a Forma Selvagem, então as criaturas invocadas permanecem em campo enquanto você entra na linha de frente. Dê instruções verbais simples às criaturas antes de se transformar: na forma de besta você não consegue falar nem conjurar magias. Elas agem no próprio turno e, sem novas ordens, defendem-se de criaturas hostis. Escolha a quantidade e o ND conforme a necessidade e as opções permitidas pelo Mestre. No nível 7, seus espaços chegam apenas ao 4º círculo; Conjurar Animais só aumenta a quantidade a partir do 5º círculo.\n\nFORMAS SELVAGENS — Lobo Atroz: derruba alvos e aproveita Táticas de Grupo quando um aliado está próximo; Urso Pardo: dois ataques no mesmo turno com Ataques Múltiplos; Aranha Gigante: usa Teia para conter à distância e escala superfícies; Cobra Constritora Gigante: prende um alvo com Constrição e tem muitos PV; Javali Gigante: investida para causar dano extra e derrubar; Tigre-dentes-de-sabre: dois ataques de Rasgar e boa mobilidade; Tubarão Caçador: opção especializada para combate subaquático.\n\nCOMBINAÇÕES ALTERNATIVAS — Esquentar Metal + Forma Selvagem: escolha um inimigo com armadura ou arma de metal, conjure a magia e transforme-se com a ação bônus. Nos turnos seguintes, use a ação bônus para repetir o dano enquanto ataca com a besta; lembre-se de que essa ação bônus concorre com outras opções de Forma Selvagem. Imobilizar Pessoas + Forma Selvagem: contra humanoides, tente paralisar o alvo e transforme-se; a concentração continua, e os ataques corpo a corpo feitos a até 1,5m — inclusive os seus ataques na forma de besta — têm vantagem e viram acertos críticos se acertarem. Muralha de Fogo + Forma Selvagem: crie uma barreira para dividir o campo ou limitar passagens e depois entre em Forma Selvagem para pressionar os inimigos sem perder a concentração.\n\nOPÇÕES SITUACIONAIS — Convocar Relâmpagos + Forma Selvagem: útil quando há vários inimigos agrupados ou quando você precisa manter pressão à distância; nos turnos seguintes, chamar outro raio usa sua ação, então você deixa de fazer os ataques da besta naquele turno. Pele de Árvore + Forma Selvagem: alternativa defensiva de menor prioridade; a CA da forma não fica abaixo de 16 enquanto a magia durar. Essas magias de concentração competem entre si — mantenha apenas uma delas ativa. O Bordão Místico é uma opção para lutar na forma normal usando Sabedoria; Dissipar Magia e Muralha de Vento ficam como respostas utilitárias a ameaças específicas. Crescer Espinhos e Esfera Flamejante não fazem parte do plano tático recomendado.'
 },
 {
   id:'nephile', accent:'var(--c-nephile)', name:'Nephile Corven', subtitle:'Clériga (Domínio da Vida) 7 · Meio-elfa',
+  prepareLimit:10, prepareGroups:['Magias preparadas (1º círculo)','Magias preparadas (2º círculo)','Magias preparadas (3º círculo)','Magias preparadas (4º círculo)'],
   ac:15, hp:45, speed:'9m', initValue:2, initFormula:'Destreza',
   abilities:[['FOR',9,'-1'],['DES',14,'+2'],['CON',12,'+1'],['INT',11,'+0'],['SAB',16,'+3'],['CAR',15,'+2']],
   saves:'Sabedoria +6, Carisma +5',
@@ -626,37 +754,37 @@ const chars = [
       ['Taumaturgia','ação · alcance 9m',M('ação','9 m','até 1 minuto')+'Manifestações divinas menores, como voz ampliada, chamas tremulantes ou portas abrindo e fechando.'],
       ['Orientação','ação · toque · conc.',M('ação','toque','conc., até 1 minuto')+'Toca uma criatura voluntária. Antes da magia acabar, ela pode rolar 1d4 e somar o resultado a um teste de atributo.']
     ]},
-    {group:'Magias de domínio (sempre preparadas)', items:[
-      ['Bênção','ação · conc.',M('ação','9 m','conc., até 1 minuto')+'Até 3 criaturas somam 1d4 às jogadas de ataque e aos testes de resistência.'],
-      ['Curar Ferimentos','ação · toque',M('ação','toque','instantânea')+'Cura 1d8 + Sabedoria, mais 3 PV pela Discípula da Vida (magia de 1º círculo).'],
-      ['Arma Espiritual','ação bônus',M('ação bônus','18 m','1 minuto')+'Cria uma arma espectral que ataca causando 1d8 + Sabedoria de dano de força. Nos turnos seguintes, pode ser movida e usada para atacar com uma ação bônus.'],
+    {group:'Magias de domínio', items:[
+      ['Bênção','ação · conc.',M('ação','9 m','conc., até 1 minuto')+'Até 3 criaturas somam 1d4 às jogadas de ataque e aos testes de resistência.<br><strong>Em Níveis Superiores:</strong> afeta uma criatura adicional por nível do espaço acima do 1º.'],
+      ['Curar Ferimentos','ação · toque',M('ação','toque','instantânea')+'Cura 1d8 + Sabedoria, mais 3 PV pela Discípula da Vida (magia de 1º círculo).<br><strong>Em Níveis Superiores:</strong> a cura aumenta em 1d8 por nível do espaço acima do 1º. A Discípula da Vida passa a acrescentar 2 + o nível do espaço usado; Curandeira Abençoada também recupera essa mesma quantidade de PV para Nephile.'],
+      ['Arma Espiritual','ação bônus',M('ação bônus','18 m','1 minuto')+'Cria uma arma espectral que ataca causando 1d8 + Sabedoria de dano de força. Nos turnos seguintes, pode ser movida e usada para atacar com uma ação bônus.<br><strong>Em Níveis Superiores:</strong> o dano aumenta em 1d8 para cada dois níveis do espaço acima do 2º.'],
       ['Restauração Menor','ação · toque',M('ação','toque','instantânea')+'Encerra uma condição como cego, surdo, paralisado ou envenenado, ou cura uma doença.'],
       ['Sinal de Esperança','ação · conc.',M('ação','9 m','conc., até 1 minuto')+'Criaturas escolhidas na área têm vantagem em testes de resistência de Sabedoria e testes contra a morte, e recuperam o máximo possível de PV de qualquer cura recebida.'],
       ['Revivificar','ação · toque',M('ação','toque','instantânea')+'Toca uma criatura que morreu há no máximo 1 minuto; ela volta à vida com 1 PV. Consome diamantes no valor de 300 po.']
     ]},
-    {group:'Magias de domínio (4º círculo, sempre preparadas)', items:[
+    {group:'Magias de domínio (4º círculo)', items:[
       ['Proteção contra a Morte','ação · toque · 8h',M('ação','toque','8 horas','V, S')+'A primeira vez que o alvo cairia a 0 PV por dano, fica com 1 PV e a magia termina. Também anula um efeito que o mataria instantaneamente sem causar dano.'],
       ['Guardião da Fé','ação · alcance 9m · 8h',M('ação','9 m','8 horas','V')+'Invoca um guardião espectral Grande em espaço desocupado visível. Cada criatura hostil que entrar a até 3m dele pela primeira vez no turno faz TR de Destreza: sofre 20 de dano radiante se falhar ou metade se passar. O guardião desaparece após causar 60 de dano no total.']
     ]},
     {group:'Magias preparadas (escolhidas)', items:[
-      ['Infligir Ferimentos','ação · ataque corpo a corpo com magia',M('ação','toque','instantânea')+'Ataque mágico corpo a corpo; causa 3d10 de dano necrótico se acertar.'],
+      ['Infligir Ferimentos','ação · ataque corpo a corpo com magia',M('ação','toque','instantânea')+'Ataque mágico corpo a corpo; causa 3d10 de dano necrótico se acertar.<br><strong>Em Níveis Superiores:</strong> o dano aumenta em 1d10 por nível do espaço acima do 1º.'],
       ['Escudo da Fé','ação bônus · conc.',M('ação bônus','18 m','conc., até 10 minutos')+'Uma criatura recebe +2 de CA enquanto a magia durar.'],
-      ['Perdição','ação · conc.',M('ação','9 m','conc., até 1 minuto')+'Até 3 criaturas fazem TR de Carisma; se falharem, subtraem 1d4 de suas jogadas de ataque e testes de resistência.'],
-      ['Raio Guiador','ação · alcance 36m',M('ação','36 m','1 rodada')+'Ataque mágico à distância que causa 4d6 de dano radiante. O próximo ataque contra o alvo antes do fim do seu próximo turno tem vantagem.'],
-      ['Comando','ação · alcance 18m',M('ação','18 m','1 rodada')+'Uma criatura que entenda você faz TR de Sabedoria ou obedece a uma ordem de uma palavra no próximo turno. Não funciona em mortos-vivos.'],
-      ['Imobilizar Pessoas','ação · conc.',M('ação','18 m','conc., até 1 minuto')+'Um humanoide faz TR de Sabedoria ou fica paralisado. Repete o teste no fim de cada turno.'],
-      ['Ajuda','ação',M('ação','9 m','8 horas')+'Até 3 criaturas aumentam seus PV máximos e atuais em 5 durante a duração.'],
-      ['Oração Curativa','10 minutos',M('10 minutos','9 m','instantânea')+'Até 6 criaturas escolhidas recuperam 2d8 + Sabedoria PV cada uma, além da cura adicional da Discípula da Vida.'],
+      ['Perdição','ação · conc.',M('ação','9 m','conc., até 1 minuto')+'Até 3 criaturas fazem TR de Carisma; se falharem, subtraem 1d4 de suas jogadas de ataque e testes de resistência.<br><strong>Em Níveis Superiores:</strong> afeta uma criatura adicional por nível do espaço acima do 1º.'],
+      ['Raio Guiador','ação · alcance 36m',M('ação','36 m','1 rodada')+'Ataque mágico à distância que causa 4d6 de dano radiante. O próximo ataque contra o alvo antes do fim do seu próximo turno tem vantagem.<br><strong>Em Níveis Superiores:</strong> o dano aumenta em 1d6 por nível do espaço acima do 1º.'],
+      ['Comando','ação · alcance 18m',M('ação','18 m','1 rodada')+'Uma criatura que entenda você faz TR de Sabedoria ou obedece a uma ordem de uma palavra no próximo turno. Não funciona em mortos-vivos.<br><strong>Em Níveis Superiores:</strong> afeta uma criatura adicional por nível do espaço acima do 1º.'],
+      ['Imobilizar Pessoas','ação · conc.',M('ação','18 m','conc., até 1 minuto')+'Um humanoide faz TR de Sabedoria ou fica paralisado. Repete o teste no fim de cada turno.<br><strong>Em Níveis Superiores:</strong> afeta um humanoide adicional por nível do espaço acima do 2º; os alvos precisam estar a até 9m uns dos outros.'],
+      ['Ajuda','ação',M('ação','9 m','8 horas')+'Até 3 criaturas aumentam seus PV máximos e atuais em 5 durante a duração.<br><strong>Em Níveis Superiores:</strong> os PV máximos e atuais aumentam em mais 5 por nível do espaço acima do 2º.'],
+      ['Oração Curativa','10 minutos',M('10 minutos','9 m','instantânea')+'Até 6 criaturas escolhidas recuperam 2d8 + Sabedoria PV cada uma, além da cura adicional da Discípula da Vida.<br><strong>Em Níveis Superiores:</strong> a cura aumenta em 1d8 por nível do espaço acima do 2º. A Discípula da Vida acrescenta 2 + o nível do espaço usado a cada criatura curada; Curandeira Abençoada também recupera essa mesma quantidade de PV para Nephile.'],
       ['Falar com os Mortos','ação',M('ação','3 m','10 minutos')+'Concede animação temporária a um cadáver para responder até 5 perguntas sobre o que sabia em vida.'],
-      ['Animar Mortos','1 minuto',M('1 minuto','3 m','instantânea')+'Transforma uma pilha de ossos em esqueleto ou um cadáver em zumbi, que fica sob seu controle por 24 horas. Pode comandá-lo mentalmente com ação bônus a até 18 m.'],
-      ['Espíritos Guardiões','ação · conc.',M('ação','pessoal (emanação de 4,5 m)','conc., até 10 minutos')+'Criaturas inimigas na área têm deslocamento reduzido à metade. Quando entram na área pela primeira vez no turno ou começam o turno nela, fazem TR de Sabedoria; se falharem, sofrem 3d8 de dano radiante ou necrótico, metade no sucesso.'],
+      ['Animar Mortos','1 minuto',M('1 minuto','3 m','instantânea')+'Transforma uma pilha de ossos em esqueleto ou um cadáver em zumbi, que fica sob seu controle por 24 horas. Pode comandá-lo mentalmente com ação bônus a até 18 m.<br><strong>Em Níveis Superiores:</strong> usando espaço de 4º círculo ou superior, anima ou recupera o controle de dois mortos-vivos adicionais por nível do espaço acima do 3º.'],
+      ['Espíritos Guardiões','ação · conc.',M('ação','pessoal (emanação de 4,5 m)','conc., até 10 minutos')+'Criaturas inimigas na área têm deslocamento reduzido à metade. Quando entram na área pela primeira vez no turno ou começam o turno nela, fazem TR de Sabedoria; se falharem, sofrem 3d8 de dano radiante ou necrótico, metade no sucesso.<br><strong>Em Níveis Superiores:</strong> o dano aumenta em 1d8 por nível do espaço acima do 3º.'],
       ['Zona da Verdade','ação',M('ação','18 m','10 minutos')+'Cria uma esfera de 4,5 m de raio. Criaturas que falharem no TR de Carisma não conseguem mentir deliberadamente na área; você sabe quem passou ou falhou.']
     ]},
     {group:'Magias preparadas (4º círculo)', items:[
-      ['Banimento','ação · alcance 9m · conc. 1min',M('ação','9 m','concentração, até 1 minuto','V, S, M (item desagradável ao alvo)')+'Uma criatura visível faz TR de Carisma ou é banida. Se for nativa do plano atual, fica incapacitada em um semiplano inofensivo e retorna quando a magia termina. Se for nativa de outro plano, é enviada de volta ao seu plano natal; se a concentração durar 1 minuto inteiro, não retorna.']
+      ['Banimento','ação · alcance 9m · conc. 1min',M('ação','9 m','concentração, até 1 minuto','V, S, M (item desagradável ao alvo)')+'Uma criatura visível faz TR de Carisma ou é banida. Se for nativa do plano atual, fica incapacitada em um semiplano inofensivo e retorna quando a magia termina. Se for nativa de outro plano, é enviada de volta ao seu plano natal; se a concentração durar 1 minuto inteiro, não retorna.<br><strong>Em Níveis Superiores:</strong> afeta uma criatura adicional por nível do espaço acima do 4º.']
     ]}
   ],
-  tactic:'Fica atrás da linha de frente, ou entra no meio do combate se conjurar Espíritos Guardiões (ação normal) — a emanação de 4,5m causa dano contínuo em quem passar perto ou começar o turno ali, então vale a pena ela se aproximar depois de conjurar. Guarda o Preservar Vida (até 35 PV pra distribuir) pra depois de uma rodada ruim, não gasta cedo com dano pequeno. Prefere Raio Guiador ou Infligir Ferimentos como dano — besta leve e martelo de guerra têm limitações (a besta não pode ser usada junto com o escudo, e o martelo não tem proficiência). Revivificar é a rede de segurança se alguém cair — vale lembrar que precisa dos diamantes.'
+  tactic:'ESTRATÉGIA PRINCIPAL — ESPÍRITOS GUARDIÕES + ARMA ESPIRITUAL: Contra inimigos que precisam se aproximar, conjure Espíritos Guardiões para criar uma emanação de 4,5m que reduz o deslocamento dos inimigos e causa dano quando entram na área pela primeira vez no turno ou começam o turno nela. Depois, aproxime-se o suficiente para manter os adversários na emanação e use Arma Espiritual com a ação bônus para atacar sem exigir concentração. No nível 7, um espaço de 4º círculo aumenta Espíritos Guardiões para 4d8; se você reservar esse espaço para Arma Espiritual, ela causa 2d8 + Sabedoria. Como Nephile tem apenas um espaço de 4º círculo, escolha qual das duas receberá esse aprimoramento; a outra pode ser conjurada com um espaço de 2º ou 3º círculo. Pela regra da mesa, você pode conjurar a magia de ação e a magia de ação bônus no mesmo turno. Guardião da Fé também pode ficar ativo junto, pois não exige concentração: posicione-o em um gargalo ou passagem para somar dano radiante quando inimigos se aproximarem.\n\nABERTURA À DISTÂNCIA — RAIO GUIADOR + ARMA ESPIRITUAL: Primeiro acerte Raio Guiador para causar dano radiante e conceder vantagem ao próximo ataque contra aquele alvo; em seguida, use a ação bônus para atacar com Arma Espiritual, aproveitando essa vantagem. Com espaço de 4º círculo, Raio Guiador causa 7d6. Essa combinação também pode preparar a abertura para um aliado.\n\nCONTROLE E EXPLOSÃO — IMOBILIZAR PESSOAS + INFLIGIR FERIMENTOS: Contra humanoides, tente paralisar o alvo com Imobilizar Pessoas. Se a magia funcionar, aproxime-se e, no turno seguinte, use Infligir Ferimentos como ataque corpo a corpo mágico. Um acerto feito a até 1,5m de um alvo paralisado é crítico: Infligir Ferimentos de 1º círculo passa de 3d10 para 6d10; usando espaço de 4º círculo, passa de 6d10 para 12d10 em um crítico. A concentração pode terminar se o alvo passar em um teste de Sabedoria no fim do turno dele.\n\nSUPORTE E CURA — Use Bênção quando o grupo precisar de ataques e salvaguardas mais confiáveis; Perdição quando for melhor enfraquecer vários inimigos; Escudo da Fé quando um aliado precisar de +2 na CA; e Sinal de Esperança quando a prioridade for maximizar curas recebidas e melhorar salvaguardas de Sabedoria e contra a morte. Essas opções exigem concentração e competem com Espíritos Guardiões e Imobilizar Pessoas. Com espaço de 4º círculo, Bênção e Perdição podem alcançar até 6 criaturas. Curar Ferimentos em espaço de 4º círculo restaura 4d8 + 9 PV no aliado, e Curandeira Abençoada recupera mais 6 PV para Nephile. Oração Curativa é excelente depois do combate: em espaço de 4º círculo, cura 4d8 + 9 PV em até seis criaturas; Curandeira Abençoada também cura Nephile em 6 PV.\n\nRECURSOS PREVENTIVOS E EMERGÊNCIAS — Ajuda antes de uma luta perigosa aumenta os PV máximos e atuais de três aliados em 15 por 8 horas quando usada com espaço de 4º círculo, sem concentração. Proteção contra a Morte é uma proteção preventiva para um aliado que corre risco de cair. Preserve Vida distribui até 35 PV entre aliados a até 9m, sem curar cada alvo acima da metade dos seus PV máximos; guarde para uma rodada realmente ruim. Restauração Menor remove condições importantes. Revivificar é a resposta de emergência para alguém morto há até 1 minuto e consome diamantes no valor de 300 po.\n\nPOSICIONAMENTO — Nephile prefere lutar perto o bastante para aproveitar Espíritos Guardiões e Arma Espiritual, mas sem se afastar do grupo. Se a linha de frente estiver estável, pode manter-se atrás e usar Raio Guiador. Guardião da Fé funciona como proteção de área independente da concentração. Não tente manter ao mesmo tempo duas magias de concentração: escolha entre dano contínuo, controle, proteção ou suporte conforme a situação.'
 },
 {
   id:'thireon', accent:'var(--c-thireon)', name:'Tyrion', subtitle:'Guerreiro (Mestre de Batalha) 7 · Anão da Montanha',
@@ -671,11 +799,13 @@ const chars = [
     ['Surto de Ação','Uma vez por descanso curto ou longo: uma ação adicional no seu turno.'],
     ['Combatividade Superior (Mestre de Batalha)','Conhece cinco manobras. Possui 5 dados de superioridade (d8), que recupera após um descanso curto ou longo. CD das manobras: 16.'],
     ['Conheça seu Inimigo','A partir do 7º nível, pode passar pelo menos 1 minuto observando ou interagindo com uma criatura fora de combate para descobrir se ela é igual, superior ou inferior a você em até duas destas características: valor de Força, valor de Destreza, valor de Constituição, Classe de Armadura, pontos de vida atuais ou níveis totais de classe.'],
-    ['Manobra: Ataque Ameaçador','Ao acertar um ataque com arma: soma o dado ao dano e o alvo faz TR de Sabedoria (CD 16) ou fica amedrontado até o fim do seu próximo turno.'],
-    ['Manobra: Ataque Preciso','Antes ou depois de rolar um teste de ataque com arma: gasta 1 dado e soma ao teste — pode transformar um erro em acerto.'],
-    ['Manobra: Golpe Arrasador','Ao acertar um ataque: soma o dado ao dano e força o alvo a um TR de Força (CD 16); se falhar, cai caído.'],
-    ['Manobra: Contra-Atacar','Quando uma criatura errar um ataque corpo a corpo contra você, use sua reação e gaste um dado de superioridade para fazer um ataque corpo a corpo com arma contra ela. Se acertar, some o dado de superioridade ao dano.'],
-    ['Manobra: Golpe do Comandante','Ao realizar a ação Atacar, desista de um dos ataques e use sua ação bônus, gastando um dado de superioridade, para escolher um aliado que possa ver ou ouvir você. Ele usa a reação imediatamente para fazer um ataque com arma e soma o dado de superioridade ao dano.']
+  ],
+  maneuvers:[
+    ['Ataque Ameaçador','Após acertar','1 dado de superioridade.','Depois de acertar um ataque com arma.','Some o dado ao dano. O alvo faz uma salvaguarda de Sabedoria (CD 16); se falhar, fica Amedrontado até o fim do seu próximo turno.'],
+    ['Ataque Preciso','Antes ou depois do ataque','1 dado de superioridade.','Antes ou depois de rolar um ataque com arma.','Some o dado de superioridade à jogada de ataque. Use quando um ataque importante errar por pouco, para tentar transformar a falha em acerto.'],
+    ['Derrubar','Após acertar','1 dado de superioridade.','Depois de acertar um ataque com arma.','Some o dado ao dano. O alvo faz uma salvaguarda de Força (CD 16); se falhar, fica Caído.'],
+    ['Contra-Atacar','Reação','1 reação e 1 dado de superioridade.','Quando uma criatura errar um ataque corpo a corpo contra você.','Faça um ataque corpo a corpo com arma contra ela. Se acertar, some o dado de superioridade ao dano.'],
+    ['Golpe do Comandante','Ação bônus','1 ação bônus e 1 dado de superioridade; o aliado gasta a reação.','Durante a ação Atacar, abrindo mão de um dos seus ataques.','Escolha um aliado que possa ver ou ouvir você. Ele usa a reação imediatamente para fazer um ataque com arma e soma o dado de superioridade ao dano.']
   ],
   raceTraits:[
     ['Visão no Escuro','Enxerga na penumbra a até 18 m como se fosse luz plena e na escuridão como se fosse penumbra.'],
@@ -693,9 +823,22 @@ const chars = [
   ],
   bonus:['Retomar o Fôlego (1x por descanso)'],
   resources:[{key:'sup', label:'Dados de Superioridade (d8)', max:5, reset:'short'},{key:'secondwind', label:'Retomar o Fôlego', max:1, reset:'short'},{key:'actionsurge', label:'Surto de Ação', max:1, reset:'short'}],
-  tactic:'Entra na frente e absorve os ataques que iriam nos mais frágeis — CA 16, ou 18 com escudo equipado, e PV altos. Com Ataque Extra, ataca duas vezes por turno; com escudo equipado (Combate Duelista), cada golpe causa 1d8+9 corpo a corpo sem abrir mão da CA 18. Usa Golpe Arrasador pra derrubar o alvo e abrir vantagem pro resto do grupo atacar corpo a corpo; Ataque Ameaçador pra afastar um inimigo perigoso de um aliado frágil; Ataque Preciso quando um golpe importante errar; Contra-Atacar quando um inimigo errar um ataque corpo a corpo contra você; Golpe do Comandante para conceder um ataque imediato a um aliado, sacrificando um dos seus ataques e a ação bônus (o aliado precisa ter a reação disponível). Surto de Ação dá uma ação extra além da normal (mais a ação bônus de sempre, se tiver uma disponível) — com dois ataques por ação agora, isso pode significar até 4 ataques numa rodada decisiva. A Machadinha dá uma opção à distância (6m normal, 18m máximo) pra alvos que fogem ou voam.'
+  tactic:'FUNÇÃO NO GRUPO — Tyrion é o tanque: tem os maiores PV e uma CA alta, então sua função é engajar os inimigos, manter a atenção deles e proteger os aliados mais frágeis. Isso não significa avançar sem critério: use posicionamento e controle para dificultar que os inimigos alcancem o restante do grupo.\n\nCONFIGURAÇÃO DEFENSIVA — Quando quiser manter a CA alta e ainda causar bom dano, use o escudo e ataque com o machado de batalha em uma mão. Com o Estilo de Combate Duelista, o ataque causa 1d8+9.\n\nCONFIGURAÇÃO DE DANO — Quando a prioridade for causar o máximo de dano, use o machado com as duas mãos, sem o escudo: o ataque causa 1d10+10, incluindo os bônus dos itens narrativos. O Surto de Ação é melhor guardado para um inimigo especialmente perigoso ou uma rodada decisiva contra o alvo mais forte. Com Ataque Extra e duas ações de Atacar no mesmo turno, Tyrion pode realizar até quatro ataques. Se possível, combine essa rodada com a configuração de duas mãos. Importante: equipar ou retirar o escudo consome uma ação; escolha a configuração antes da rodada em que pretende usar o Surto de Ação.\n\nMANOBRAS — Ataque Preciso: use quando um ataque importante errar por pouco, somando o dado de superioridade à jogada para tentar transformar a falha em acerto. Contra-Atacar: quando uma criatura errar um ataque corpo a corpo contra você, use a reação para revidar e somar o dado ao dano se acertar. Golpe do Comandante: quando um inimigo estiver fora do seu alcance ou um aliado puder aproveitar melhor a abertura, sacrifique um dos ataques da ação Atacar e use a ação bônus e um dado de superioridade para permitir que um aliado faça imediatamente um ataque com arma usando a reação; ele soma o dado ao dano. Ataque Ameaçador: ao acertar, acrescente o dado ao dano e tente amedrontar o alvo; se falhar na resistência de Sabedoria, fica Amedrontado, sofrendo desvantagem em jogadas de ataque e testes de atributo enquanto puder ver a fonte do medo, além de não poder se aproximar voluntariamente dela. Derrubar: ao acertar, acrescente o dado ao dano e force uma resistência de Força; se falhar, o alvo fica Caído, facilitando ataques corpo a corpo dos aliados — que ganham vantagem se estiverem a até 1,5 m do alvo.\n\nUTILIDADES — Conheça seu Inimigo é uma ferramenta de preparação: fora de combate, observe ou interaja com uma possível ameaça por pelo menos 1 minuto para comparar até duas características dela com as suas e descobrir se é inferior, igual ou superior. Retomar o Fôlego usa uma ação bônus para recuperar 1d10+7 PV; guarde-o para quando a cura fizer diferença durante o combate. Para atacar à distância, use a machadinha: alcance normal de 6 m e máximo de 18 m, com desvantagem além do alcance normal. A prioridade de Tyrion é sustentar a linha de frente e controlar o campo, alternando entre escudo e duas mãos conforme a necessidade — sem esquecer que trocar essa configuração durante o combate custa uma ação.'
 },
 
+];
+
+const summonBeasts = [
+  {name:'Urso Pardo',cr:'1',env:'Fera Grande',ac:11,hp:22,hpDice:'3d10+6',init:'+1 (11)',speed:'12 m, escalada 9 m',abilities:[['FOR',17,'+3'],['DES',12,'+1'],['CON',15,'+2'],['INT',2,'−4'],['SAB',13,'+1'],['CAR',7,'−2']],senses:'Percepção passiva 13, visão no escuro 18 m',languages:'Nenhum',traits:[],actions:[['Ataques Múltiplos','Um ataque de Mordida e um de Garra.'],['Mordida','+5 para atingir, alcance 1,5 m. Acerto: 7 (1d8+3) perfurante.'],['Garra','+5 para atingir, alcance 1,5 m. Acerto: 5 (1d4+3) cortante. Se o alvo for Grande ou menor, fica caído.']]},
+  {name:'Vespa Gigante',cr:'1/2',env:'Fera Média',ac:13,hp:22,hpDice:'5d8',init:'+2 (12)',speed:'3 m, voo 15 m',abilities:[['FOR',10,'+0'],['DES',14,'+2'],['CON',10,'+0'],['INT',1,'−5'],['SAB',10,'+0'],['CAR',3,'−4']],senses:'Percepção passiva 10',languages:'Nenhum',traits:[['Sobrevoo','A vespa não provoca ataques de oportunidade quando voa para fora do alcance de um inimigo.']],actions:[['Ferroada','+4 para atingir, alcance 1,5 m. Acerto: 5 (1d6+2) perfurante mais 5 (2d4) venenoso.']]},
+  {name:'Pantera',cr:'1/4',env:'Fera Média',ac:13,hp:13,hpDice:'3d8',init:'+3 (13)',speed:'15 m, escalada 12 m',abilities:[['FOR',14,'+2'],['DES',16,'+3'],['CON',10,'+0'],['INT',3,'−4'],['SAB',14,'+2'],['CAR',7,'−2']],senses:'Percepção passiva 14, visão no escuro 18 m',languages:'Nenhum',skills:'Furtividade +7, Percepção +4',traits:[],actions:[['Rasgar','+5 para atingir, alcance 1,5 m. Acerto: 6 (1d6+3) cortante.']],bonus:[['Fuga Ligeira','A pantera executa a ação Desengajar ou Esconder-se.']]},
+  {name:'Lobo',cr:'1/4',env:'Fera Média',ac:12,hp:11,hpDice:'2d8+2',init:'+2 (12)',speed:'12 m',abilities:[['FOR',14,'+2'],['DES',15,'+2'],['CON',12,'+1'],['INT',3,'−4'],['SAB',12,'+1'],['CAR',6,'−2']],senses:'Percepção passiva 15, visão no escuro 18 m',languages:'Nenhum',skills:'Furtividade +4, Percepção +5',traits:[['Táticas de Grupo','O lobo tem vantagem em jogadas de ataque contra uma criatura se ao menos um aliado do lobo, sem estar incapacitado, estiver a até 1,5 m dela.']],actions:[['Mordida','+4 para atingir, alcance 1,5 m. Acerto: 5 (1d6+2) perfurante. Se o alvo for Médio ou menor, fica caído.']]},
+  {name:'Lobo Atroz',cr:'1',env:'Fera Grande',ac:14,hp:22,hpDice:'3d10+6',init:'+2 (12)',speed:'15 m',abilities:[['FOR',17,'+3'],['DES',15,'+2'],['CON',15,'+2'],['INT',3,'−4'],['SAB',12,'+1'],['CAR',7,'−2']],senses:'Percepção passiva 15, visão no escuro 18 m',languages:'Nenhum',skills:'Furtividade +4, Percepção +5',traits:[['Táticas de Grupo','O lobo terá vantagem em uma jogada de ataque contra uma criatura se ao menos um dos aliados do lobo, sem a condição incapacitado, estiver a até 1,5 m daquela criatura.']],actions:[['Mordida','+5 para atingir, alcance 1,5 m. Acerto: 8 (1d10+3) perfurante. Se o alvo for Grande ou menor, fica caído.']]},
+  {name:'Javali Gigante',cr:'2',env:'Fera Grande',ac:13,hp:42,hpDice:'5d10+15',init:'+0 (10)',speed:'12 m',abilities:[['FOR',17,'+3'],['DES',10,'+0'],['CON',16,'+3'],['INT',2,'−4'],['SAB',7,'−2'],['CAR',5,'−3']],senses:'Percepção passiva 8',languages:'Nenhum',traits:[['Fúria Sangrenta','Enquanto estiver ensanguentado, o javali tem vantagem nas jogadas de ataque.']],actions:[['Trespassar','+5 para atingir, alcance 1,5 m. Acerto: 10 (2d6+3) perfurante. Se o alvo for Grande ou menor e o javali tiver se movido pelo menos 6 m em linha reta em direção ao alvo imediatamente antes do acerto, o alvo sofre 7 (2d6) de dano perfurante adicional e fica caído.']]},
+  {name:'Cobra Venenosa Gigante',cr:'1/4',env:'Fera Média',ac:14,hp:11,hpDice:'2d8+2',init:'+4 (14)',speed:'12 m, natação 12 m',abilities:[['FOR',10,'+0'],['DES',18,'+4'],['CON',13,'+1'],['INT',2,'−4'],['SAB',10,'+0'],['CAR',3,'−4']],senses:'Percepção passiva 12, visão às cegas 3 m',languages:'Nenhum',traits:[],actions:[['Mordida','+6 para atingir, alcance 3 m. Acerto: 6 (1d4+4) perfurante mais 4 (1d8) venenoso.']]},
+  {name:'Centopeia Gigante',cr:'1/4',env:'Fera Pequena',ac:14,hp:9,hpDice:'2d6+2',init:'+2 (12)',speed:'9 m, escalada 9 m',abilities:[['FOR',5,'−3'],['DES',14,'+2'],['CON',12,'+1'],['INT',1,'−5'],['SAB',7,'−2'],['CAR',3,'−4']],senses:'Percepção passiva 8, visão às cegas 9 m',languages:'Nenhum',traits:[],actions:[['Mordida','+4 para atingir, alcance 1,5 m. Acerto: 4 (1d4+2) perfurante e o alvo fica sob a condição envenenado até o início do próximo turno da centopeia.']]},
+  {name:'Tigre-dentes-de-sabre',cr:'2',env:'Fera Grande',ac:13,hp:52,hpDice:'7d10+14',init:'+3 (13)',speed:'12 m',abilities:[['FOR',18,'+4'],['DES',17,'+3'],['CON',15,'+2'],['INT',3,'−4'],['SAB',12,'+1'],['CAR',8,'−1']],senses:'Percepção passiva 15, visão no escuro 18 m',languages:'Nenhum',skills:'Furtividade +7, Percepção +5',traits:[['Salto Correndo','Com uma corrida inicial de 3 m, pode saltar até 7,5 m em distância.']],actions:[['Ataques Múltiplos','Dois ataques de Rasgar.'],['Rasgar','+6 para atingir. Acerto: 11 (2d6+4) cortante.']],bonus:[['Fuga Ligeira','Executa a ação Desengajar ou Esconder-se.']]},
+  {name:'Cobra Constritora Gigante',cr:'2',env:'Fera Enorme',ac:12,hp:60,hpDice:'8d12+8',init:'+2 (12)',speed:'9 m, natação 9 m',abilities:[['FOR',19,'+4'],['DES',14,'+2'],['CON',12,'+1'],['INT',1,'−5'],['SAB',10,'+0'],['CAR',3,'−4']],senses:'Percepção passiva 12, visão às cegas 3 m',languages:'Nenhum',traits:[],actions:[['Ataques Múltiplos','Um ataque de Mordida e usa Constrição.'],['Mordida','+6 para atingir, alcance 3 m. Acerto: 11 (2d6+4) perfurante.'],['Constrição','Teste de resistência de Força CD 14; uma criatura Grande ou menor que a cobra veja a até 3 m. Falha: 13 (2d8+4) contundente e o alvo fica agarrado (CD para escapar 14).']]}
 ];
 
 const tabsEl = document.getElementById('tabs');
@@ -725,6 +868,21 @@ chars.forEach((c,i)=>{
 
   const raceTraitsHtml = c.raceTraits.map(t=>`
     <div class="entry"><b>${t[0]}.</b> <span class="desc">${t[1]}</span></div>`).join('');
+
+  const renderExpandableFeatures = (title, items) => {
+    if(!items || !items.length) return '';
+    return `<div class="section-title consult">${title}</div><div class="spell-group feature-group">${items.map(item=>`
+      <details class="spell">
+        <summary>${item[0]}<span class="lvl">${item[1]}</span></summary>
+        <div class="feature-meta">
+          <div class="feature-meta-item"><span class="meta-label">Custo</span><span class="meta-value">${item[2]}</span></div>
+          <div class="feature-meta-item"><span class="meta-label">Quando usar</span><span class="meta-value">${item[3]}</span></div>
+        </div>
+        <p>${item[4]}</p>
+      </details>`).join('')}</div>`;
+  };
+  const maneuversHtml = renderExpandableFeatures('Manobras', c.maneuvers);
+  const cunningFeaturesHtml = renderExpandableFeatures('Golpes Astutos', c.cunningFeatures);
 
   const actionsHtml = c.actions.map(a=>{
     const badge = (a[1]!==null) ? `<span class="hit-badge" data-bonus="${a[1]}">+${a[1]}</span>` : '';
@@ -759,16 +917,72 @@ chars.forEach((c,i)=>{
   let spellsHtml = '';
   if(c.spells){
     spellsHtml += `<div class="section-title consult">Magias</div>`;
-    c.spells.forEach(group=>{
-      spellsHtml += `<div class="spell-group-title">${group.group}</div>`;
-      group.items.forEach(sp=>{
-        spellsHtml += `
+    if(c.prepareLimit){
+      spellsHtml += `<div class="spell-prep-toolbar" id="spell-prep-toolbar-${c.id}" data-charid="${c.id}" data-limit="${c.prepareLimit}">
+        <span class="spell-prep-count" id="spell-prep-count-${c.id}">Preparar magias 0 de ${c.prepareLimit}</span>
+        <button type="button" class="spell-prep-open" data-charid="${c.id}">Preparar</button>
+        <div class="spell-prep-expanded-actions" id="spell-prep-expanded-actions-${c.id}" hidden>
+          <button type="button" class="spell-prep-edit" data-charid="${c.id}">Editar preparação</button>
+        </div>
+        <div class="spell-prep-controls" id="spell-prep-controls-${c.id}" hidden>
+          <button type="button" class="spell-prep-confirm" data-charid="${c.id}">Confirmar</button>
+          <button type="button" class="spell-prep-cancel" data-charid="${c.id}">Cancelar</button>
+        </div>
+        <details class="spell-prep-help" hidden><summary>O que significa preparar magias?</summary><p>Escolha até ${c.prepareLimit} magias do seu repertório para estarem preparadas. Você pode trocar essas escolhas ao fazer uma nova preparação.</p></details>
+        <div class="spell-prep-status" id="spell-prep-status-${c.id}" aria-live="polite"></div>
+      </div>`;
+    }
+    const groupsToRender = (c.id === 'nephile' || c.id === 'berrian') ? (() => {
+      const all = c.spells.flatMap(g=>g.items.map(sp=>({sp, source:g.group})));
+      const take = names => names.map(name=>all.find(x=>x.sp[0]===name)).filter(Boolean).map(x=>x.sp);
+      if(c.id === 'berrian') return [
+        {group:'Truques',items:take(['Arte Druídica','Criar Chamas','Mensagem'])},
+        {group:'Magias sempre aprendidas — 1º círculo',items:take(['Marca do Predador','Palavra Curativa','Passos Largos'])},
+        {group:'Magias sempre aprendidas — 2º círculo',items:take(['Passos sem Rastro'])},
+        {group:'Magias aprendidas — 1º círculo',prepKeyGroup:'Magias aprendidas',items:take(['Saraivada de Espinhos','Absorver Elementos','Salto','Falar com Animais','Golpe de Zephyr'])},
+        {group:'Magias aprendidas — 2º círculo',prepKeyGroup:'Magias aprendidas',items:take(['Arma Mágica','Auxílio','Localizar Objeto'])}
+      ];
+      return [
+        {group:'Truques',items:take(['Chama Sagrada','Poupar o Moribundo','Taumaturgia','Orientação'])},
+
+        // Primeiro, o conjunto completo de magias de domínio, em ordem de círculo.
+        {group:'Magias de domínio — 1º círculo',items:take(['Bênção','Curar Ferimentos'])},
+        {group:'Magias de domínio — 2º círculo',items:take(['Arma Espiritual','Restauração Menor'])},
+        {group:'Magias de domínio — 3º círculo',items:take(['Sinal de Esperança','Revivificar'])},
+        {group:'Magias de domínio — 4º círculo',items:take(['Proteção contra a Morte','Guardião da Fé'])},
+
+        // Só depois aparecem as magias preparadas, também em ordem de círculo.
+        {group:'Magias preparadas (1º círculo)',prepKeyGroup:'Magias preparadas (escolhidas)',items:take(['Infligir Ferimentos','Escudo da Fé','Perdição','Raio Guiador','Comando'])},
+        {group:'Magias preparadas (2º círculo)',prepKeyGroup:'Magias preparadas (escolhidas)',items:take(['Imobilizar Pessoas','Ajuda','Oração Curativa','Falar com os Mortos','Animar Mortos'])},
+        {group:'Magias preparadas (3º círculo)',prepKeyGroup:'Magias preparadas (escolhidas)',items:take(['Espíritos Guardiões','Zona da Verdade'])},
+        {group:'Magias preparadas (4º círculo)',prepKeyGroup:'Magias preparadas (4º círculo)',items:take(['Banimento'])}
+      ];
+    })() : c.spells;
+    groupsToRender.forEach(group=>{
+      const isSelectable = !!(c.prepareGroups && c.prepareGroups.includes(group.prepKeyGroup || group.group));
+      const visibleGroupTitle = group.group;
+      spellsHtml += `<div class="spell-group ${isSelectable?'selectable-group':''}"><div class="spell-group-title">${visibleGroupTitle}</div>`;
+      group.items.forEach((sp,spi)=>{
+        const spellKey = encodeURIComponent(`${c.id}|${group.prepKeyGroup || group.group}|${sp[0]}`);
+        const status = '';
+        const toggle = isSelectable ? `<button type="button" class="spell-prep-toggle" data-charid="${c.id}" data-spell-key="${spellKey}">Preparar</button>` : '';
+        spellsHtml += `<div class="spell-option ${isSelectable?'preparable':''}" ${isSelectable?`data-spell-key="${spellKey}" data-spell-name="${sp[0].replaceAll('&','&amp;').replaceAll('"','&quot;')}"`:''}>${toggle}
         <details class="spell">
-          <summary>${sp[0]}<span class="lvl">${spellSummary(sp)}</span></summary>
+          <summary>${sp[0]}${status}<span class="lvl">${spellSummary(sp)}</span></summary>
           <p>${spellDescription(sp)}</p>
+          ${c.id === 'aethelflaed' && sp[0] === 'Conjurar Animais' ? `
+            <div class="summon-panel" id="summon-panel-${c.id}">
+              <div class="summon-controls">
+                <label class="summon-field"><span>Animal</span><select id="summon-species-${c.id}" aria-label="Espécie para Conjurar Animais">${['2','1','1/2','1/4'].map(nd=>`<optgroup label="ND ${nd}">${summonBeasts.map((b,i)=>({b,i})).filter(x=>x.b.cr===nd).map(({b,i})=>`<option value="${i}" ${b.valid===false?'disabled':''}>${b.name}${b.valid===false?' · não elegível':''}</option>`).join('')}</optgroup>`).join('')}</select></label>
+                <label class="summon-field summon-count-field"><span>Quantidade</span><select id="summon-count-${c.id}" aria-label="Quantidade de criaturas"><option value="1">1 criatura</option><option value="2">2 criaturas</option></select></label>
+                <button type="button" class="summon-add" data-charid="${c.id}">＋ Criar fichas</button>
+              </div>
+              <div class="summon-groups-root" id="summon-groups-${c.id}"></div>
+            </div>` : ''}
           ${sp[3] ? `<div class="spell-uses"><div class="res-dots">${Array.from({length:sp[3].max},(_,d)=>`<span class="res-dot" data-charid="${c.id}" data-key="${sp[3].key}" data-reset="${sp[3].reset}" data-idx="${d}"></span>`).join('')}</div></div>` : ''}
-        </details>`;
+        </details></div>`;
       });
+      spellsHtml += `</div>`;
     });
   }
 
@@ -852,10 +1066,12 @@ chars.forEach((c,i)=>{
       ${classTraitsHtml}
 
       <details class="race-details">
-        <summary>Características de Raça (consulta)</summary>
+        <summary>Características de Raça</summary>
         <div class="race-traits-box">${raceTraitsHtml}</div>
       </details>
 
+      ${maneuversHtml}
+      ${cunningFeaturesHtml}
       ${spellsHtml}
 
       <div class="section-title">Tática de Combate</div>
@@ -874,11 +1090,13 @@ function selectTab(id){
 }
 
 const STORAGE_KEY = 'dndCompendioAltissimoEstado';
+let preparedSpellSelections = {};
+let preparedSpellDrafts = {};
 
 function saveState(){
   try{
-    const state = {hp:{}, wsHp:{}, resUsed:[], condActive:[], activeWildshape:{}, activeTab:null};
-    document.querySelectorAll('.hp-input:not(.ws-hp-input)').forEach(inp=>{
+    const state = {hp:{}, wsHp:{}, resUsed:[], condActive:[], activeWildshape:{}, activeTab:null, preparedSpells:preparedSpellSelections};
+    document.querySelectorAll('.hp-input:not(.ws-hp-input):not(.summon-hp-input)').forEach(inp=>{
       state.hp[inp.dataset.id] = inp.dataset.current;
     });
     document.querySelectorAll('.ws-hp-input').forEach(inp=>{
@@ -907,6 +1125,7 @@ function loadState(){
   }catch(err){}
 
   if(state){
+    preparedSpellSelections = state.preparedSpells || {};
     Object.keys(state.hp || {}).forEach(id=>{
       const inp = document.querySelector(`.hp-input[data-id="${id}"]`);
       const c = chars.find(ch=>ch.id===id);
@@ -968,6 +1187,7 @@ function loadState(){
     });
   }
   selectTab((state && state.activeTab) || 'berrian');
+  document.querySelectorAll('.spell-prep-toolbar').forEach(toolbar=>applyPreparedSpellUI(toolbar.dataset.charid, preparedSpellSelections[toolbar.dataset.charid] || []));
 }
 loadState();
 
@@ -978,6 +1198,80 @@ function recalcHits(){
   });
 }
 recalcHits();
+
+
+
+
+function renderSummonCard(beast, groupId, index){
+  const cardId=`summon-${groupId}-${index}`;
+  const abilitiesHtml = beast.abilities.map(a=>`
+    <div class="ability">
+      <div class="lab">${a[0]}</div>
+      <div class="val">${a[1]}</div>
+      <div class="mod">${a[2]}</div>
+    </div>`).join('');
+  const traitsHtml = (beast.traits||[]).map(t=>
+    `<div class="entry"><b>${t[0]}.</b> <span class="desc">${t[1]}</span></div>`
+  ).join('');
+  const actionsHtml = (beast.actions||[]).map(a=>
+    `<div class="entry"><b>${a[0]}.</b> <span class="desc">${a[1]}</span></div>`
+  ).join('');
+  const bonusHtml = (beast.bonus||[]).map(a=>
+    `<div class="entry"><b>${a[0]}.</b> <span class="desc">${a[1]}</span></div>`
+  ).join('');
+  return `
+    <article class="ws-card summon-ws-card" style="--accent:var(--c-aethelflaed)">
+      <div class="ws-card-head"><b>${beast.name} <span class="summon-instance">#${index+1}</span></b><span class="ws-env">${beast.env}</span></div>
+      <div class="topline"><b>CA</b> ${beast.ac} &nbsp;·&nbsp; <b>Iniciativa</b> ${beast.init} &nbsp;·&nbsp; <b>Deslocamento</b> ${beast.speed} &nbsp;·&nbsp; <span style="opacity:.75">(${beast.hpDice})</span></div>
+      <div class="hp-row ws-hp-row">
+        <div class="hp-tracker">
+          <b>PV</b>
+          <input type="text" class="hp-input ws-hp-input summon-hp-input" data-max="${beast.hp}" data-current="${beast.hp}" data-bar-id="${cardId}-bar" value="${beast.hp}" aria-label="Pontos de vida de ${beast.name} ${index+1}" placeholder="ex: -5">
+          <span>/ ${beast.hp}</span>
+          <div class="hp-bar"><div class="hp-bar-fill" id="${cardId}-bar" style="width:100%; background:var(--c-aethelflaed)"></div></div>
+        </div>
+      </div>
+      <div class="ws-abilities summon-ws-abilities">${abilitiesHtml}</div>
+      ${beast.skills?`<div class="topline"><b>Perícias</b> ${beast.skills}.</div>`:''}
+      <div class="topline"><b>Sentidos</b> ${beast.senses}.</div>
+      <div class="topline"><b>Idiomas</b> ${beast.languages}.</div>
+      ${traitsHtml ? `<div class="section-title" style="margin-top:14px;">Traços da Forma</div>${traitsHtml}` : ''}
+      <div class="section-title" style="margin-top:14px;">Ações da Forma</div>
+      ${actionsHtml}
+      ${bonusHtml ? `<div class="section-title" style="margin-top:14px;">Ações Bônus</div>${bonusHtml}` : ''}
+    </article>`;
+}
+function addSummonGroup(charId){
+  const species=document.getElementById(`summon-species-${charId}`);
+  const countEl=document.getElementById(`summon-count-${charId}`);
+  const beast=summonBeasts[Number(species.value)];
+  if(!beast || beast.valid===false) return;
+  const count=Number(countEl.value);
+  const max=beast.cr==='2'?1:beast.cr==='1'?2:beast.cr==='1/2'?4:8;
+  if(!Number.isInteger(count)||count<1||count>max) return;
+
+  const root=document.getElementById(`summon-groups-${charId}`);
+
+  let ndSection=root.querySelector(`[data-summon-nd="${beast.cr}"]`);
+  if(!ndSection){
+    ndSection=document.createElement('section');
+    ndSection.className='summon-nd-section';
+    ndSection.dataset.summonNd=beast.cr;
+    ndSection.innerHTML=`<div class="summon-nd-heading"><span>ND ${beast.cr}</span><small>Fichas invocadas</small></div><div class="summon-nd-groups"></div>`;
+    const order={'2':0,'1':1,'1/2':2,'1/4':3};
+    const before=[...root.querySelectorAll('.summon-nd-section')].find(el=>order[el.dataset.summonNd]>order[beast.cr]);
+    root.insertBefore(ndSection,before||null);
+  }
+
+  const groupId=`${Date.now()}-${Math.floor(Math.random()*100000)}`;
+  const cards=Array.from({length:count},(_,i)=>renderSummonCard(beast,groupId,i)).join('');
+  const group=document.createElement('div');
+  group.className='summon-group';
+  group.dataset.groupId=groupId;
+  group.innerHTML=`<div class="summon-group-head"><div><b>${count} × ${beast.name}</b><span class="summon-group-meta">ND ${beast.cr} · ${beast.env}</span></div><button type="button" class="summon-remove" data-group-id="${groupId}" aria-label="Remover grupo de ${beast.name}">Remover</button></div><div class="summon-cards">${cards}</div>`;
+  ndSection.querySelector('.summon-nd-groups').appendChild(group);
+  recalcHits();
+}
 
 function renderWildShape(charId, idx){
   const c = chars.find(ch=>ch.id===charId);
@@ -1025,7 +1319,119 @@ function updateCondSummary(charId){
   }
 }
 
+function applyPreparedSpellUI(charId, selected){
+  const chosen = new Set(selected || []);
+  const block = document.getElementById('block-'+charId);
+  const toolbar = document.getElementById('spell-prep-toolbar-'+charId);
+  const editing = !!(block && block.classList.contains('preparing'));
+  const expanded = !!(toolbar && toolbar.classList.contains('expanded'));
+  const hasConfirmedPreparation = Object.prototype.hasOwnProperty.call(preparedSpellSelections, charId);
+  if(block) block.classList.toggle('spell-prep-expanded', expanded);
+
+  // O repertório completo continua guardado no HTML. Após confirmar,
+  // somente as magias escolhidas ficam visíveis na lista principal.
+  document.querySelectorAll('.spell-option.preparable[data-spell-key]').forEach(option=>{
+    const btn = option.querySelector('.spell-prep-toggle');
+    if(!btn || btn.dataset.charid !== charId) return;
+    const active = chosen.has(option.dataset.spellKey);
+    option.classList.toggle('is-prepared', active);
+    btn.textContent = active ? 'Retirar' : 'Preparar';
+    option.hidden = hasConfirmedPreparation && !editing && !active;
+  });
+
+  // Esconde também o título de um círculo/grupo quando nenhuma magia dele
+  // permaneceu preparada; durante a edição, o repertório inteiro reaparece.
+  document.querySelectorAll('.spell-group.selectable-group').forEach(group=>{
+    const belongsToChar = group.querySelector('.spell-prep-toggle[data-charid="'+charId+'"]');
+    if(!belongsToChar) return;
+    const hasVisibleSpell = [...group.querySelectorAll('.spell-option.preparable')]
+      .some(option=>!option.hidden);
+    group.hidden = hasConfirmedPreparation && !editing && !hasVisibleSpell;
+  });
+
+  const count = document.getElementById('spell-prep-count-'+charId);
+  if(count && toolbar) count.textContent = `Preparar magias ${chosen.size} de ${toolbar.dataset.limit}`;
+  const help = toolbar?.querySelector('.spell-prep-help');
+  if(help) help.hidden = !editing;
+  const open = document.querySelector(`.spell-prep-open[data-charid="${charId}"]`);
+  if(open){ open.hidden = editing; open.textContent = 'Preparar'; }
+  const edit = document.querySelector(`.spell-prep-edit[data-charid="${charId}"]`);
+  if(edit) edit.parentElement.hidden = editing || !expanded || chosen.size === 0;
+  const controls = document.getElementById('spell-prep-controls-'+charId);
+  if(controls) controls.hidden = !editing;
+}
+function openSpellPreparation(charId){
+  const block = document.getElementById('block-'+charId);
+  const controls = document.getElementById('spell-prep-controls-'+charId);
+  const toolbar = document.getElementById('spell-prep-toolbar-'+charId);
+  if(!block || !controls || !toolbar) return;
+  if((preparedSpellSelections[charId] || []).length && !toolbar.classList.contains('expanded')){
+    toolbar.classList.add('expanded');
+    applyPreparedSpellUI(charId, preparedSpellSelections[charId] || []);
+    return;
+  }
+  beginSpellPreparation(charId);
+}
+function beginSpellPreparation(charId){
+  const block = document.getElementById('block-'+charId);
+  const controls = document.getElementById('spell-prep-controls-'+charId);
+  const toolbar = document.getElementById('spell-prep-toolbar-'+charId);
+  if(!block || !controls || !toolbar) return;
+  preparedSpellDrafts[charId] = [...(preparedSpellSelections[charId] || [])];
+  toolbar.classList.add('expanded');
+  block.classList.add('preparing');
+  controls.hidden = false;
+  const status = document.getElementById('spell-prep-status-'+charId);
+  if(status) status.textContent = 'Selecione ou retire magias e confirme para salvar.';
+  applyPreparedSpellUI(charId, preparedSpellDrafts[charId]);
+}
+function closeSpellPreparation(charId, confirm){
+  const block = document.getElementById('block-'+charId);
+  const controls = document.getElementById('spell-prep-controls-'+charId);
+  const toolbar = document.getElementById('spell-prep-toolbar-'+charId);
+  if(confirm){
+    preparedSpellSelections[charId] = [...(preparedSpellDrafts[charId] || [])];
+    saveState();
+  }
+  delete preparedSpellDrafts[charId];
+  if(block) block.classList.remove('preparing');
+  if(toolbar) toolbar.classList.remove('expanded');
+  if(controls) controls.hidden = true;
+  applyPreparedSpellUI(charId, preparedSpellSelections[charId] || []);
+  const status = document.getElementById('spell-prep-status-'+charId);
+  if(status) status.textContent = '';
+}
+
 document.addEventListener('click', (e)=>{
+  if(e.target.classList.contains('summon-add')){ addSummonGroup(e.target.dataset.charid); return; }
+  if(e.target.classList.contains('summon-remove')){
+    const group=e.target.closest('.summon-group');
+    const ndSection=group?.closest('.summon-nd-section');
+    group?.remove();
+    if(ndSection && !ndSection.querySelector('.summon-group')) ndSection.remove();
+    const root=document.getElementById('summon-groups-aethelflaed');
+
+    return;
+  }
+  if(e.target.classList.contains('spell-prep-open')){ openSpellPreparation(e.target.dataset.charid); return; }
+  if(e.target.classList.contains('spell-prep-edit')){ beginSpellPreparation(e.target.dataset.charid); return; }
+  if(e.target.classList.contains('spell-prep-confirm')){ closeSpellPreparation(e.target.dataset.charid, true); return; }
+  if(e.target.classList.contains('spell-prep-cancel')){ closeSpellPreparation(e.target.dataset.charid, false); return; }
+  if(e.target.classList.contains('spell-prep-toggle')){
+    const charId = e.target.dataset.charid;
+    const key = e.target.dataset.spellKey;
+    const draft = preparedSpellDrafts[charId] || [];
+    const limit = Number(document.getElementById('spell-prep-toolbar-'+charId)?.dataset.limit || 0);
+    const idx = draft.indexOf(key);
+    const status = document.getElementById('spell-prep-status-'+charId);
+    if(idx >= 0) draft.splice(idx,1);
+    else if(draft.length < limit) draft.push(key);
+    else { if(status) status.textContent = `Limite atingido (${limit}). Retire uma magia preparada antes de escolher outra.`; return; }
+    preparedSpellDrafts[charId] = draft;
+    applyPreparedSpellUI(charId, draft);
+    if(status) status.textContent = `${draft.length}/${limit} magias selecionadas.`;
+    return;
+  }
   if(e.target.classList.contains('res-dot')){
     e.target.classList.toggle('used');
   }
@@ -1079,8 +1485,9 @@ document.addEventListener('click', (e)=>{
 
 function resolveHpInput(input){
   const isWs = input.classList.contains('ws-hp-input');
+  const isSummon = input.classList.contains('summon-hp-input');
   const id = isWs ? input.dataset.charid : input.dataset.id;
-  const max = isWs ? parseFloat(input.dataset.max) : chars.find(ch=>ch.id===id).hp;
+  const max = (isWs || isSummon) ? parseFloat(input.dataset.max) : chars.find(ch=>ch.id===id).hp;
   const base = parseFloat(input.dataset.current);
   const raw = input.value.trim().replace(',', '.');
   let result;
@@ -1103,11 +1510,19 @@ function resolveHpInput(input){
   input.value = result;
   input.dataset.current = result;
   const pct = Math.max(0, Math.min(100, (result / max) * 100));
-  const bar = document.getElementById((isWs ? 'wshpbar-' : 'hpbar-')+id);
+  const bar = input.dataset.barId ? document.getElementById(input.dataset.barId) : document.getElementById((isWs ? 'wshpbar-' : 'hpbar-')+id);
   if(bar) bar.style.width = pct + '%';
   saveState();
 }
 document.addEventListener('change', (e)=>{
+  if(e.target.id==='summon-species-aethelflaed'){
+    const beast=summonBeasts[Number(e.target.value)];
+    if(beast.valid===false){ document.getElementById('summon-limit-aethelflaed').textContent='Esta ficha não é elegível para Conjurar Animais pelas regras padrão.'; document.getElementById('summon-count-aethelflaed').innerHTML='<option value="0">Indisponível</option>'; return; }
+    const max=beast.cr==='2'?1:beast.cr==='1'?2:beast.cr==='1/2'?4:8;
+    const count=document.getElementById('summon-count-aethelflaed');
+    count.innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}">${i+1} ${i===0?'criatura':'criaturas'}</option>`).join('');
+    document.getElementById('summon-limit-aethelflaed').textContent=`Quantidade máxima para ${beast.name}: ${max}.`;
+  }
   if(e.target.classList.contains('hp-input')) resolveHpInput(e.target);
 });
 document.addEventListener('focus', (e)=>{
