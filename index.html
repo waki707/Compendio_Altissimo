@@ -967,7 +967,7 @@ chars.forEach((c,i)=>{
             <div class="summon-panel" id="summon-panel-${c.id}">
               <div class="summon-controls">
                 <label class="summon-field"><span>Animal</span><select id="summon-species-${c.id}" aria-label="Espécie para Conjurar Animais">${['1/4','1/2','1','2'].map(nd=>`<optgroup label="ND ${nd}">${summonBeasts.map((b,i)=>({b,i})).filter(x=>x.b.cr===nd).map(({b,i})=>`<option value="${i}" ${b.valid===false?'disabled':''}>${b.name}${b.valid===false?' · não elegível':''}</option>`).join('')}</optgroup>`).join('')}</select></label>
-                 <label class="summon-field"><span>Quantidade</span><input id="summon-quantity-${c.id}" type="number" min="1" max="8" value="1" inputmode="numeric" aria-label="Quantidade de criaturas para adicionar"></label>
+                 <label class="summon-field"><span>Quantidade</span><select id="summon-quantity-${c.id}" aria-label="Quantidade de criaturas para adicionar">${Array.from({length:8},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></label>
                                  <button type="button" class="summon-add" data-charid="${c.id}">＋ Adicionar animal</button>
                                  <button type="button" class="summon-clear" data-charid="${c.id}">Limpar invocação</button>
                                </div>
