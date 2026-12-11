@@ -439,14 +439,10 @@
   .spell-option.is-prepared .spell-prep-toggle{border-color:var(--accent); background:rgba(255,255,255,.04); color:var(--parchment); font-weight:700;}
   @media(max-width:520px){.spell-option{gap:4px}.spell-prep-toolbar:not(.expanded) .spell-prep-count{font-size:11px}.spell-prep-toolbar:not(.expanded) button{padding:5px 8px;font-size:11px}.spell-prep-toggle{min-width:76px;padding:5px 6px;font-size:10px}}
 
-  /* Padronização visual: fichas e PV de criaturas usam o dourado do compêndio */
-  .ws-card,.summon-ws-card,.mb{--accent:var(--gold);}
-  .ws-card .hp-bar-fill,.summon-ws-card .hp-bar-fill,.mb .hp-bar-fill{background:var(--gold)!important;}
-  .summon-ws-card{
-    border-color:var(--gold)!important;
-    background:linear-gradient(180deg,rgba(201,160,77,.07),rgba(255,255,255,.018))!important;
+  /* Barras de PV das criaturas no amarelo da Nefile */
+  .ws-card .hp-bar-fill,.summon-ws-card .hp-bar-fill,.mb .hp-bar-fill{
+    background:var(--c-nephile)!important;
   }
-  .mb{border-color:var(--gold);}
 
   footer{text-align:center; color:var(--parchment-dim); font-size:13px; padding:20px; opacity:.6;}
 </style>
