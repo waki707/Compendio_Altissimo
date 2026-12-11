@@ -1258,25 +1258,47 @@ function summonLimitFor(cr){ return cr==='2'?1:cr==='1'?2:cr==='1/2'?4:8; }
 function updateSummonStatus(charId){
   const root=document.getElementById(`summon-groups-${charId}`);
   const select=document.getElementById(`summon-species-${charId}`);
+  const quantity=document.getElementById(`summon-quantity-${charId}`);
+  const addButton=document.querySelector(`.summon-add[data-charid="${charId}"]`);
   const status=document.getElementById(`summon-status-${charId}`);
   if(!root || !select || !status) return;
   const groups=[...root.querySelectorAll('.summon-group')];
   const selected=summonBeasts[Number(select.value)];
+  const activeTier=groups.length ? groups[0].dataset.summonNd : null;
+  const tierMismatch=!!(selected && activeTier && selected.cr!==activeTier);
+  const limit=selected ? summonLimitFor(selected.cr) : 0;
+  const remaining=selected && !tierMismatch ? Math.max(0,limit-groups.length) : 0;
+
+  if(quantity){
+    const previous=Math.max(1,Number(quantity.value)||1);
+    const available=Math.min(8,remaining || (tierMismatch ? 1 : limit || 1));
+    quantity.replaceChildren(...Array.from({length:available},(_,i)=>{
+      const option=document.createElement('option');
+      option.value=String(i+1);
+      option.textContent=String(i+1);
+      return option;
+    }));
+    quantity.value=String(Math.min(previous,available));
+    quantity.disabled=!selected || tierMismatch || remaining===0;
+  }
+  if(addButton) addButton.disabled=!selected || selected.valid===false || tierMismatch || remaining===0;
+
   if(groups.length){
-    const tier=groups[0].dataset.summonNd;
+    const tier=activeTier;
     const max=summonLimitFor(tier);
-    if(selected && selected.cr!==tier){
+    if(tierMismatch){
       status.textContent=`Esta conjuração já está usando ND ${tier}. Para iniciar outra conjuração, limpe as fichas atuais.`;
+    } else if(remaining===0){
+      status.textContent=`Limite atingido: ${groups.length} de ${max} criatura(s) de ND ${tier}. Remova uma ficha ou limpe a invocação para adicionar mais.`;
     } else {
-      status.textContent=`ND ${tier}: ${groups.length} de ${max} criatura(s) adicionadas. Você pode escolher outras espécies do mesmo ND até atingir o limite.`;
+      status.textContent=`ND ${tier}: ${groups.length} de ${max} criatura(s) adicionadas. Você ainda pode adicionar até ${remaining}.`;
     }
   } else if(selected){
-    status.textContent=`ND ${selected.cr}: limite de ${summonLimitFor(selected.cr)} criatura(s) nesta conjuração. Adicione uma espécie por vez.`;
+    status.textContent=`ND ${selected.cr}: limite de ${limit} criatura(s) nesta conjuração.`;
   } else {
     status.textContent='Escolha uma espécie válida para ver o limite desta conjuração.';
   }
 }
-
 function addSummonGroup(charId, beastIndex, savedHp, restoring=false, savedInstanceNumber=null){
   const species=document.getElementById(`summon-species-${charId}`);
   const selectedIndex=Number.isInteger(beastIndex) ? beastIndex : Number(species?.value);
