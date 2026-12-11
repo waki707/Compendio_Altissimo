@@ -1287,6 +1287,7 @@ function addSummonGroup(charId, beastIndex, savedHp, restoring=false){
   }
   if(restoring && existing.length && existing[0].dataset.summonNd!==beast.cr) return;
   if(restoring && existing.length>=max) return;
+  if(restoring && existing.length===0 && species) species.value=String(selectedIndex);
 
   let ndSection=root.querySelector(`[data-summon-nd="${beast.cr}"]`);
   if(!ndSection){
