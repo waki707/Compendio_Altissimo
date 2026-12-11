@@ -967,6 +967,7 @@ chars.forEach((c,i)=>{
             <div class="summon-panel" id="summon-panel-${c.id}">
               <div class="summon-controls">
                 <label class="summon-field"><span>Animal</span><select id="summon-species-${c.id}" aria-label="Espécie para Conjurar Animais">${['1/4','1/2','1','2'].map(nd=>`<optgroup label="ND ${nd}">${summonBeasts.map((b,i)=>({b,i})).filter(x=>x.b.cr===nd).map(({b,i})=>`<option value="${i}" ${b.valid===false?'disabled':''}>${b.name}${b.valid===false?' · não elegível':''}</option>`).join('')}</optgroup>`).join('')}</select></label>
+                 <label class="summon-field"><span>Quantidade</span><input id="summon-quantity-${c.id}" type="number" min="1" max="8" value="1" inputmode="numeric" aria-label="Quantidade de criaturas para adicionar"></label>
                                  <button type="button" class="summon-add" data-charid="${c.id}">＋ Adicionar animal</button>
                                  <button type="button" class="summon-clear" data-charid="${c.id}">Limpar invocação</button>
                                </div>
@@ -1101,7 +1102,7 @@ function saveState(){
          });
          document.querySelectorAll('.summon-group').forEach(group=>{
            const hpInput = group.querySelector('.summon-hp-input');
-           state.summons.push({beastIndex:Number(group.dataset.beastIndex), hp:hpInput ? hpInput.dataset.current : null});
+           state.summons.push({beastIndex:Number(group.dataset.beastIndex), instanceNumber:Number(group.dataset.instanceNumber)||1, hp:hpInput ? hpInput.dataset.current : null});
          });
     document.querySelectorAll('.res-dot.used').forEach(d=>{
       state.resUsed.push(`${d.dataset.charid}|${d.dataset.key}|${d.dataset.idx}`);
@@ -1146,7 +1147,7 @@ function loadState(){
     });
     (state.summons || []).forEach(saved=>{
        const index = Number(saved.beastIndex);
-       if(Number.isInteger(index) && summonBeasts[index]) addSummonGroup('aethelflaed', index, saved.hp, true);
+       if(Number.isInteger(index) && summonBeasts[index]) addSummonGroup('aethelflaed', index, saved.hp, true, saved.instanceNumber);
      });
      (state.resUsed || []).forEach(key=>{
       const [charid, rkey, idx] = key.split('|');
@@ -1276,7 +1277,7 @@ function updateSummonStatus(charId){
   }
 }
 
-function addSummonGroup(charId, beastIndex, savedHp, restoring=false){
+function addSummonGroup(charId, beastIndex, savedHp, restoring=false, savedInstanceNumber=null){
   const species=document.getElementById(`summon-species-${charId}`);
   const selectedIndex=Number.isInteger(beastIndex) ? beastIndex : Number(species?.value);
   const beast=summonBeasts[selectedIndex];
@@ -1305,18 +1306,22 @@ function addSummonGroup(charId, beastIndex, savedHp, restoring=false){
     root.insertBefore(ndSection,before||null);
   }
 
+  const sameSpecies=existing.filter(group=>Number(group.dataset.beastIndex)===selectedIndex);
+  const nextInstance=savedInstanceNumber!=null && Number.isFinite(Number(savedInstanceNumber)) ? Number(savedInstanceNumber) : sameSpecies.reduce((max,group)=>Math.max(max,Number(group.dataset.instanceNumber)||0),0)+1;
   const groupId=`${Date.now()}-${Math.floor(Math.random()*100000)}`;
-  const card=renderSummonCard(beast,groupId,0,savedHp);
+  const card=renderSummonCard(beast,groupId,nextInstance-1,savedHp);
   const group=document.createElement('div');
   group.className='summon-group';
   group.dataset.groupId=groupId;
   group.dataset.beastIndex=String(selectedIndex);
+  group.dataset.instanceNumber=String(nextInstance);
   group.dataset.summonNd=beast.cr;
   group.innerHTML=`<div class="summon-group-head"><div><b>${beast.name}</b><span class="summon-group-meta">ND ${beast.cr} · ${beast.env}</span></div><button type="button" class="summon-remove" data-group-id="${groupId}" aria-label="Remover ${beast.name}">Remover</button></div><div class="summon-cards">${card}</div>`;
   ndSection.querySelector('.summon-nd-groups').appendChild(group);
   recalcHits();
   updateSummonStatus(charId);
   if(!restoring) saveState();
+  return true;
 }
 
 function renderWildShape(charId, idx){
@@ -1449,7 +1454,15 @@ function closeSpellPreparation(charId, confirm){
 }
 
 document.addEventListener('click', (e)=>{
-  if(e.target.classList.contains('summon-add')){ addSummonGroup(e.target.dataset.charid); return; }
+  if(e.target.classList.contains('summon-add')){
+    const id=e.target.dataset.charid;
+    const quantityInput=document.getElementById(`summon-quantity-${id}`);
+    const requested=Math.max(1,Math.min(8,Math.floor(Number(quantityInput?.value)||1)));
+    const species=document.getElementById(`summon-species-${id}`);
+    const selectedIndex=Number(species?.value);
+    for(let i=0;i<requested;i++) if(!addSummonGroup(id,selectedIndex)) break;
+    return;
+  }
   if(e.target.classList.contains('summon-clear')){
     const id=e.target.dataset.charid;
     const root=document.getElementById(`summon-groups-${id}`);
