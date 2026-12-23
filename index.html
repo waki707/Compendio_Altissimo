@@ -78,9 +78,8 @@
     display:flex; flex-wrap:wrap; gap:8px;
     margin-bottom:24px;
   }
-  nav.tabs button{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;}
-  nav.tabs button.is-dragging{position:fixed!important;z-index:1000;pointer-events:none;opacity:.96;transform:scale(1.04);box-shadow:0 12px 30px rgba(0,0,0,.38);cursor:grabbing;}
-  nav.tabs .tab-drop-placeholder{display:inline-flex;visibility:visible;pointer-events:none;border:1px dashed var(--parchment-dim);border-radius:20px;background:rgba(255,255,255,.035);box-sizing:border-box;}
+  nav.tabs button{touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;}
+  nav.tabs button.is-edit-selected{outline:2px dashed var(--accent);outline-offset:3px;position:relative;z-index:5;}
   nav.tabs button{
     font-family:'Cinzel',serif;
     background:transparent;
@@ -94,10 +93,10 @@
     display:inline-flex; align-items:center; gap:7px;
   }
   .tab-dot{width:8px; height:8px; border-radius:50%; display:inline-block; opacity:.8;}
-  nav.tabs button.active .tab-dot{opacity:1;background:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--ink);}
+  nav.tabs button.active .tab-dot{opacity:1;background:var(--parchment)!important;box-shadow:0 0 6px var(--parchment);}
   nav.tabs button:hover{color:var(--parchment); border-color:var(--parchment-dim);}
   nav.tabs button.active{
-    color:var(--ink);
+    color:var(--parchment);
     background:var(--accent, var(--gold));
     border-color:var(--accent, var(--gold));
     font-weight:700;
@@ -1463,63 +1462,81 @@ chars.forEach((c,i)=>{
   foldSectionsIn(block);
 });
 
-// Reordenação por pressão longa: marcador de posição e botão flutuante seguem o dedo.
+// Troca de posição por seleção: pressione um personagem e depois toque em outro.
 function setupCharacterTabReordering(){
   const tabs=document.getElementById('tabs');
   if(!tabs)return;
-  let pressTimer=null,drag=null,suppressClickUntil=0;
-  const clearPress=()=>{if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}};
-  const moveFloating=(x,y)=>{if(drag){drag.button.style.left=(x-drag.offsetX)+'px';drag.button.style.top=(y-drag.offsetY)+'px';}};
-  const placeMarker=(x,y)=>{
-    if(!drag)return;
-    const items=[...tabs.querySelectorAll('button[id^="tab-"]')].filter(b=>b!==drag.button);
-    if(!items.length){tabs.appendChild(drag.marker);return;}
-    let nearest=null,best=Infinity;
-    items.forEach(b=>{const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,score=Math.hypot((x-cx)*1.15,y-cy);if(score<best){best=score;nearest=b;}});
-    if(!nearest)return;
-    const r=nearest.getBoundingClientRect();
-    const onRow=y>=r.top-r.height*.35&&y<=r.bottom+r.height*.35;
-    const after=onRow?x>r.left+r.width/2:y>r.top+r.height/2;
-    tabs.insertBefore(drag.marker,after?nearest.nextSibling:nearest);
-  };
-  const finish=cancelled=>{
-    clearPress();if(!drag)return;
-    const d=drag;
-    if(d.started){
-      tabs.insertBefore(d.button,d.marker);
-      d.marker.remove();
-      d.button.classList.remove('is-dragging');
-      ['position','left','top','width','height','margin','pointerEvents','zIndex','transform','boxShadow'].forEach(k=>d.button.style[k]='');
-      suppressClickUntil=Date.now()+450;
-      if(!cancelled)saveState();
-    }
-    drag=null;
+  let holdTimer=null,press=null,selectedButton=null,lastLongPressClick=null;
+  const clearHold=()=>{if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}};
+  const clearSelection=()=>{
+    if(selectedButton)selectedButton.classList.remove('is-edit-selected');
+    selectedButton=null;
   };
   tabs.addEventListener('pointerdown',e=>{
     const button=e.target.closest('button[id^="tab-"]');
     if(!button||(e.pointerType==='mouse'&&e.button!==0))return;
-    clearPress();
-    const r=button.getBoundingClientRect();
-    drag={button,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,offsetX:e.clientX-r.left,offsetY:e.clientY-r.top,started:false};
-    pressTimer=setTimeout(()=>{
-      if(!drag||drag.button!==button)return;
-      const rect=button.getBoundingClientRect(),marker=document.createElement('span');
-      marker.className='tab-drop-placeholder';marker.style.width=rect.width+'px';marker.style.height=rect.height+'px';
-      drag.marker=marker;drag.started=true;tabs.insertBefore(marker,button);
-      button.classList.add('is-dragging');button.style.width=rect.width+'px';button.style.height=rect.height+'px';button.style.margin='0';
-      moveFloating(drag.startX,drag.startY);document.body.appendChild(button);
-      try{tabs.setPointerCapture(e.pointerId);}catch(_err){}
-    },300);
+    clearHold();
+    press={button,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,longPressed:false};
+    // Com um personagem já selecionado, o próximo toque/pressionamento
+    // será interpretado como o segundo elemento da troca.
+    if(selectedButton&&selectedButton!==button)return;
+    holdTimer=setTimeout(()=>{
+      if(!press||press.button!==button)return;
+      press.longPressed=true;
+      if(selectedButton===button){
+        button.classList.add('is-edit-selected');
+      }else{
+        clearSelection();
+        selectedButton=button;
+        button.classList.add('is-edit-selected');
+      }
+    },420);
   });
   tabs.addEventListener('pointermove',e=>{
-    if(!drag||drag.pointerId!==e.pointerId)return;
-    if(!drag.started){if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>12){clearPress();drag=null;}return;}
-    e.preventDefault();moveFloating(e.clientX,e.clientY);placeMarker(e.clientX,e.clientY);
-  },{passive:false});
-  tabs.addEventListener('pointerup',e=>{if(drag&&drag.pointerId===e.pointerId)finish(false);});
-  tabs.addEventListener('pointercancel',e=>{if(drag&&drag.pointerId===e.pointerId)finish(true);});
-  tabs.addEventListener('lostpointercapture',e=>{if(drag&&drag.pointerId===e.pointerId)finish(true);});
-  tabs.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
+    if(!press||press.pointerId!==e.pointerId||press.longPressed)return;
+    if(Math.hypot(e.clientX-press.startX,e.clientY-press.startY)>12){
+      clearHold();
+      press=null;
+    }
+  });
+  tabs.addEventListener('pointerup',e=>{
+    if(!press||press.pointerId!==e.pointerId)return;
+    clearHold();
+    if(press.longPressed)lastLongPressClick={x:e.clientX,y:e.clientY,until:Date.now()+800};
+    press=null;
+  });
+  tabs.addEventListener('pointercancel',e=>{
+    if(press&&press.pointerId===e.pointerId){clearHold();press=null;}
+  });
+  tabs.addEventListener('click',e=>{
+    const button=e.target.closest('button[id^="tab-"]');
+    if(!button)return;
+    if(lastLongPressClick&&Date.now()<lastLongPressClick.until&&
+       Math.hypot(e.clientX-lastLongPressClick.x,e.clientY-lastLongPressClick.y)<28){
+      lastLongPressClick=null;
+      e.preventDefault();e.stopImmediatePropagation();
+      return;
+    }
+    if(!selectedButton)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(button===selectedButton){
+      clearSelection();
+      return;
+    }
+    const buttons=[...tabs.querySelectorAll('button[id^="tab-"]')];
+    const first=buttons.indexOf(selectedButton),second=buttons.indexOf(button);
+    if(first>=0&&second>=0){
+      [buttons[first],buttons[second]]=[buttons[second],buttons[first]];
+      buttons.forEach(item=>tabs.appendChild(item));
+      clearSelection();
+      saveState();
+    }else{
+      clearSelection();
+    }
+  },true);
+  tabs.addEventListener('contextmenu',e=>{
+    if(e.target.closest('button[id^="tab-"]'))e.preventDefault();
+  });
 }
 function selectTab(id){
   document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
