@@ -76,7 +76,9 @@
 
   nav.tabs{
     display:grid;
-    grid-template-columns:1.4fr 1fr 1fr;
+    grid-template-columns:repeat(3,max-content);
+    justify-content:center;
+    align-items:center;
     gap:8px;
     margin-bottom:24px;
   }
@@ -90,6 +92,8 @@
     padding:10px 12px;
     border-radius:20px;
     justify-content:center;
+    justify-self:center;
+    width:max-content;
     min-width:0;
     cursor:pointer;
     font-size:14px;
@@ -114,6 +118,8 @@
     box-shadow:none;
   }
   nav.tabs button#tab-aethelflaed{letter-spacing:-.025em;padding-left:8px;padding-right:8px;}
+  nav.tabs button#tab-nephile .tab-dot,
+  nav.tabs button#tab-nephile.active .tab-dot{background:#161310!important;opacity:1;box-shadow:none;}
   nav.tabs button#tab-nephile.active{color:#30270f;}
   nav.tabs button:hover{color:var(--parchment);border-color:var(--parchment-dim);}
   nav.tabs button.active{
