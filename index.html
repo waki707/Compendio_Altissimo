@@ -76,11 +76,11 @@
 
   nav.tabs{
     display:grid;
-    grid-template-columns:repeat(3,var(--tab-width,max-content));
-    justify-content:center;
-    align-items:center;
-    gap:8px;
-    width:max-content;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    justify-content:stretch;
+    align-items:stretch;
+    gap:7px;
+    width:100%;
     max-width:100%;
     margin:0 auto 24px;
   }
@@ -91,19 +91,22 @@
     background:transparent;
     border:1px solid var(--card-border);
     color:var(--parchment-dim);
-    padding:11px 16px;
+    padding:9px 5px;
     border-radius:20px;
     justify-content:center;
     justify-self:stretch;
     width:100%;
     min-width:0;
     cursor:pointer;
-    font-size:14px;
+    min-height:50px;
+    font-size:clamp(10px,2.8vw,14px);
     transition:all .15s ease;
     display:inline-flex;
     align-items:center;
-    gap:16px;
-    white-space:nowrap;
+    justify-content:center;
+    gap:7px;
+    white-space:normal;
+    line-height:1.1;
   }
   .tab-label{position:relative;z-index:1;min-width:0;}
   .tab-dot{
@@ -115,16 +118,17 @@
     opacity:.8;
     flex:0 0 8px;
   }
-  /* Ícones ficam sobre a área da bolinha, sem participar do tamanho da aba. */
-  nav.tabs button{position:relative;}
+  /* Ícones ativos sobrepõem a aba sem serem cortados pelo limite do botão. */
+  nav.tabs button{position:relative;overflow:visible;z-index:0;}
+  nav.tabs button.active{z-index:3;}
   .tab-symbol{
     display:none;
     position:absolute;
-    z-index:1;
-    left:8px;
+    z-index:10;
+    left:10px;
     top:50%;
-    width:32px;
-    height:32px;
+    width:24px;
+    height:24px;
     transform:translateY(-50%);
     background:currentColor;
     -webkit-mask-repeat:no-repeat;
@@ -137,22 +141,32 @@
     opacity:1;
   }
   .tab-symbol--berrian{
+    left:10px;width:22px;height:26px;
     -webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_182819bb.png');
     mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_182819bb.png');
-    -webkit-mask-size:270% 270%;
-    mask-size:270% 270%;
+    -webkit-mask-size:205% 205%;
+    mask-size:205% 205%;
   }
   .tab-symbol--surina{
+    left:14px;width:25px;height:25px;
     -webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');
     mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');
-    -webkit-mask-size:190% 190%;
-    mask-size:190% 190%;
+    -webkit-mask-size:175% 175%;
+    mask-size:175% 175%;
   }
   .tab-symbol--matthyas{
+    left:10px;width:23px;height:23px;
     -webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_35fd200a.png');
     mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_35fd200a.png');
-    -webkit-mask-size:180% 180%;
-    mask-size:180% 180%;
+    -webkit-mask-size:155% 155%;
+    mask-size:155% 155%;
+  }
+  nav.tabs button#tab-berrian .tab-dot,
+  nav.tabs button#tab-matthyas .tab-dot,
+  nav.tabs button#tab-surina .tab-dot{position:absolute;left:14px;top:50%;transform:translateY(-50%);}
+  nav.tabs button#tab-berrian .tab-label,
+  nav.tabs button#tab-matthyas .tab-label,
+  nav.tabs button#tab-surina .tab-label{transform:translateX(9px);}
   }
   nav.tabs button#tab-berrian.active .tab-dot,
   nav.tabs button#tab-surina.active .tab-dot,
@@ -1102,8 +1116,8 @@ chars.forEach((c,i)=>{
   const btn = document.createElement('button');
   btn.style.setProperty('--accent', c.accent);
   btn.innerHTML = (c.id==='berrian' || c.id==='surina' || c.id==='matthyas')
-    ? `<span class="tab-dot" style="background:${c.accent}"></span><span class="tab-symbol tab-symbol--${c.id}" aria-hidden="true"></span>${c.name.split(' ')[0]}`
-    : `<span class="tab-dot" style="background:${c.accent}"></span>${c.name.split(' ')[0]}`;
+    ? `<span class="tab-dot" style="background:${c.accent}"></span><span class="tab-symbol tab-symbol--${c.id}" aria-hidden="true"></span><span class="tab-label">${c.name.split(' ')[0]}</span>`
+    : `<span class="tab-dot" style="background:${c.accent}"></span><span class="tab-label">${c.name.split(' ')[0]}</span>`;
   btn.onclick = ()=>selectTab(c.id);
   btn.id = 'tab-'+c.id;
   tabsEl.appendChild(btn);
@@ -1540,24 +1554,7 @@ chars.forEach((c,i)=>{
   foldSectionsIn(block);
 });
 
-// Todas as abas usam a largura natural do maior nome, mantendo três colunas iguais.
-function syncCharacterTabWidths(){
-  const nav=document.getElementById('tabs');
-  if(!nav)return;
-  const buttons=[...nav.querySelectorAll('button[id^="tab-"]')];
-  if(!buttons.length)return;
-  const widths=buttons.map(button=>{
-    const previousWidth=button.style.width;
-    button.style.width='max-content';
-    const width=button.getBoundingClientRect().width;
-    button.style.width=previousWidth;
-    return width;
-  });
-  nav.style.setProperty('--tab-width',Math.ceil(Math.max(...widths))+'px');
-}
-syncCharacterTabWidths();
-window.addEventListener('resize',syncCharacterTabWidths);
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncCharacterTabWidths);
+// As três colunas se adaptam à largura disponível via CSS Grid.
 
 // Troca de posição por seleção: pressione um personagem e depois toque em outro.
 function setupCharacterTabReordering(){
