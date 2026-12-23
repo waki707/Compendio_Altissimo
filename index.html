@@ -114,36 +114,44 @@
     opacity:.8;
     flex:0 0 8px;
   }
-  /* Marca do Berrian: aparece no lugar da bolinha somente quando a aba está selecionada. */
+  /* Símbolos dos personagens: substituem a bolinha somente na aba selecionada. */
   .tab-symbol{
     display:none;
-    width:18px;
-    height:18px;
-    min-width:18px;
-    flex:0 0 18px;
+    width:38px;
+    height:38px;
+    min-width:38px;
+    flex:0 0 38px;
     background:currentColor;
-    -webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_182819bb.png');
-    mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_182819bb.png');
     -webkit-mask-repeat:no-repeat;
     mask-repeat:no-repeat;
     -webkit-mask-position:center;
     mask-position:center;
-    -webkit-mask-size:contain;
-    mask-size:contain;
+    -webkit-mask-size:165% 165%;
+    mask-size:165% 165%;
     -webkit-mask-mode:luminance;
     mask-mode:luminance;
     opacity:1;
   }
-  nav.tabs button#tab-berrian.active .tab-dot{display:none;}
-  nav.tabs button#tab-berrian.active .tab-symbol{display:inline-block;}
+  .tab-symbol--berrian{
+    -webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_182819bb.png');
+    mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_182819bb.png');
+  }
+  .tab-symbol--surina{
+    -webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');
+    mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');
+  }
+  nav.tabs button#tab-berrian.active .tab-dot,
+  nav.tabs button#tab-surina.active .tab-dot{display:none;}
+  nav.tabs button#tab-berrian.active .tab-symbol,
+  nav.tabs button#tab-surina.active .tab-symbol{display:inline-block;}
   nav.tabs button.active .tab-dot{
     opacity:1;
     background:var(--parchment)!important;
     box-shadow:none;
   }
   nav.tabs button#tab-aethelflaed{letter-spacing:-.025em;padding-left:8px;padding-right:8px;}
-  nav.tabs button#tab-nephile .tab-dot,
-  nav.tabs button#tab-nephile.active .tab-dot{background:#161310!important;opacity:1;box-shadow:none;}
+  nav.tabs button#tab-nephile .tab-dot{background:var(--c-nephile)!important;opacity:1;box-shadow:none;}
+  nav.tabs button#tab-nephile.active .tab-dot{background:#161310!important;}
   nav.tabs button#tab-nephile.active{color:#30270f;}
   nav.tabs button:hover{color:var(--parchment);border-color:var(--parchment-dim);}
   nav.tabs button.active{
@@ -952,7 +960,7 @@ const chars = [
   ]
 },
 {
-  id:'nephile', accent:'var(--c-nephile)', name:'Nephile Corven', subtitle:'Clériga (Domínio da Vida) 7 · Meio-elfa',
+  id:'nephile', accent:'var(--c-nephile)', name:'Nefile Corven', subtitle:'Clériga (Domínio da Vida) 7 · Meio-elfa',
   prepareLimit:10, prepareGroups:['Magias preparadas (escolhidas)'],
   ac:13, hp:45, speed:'9m', initValue:2, initFormula:'Destreza',
   abilities:[['FOR',9,'-1'],['DES',14,'+2'],['CON',12,'+1'],['INT',11,'+0'],['SAB',16,'+3'],['CAR',15,'+2']],
@@ -1077,8 +1085,8 @@ const blocksEl = document.getElementById('blocks');
 chars.forEach((c,i)=>{
   const btn = document.createElement('button');
   btn.style.setProperty('--accent', c.accent);
-  btn.innerHTML = c.id==='berrian'
-    ? `<span class="tab-dot" style="background:${c.accent}"></span><span class="tab-symbol" aria-hidden="true"></span>${c.name.split(' ')[0]}`
+  btn.innerHTML = (c.id==='berrian' || c.id==='surina')
+    ? `<span class="tab-dot" style="background:${c.accent}"></span><span class="tab-symbol tab-symbol--${c.id}" aria-hidden="true"></span>${c.name.split(' ')[0]}`
     : `<span class="tab-dot" style="background:${c.accent}"></span>${c.name.split(' ')[0]}`;
   btn.onclick = ()=>selectTab(c.id);
   btn.id = 'tab-'+c.id;
