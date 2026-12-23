@@ -58,7 +58,7 @@
   }
   header p{color:var(--parchment-dim); max-width:640px; margin:0 auto; font-size:17px;}
 
-  .wrap{max-width:920px; margin:0 auto; padding:24px 16px 80px;}
+  .wrap{max-width:1040px; margin:0 auto; padding:24px 16px 80px;}
 
   .quickref{
     margin:24px 0 40px;
@@ -76,8 +76,8 @@
 
   nav.tabs{
     display:grid;
-    grid-template-columns:1.25fr 1fr 1fr;
-    gap:3px;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:8px;
     margin-bottom:24px;
   }
   nav.tabs button{touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;}
@@ -87,29 +87,39 @@
     background:transparent;
     border:1px solid var(--card-border);
     color:var(--parchment-dim);
-    padding:9px 5px;
-    border-radius:0;
-    clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);
+    padding:10px 12px;
+    border-radius:20px;
     justify-content:center;
     min-width:0;
     cursor:pointer;
     font-size:14px;
     transition:all .15s ease;
-    display:inline-flex; align-items:center; gap:6px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
     white-space:nowrap;
   }
-  /* Trapézios alternados: base inferior maior, depois superior maior. */
-  nav.tabs button:nth-child(even){clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);}
-  nav.tabs button:nth-child(odd){clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);}
+  .tab-dot{
+    width:8px;
+    height:8px;
+    min-width:8px;
+    border-radius:50%;
+    display:inline-block;
+    opacity:.8;
+    flex:0 0 8px;
+  }
+  nav.tabs button.active .tab-dot{
+    opacity:1;
+    background:var(--parchment)!important;
+    box-shadow:none;
+  }
+  nav.tabs button#tab-aethelflaed{letter-spacing:-.025em;padding-left:8px;padding-right:8px;}
   nav.tabs button#tab-nephile.active{color:#30270f;}
-  nav.tabs button#tab-nephile.active .tab-dot{background:#30270f!important;}
-  nav.tabs button.active .tab-dot{opacity:1;background:var(--parchment)!important;box-shadow:none;}
-  nav.tabs button#tab-nephile.active .tab-dot{background:#30270f!important;}
-  nav.tabs button:hover{color:var(--parchment); border-color:var(--parchment-dim);}
+  nav.tabs button:hover{color:var(--parchment);border-color:var(--parchment-dim);}
   nav.tabs button.active{
     color:var(--parchment);
-    background:var(--accent, var(--gold));
-    border-color:var(--accent, var(--gold));
+    background:var(--accent,var(--gold));
+    border-color:var(--accent,var(--gold));
     font-weight:700;
   }
   nav.tabs button#tab-nephile.active{color:#30270f;}
