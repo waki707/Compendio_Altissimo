@@ -114,36 +114,51 @@
     opacity:.8;
     flex:0 0 8px;
   }
-  /* Símbolos dos personagens: substituem a bolinha somente na aba selecionada. */
+  /* Ícones ficam sobre a área da bolinha, sem participar do tamanho da aba. */
+  nav.tabs button{position:relative;}
   .tab-symbol{
     display:none;
-    width:38px;
-    height:38px;
-    min-width:38px;
-    flex:0 0 38px;
+    position:absolute;
+    z-index:1;
+    left:8px;
+    top:50%;
+    width:28px;
+    height:28px;
+    transform:translateY(-50%);
     background:currentColor;
     -webkit-mask-repeat:no-repeat;
     mask-repeat:no-repeat;
     -webkit-mask-position:center;
     mask-position:center;
-    -webkit-mask-size:165% 165%;
-    mask-size:165% 165%;
     -webkit-mask-mode:luminance;
     mask-mode:luminance;
+    pointer-events:none;
     opacity:1;
   }
   .tab-symbol--berrian{
     -webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_182819bb.png');
     mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_182819bb.png');
+    -webkit-mask-size:270% 270%;
+    mask-size:270% 270%;
   }
   .tab-symbol--surina{
     -webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');
     mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');
+    -webkit-mask-size:220% 220%;
+    mask-size:220% 220%;
+  }
+  .tab-symbol--matthyas{
+    -webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_35fd200a.png');
+    mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_35fd200a.png');
+    -webkit-mask-size:220% 220%;
+    mask-size:220% 220%;
   }
   nav.tabs button#tab-berrian.active .tab-dot,
-  nav.tabs button#tab-surina.active .tab-dot{display:none;}
+  nav.tabs button#tab-surina.active .tab-dot,
+  nav.tabs button#tab-matthyas.active .tab-dot{opacity:0;}
   nav.tabs button#tab-berrian.active .tab-symbol,
-  nav.tabs button#tab-surina.active .tab-symbol{display:inline-block;}
+  nav.tabs button#tab-surina.active .tab-symbol,
+  nav.tabs button#tab-matthyas.active .tab-symbol{display:block;}
   nav.tabs button.active .tab-dot{
     opacity:1;
     background:var(--parchment)!important;
@@ -735,7 +750,7 @@ const CONDITIONS = ['Agarrado','Amedrontado','Atordoado','Caído','Cego','Enfeit
 const PREPARATION_BOOK_ICON = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%207v14%22%2F%3E%3Cpath%20d%3D%22M3%2018V5a1%201%200%200%201%201-1h3a5%205%200%200%201%205%205%205%205%200%200%201%205-5h3a1%201%200%200%201%201%201v13a1%201%200%200%201-1%201h-4a4%204%200%200%200-4%202%204%204%200%200%200-4-2H4a1%201%200%200%201-1-1Z%22%2F%3E%3C%2Fsvg%3E';
 const chars = [
 {
-  id:'berrian', accent:'var(--c-berrian)', name:'Berrian Liadon', subtitle:'Guardião (Senhor das Feras) 7 · Elfo Silvestre',
+  id:'berrian', accent:'var(--c-berrian)', name:'Berrian Liadon', subtitle:'Guardião Senhor das Feras 7 · Elfo Silvestre',
   prepareLimit:7, prepareGroups:['Magias aprendidas'],
   ac:16, hp:60, speed:'13,5m · escalada 13,5m · natação 13,5m', initValue:4, initFormula:'Destreza',
   abilities:[['FOR',10,'+0'],['DES',18,'+4'],['CON',14,'+2'],['INT',8,'-1'],['SAB',16,'+3'],['CAR',8,'-1']],
@@ -807,7 +822,7 @@ const chars = [
   }
 },
 {
-  id:'matthyas', accent:'var(--c-matthyas)', name:'Matthyas Bisnerk', subtitle:'Ladino (Assassino) 7 · Humano',
+  id:'matthyas', accent:'var(--c-matthyas)', name:'Matthyas Bisnerk', subtitle:'Ladino Assassino 7 · Humano',
   ac:15, hp:52, speed:'12m (Velocista)', initValue:7, initFormula:'proficiência por Alerta',
   abilities:[['FOR',10,'+0'],['DES',18,'+4'],['CON',15,'+2'],['INT',8,'-1'],['SAB',13,'+1'],['CAR',12,'+1']],
   saves:'Destreza +7, Inteligência +2',
@@ -851,7 +866,7 @@ const chars = [
     tactic:'ESTRATÉGIA PRINCIPAL — Abrir o combate buscando uma Iniciativa alta: Assassinar já concede Vantagem na Iniciativa e, na primeira rodada, dá Vantagem nos ataques contra criaturas que ainda não realizaram o turno. Se acertar o Ataque Furtivo nessa rodada, o golpe soma o dano normal da arma +4d6 do Ataque Furtivo +7 de dano adicional do tipo da arma. Depois de atacar, priorizar sair do alcance em vez de permanecer exposto: pode usar Golpe Astuto — Retirada, sacrificando 1d6 do Ataque Furtivo para mover até metade do Deslocamento sem provocar Ataques de Oportunidade; ou usar Ação Ardilosa para Desengajar sem sacrificar dano, se a Ação Bônus estiver livre. OPÇÃO DE CONTROLE — Se aceitar permanecer perto do alvo e correr o risco de receber um ataque, pode trocar 1d6 do Ataque Furtivo por Envenenar (salvaguarda de Constituição CD 15; exige Kit de Veneno; se falhar, fica Envenenado, sofrendo Desvantagem em jogadas de ataque e testes de atributo, não em salvaguardas) ou por Tropeço (salvaguarda de Destreza CD 15; alvo Grande ou menor fica Caído se falhar). IDEIAS ADICIONAIS — Aproveitar Vex da rapieira/espada curta: ao acertar, ganha Vantagem no próximo ataque contra o mesmo alvo antes do fim do próximo turno. Quando não precisar se mover, Mira Firme dá Vantagem no próximo ataque, mas zera o Deslocamento naquele turno. Se precisar se reposicionar sem gastar o dado do Ataque Furtivo, Ação Ardilosa: Desengajar; se precisar escapar e ainda preservar a Ação Bônus, Golpe Astuto: Retirada. Sortudo pode garantir Vantagem num teste de d20 próprio ou impor Desvantagem num ataque contra ele. Se for atingido por um ataque que consiga ver, Esquiva Sobrenatural usa a Reação para reduzir aquele dano pela metade; Evasão ajuda contra efeitos de área que exigem salvaguarda de Destreza. A prioridade é entrar, concentrar o dano e sair — Matthyas é um atacante móvel, não um personagem para ficar tankando golpes.'
 },
 {
-  id:'surina', accent:'var(--c-surina)', name:'Surina Narghat', subtitle:'Ladina (Assaltante) 7 · Draconato Vermelho',
+  id:'surina', accent:'var(--c-surina)', name:'Surina Narghat', subtitle:'Ladina Assaltante 7 · Draconato Vermelho',
   ac:13, hp:41, speed:'12m (Mobile)', initValue:2, initFormula:'Destreza',
   abilities:[['FOR',9,'-1'],['DES',15,'+2'],['CON',10,'+0'],['INT',11,'+0'],['SAB',14,'+2'],['CAR',14,'+2']],
   saves:'Destreza +5, Inteligência +3',
@@ -880,7 +895,7 @@ const chars = [
     tactic:'A tática é simples: aproxima-se, ataca e usa a Ação Ardilosa para Desengajar com a ação bônus, evitando permanecer engajada e trocar golpes — sua CA e seus PV são baixos. Contra um único inimigo, mantém esse padrão de ataque e retirada. O Sopro de Fogo é uma opção de dano em área; avalie o posicionamento dos alvos, os aliados próximos e a possibilidade de atingir várias criaturas sem prejudicar o grupo.'
 },
 {
-  id:'aethelflaed', accent:'var(--c-aethelflaed)', name:'Æthelflæd Blackwood', subtitle:'Druida (Círculo da Lua) 7 · Meio-elfa',
+  id:'aethelflaed', accent:'var(--c-aethelflaed)', name:'Æthelflæd Blackwood', subtitle:'Druida Círculo da Lua 7 · Meio-elfa',
   prepareLimit:11, prepareGroups:['Magias preparadas (1º círculo)','Magias preparadas (2º círculo)','Magias preparadas (3º círculo)','Magias preparadas (4º círculo)'],
   ac:14, hp:52, speed:'9m', initValue:1, initFormula:'Destreza',
   abilities:[['FOR',10,'+0'],['DES',13,'+1'],['CON',15,'+2'],['INT',12,'+1'],['SAB',18,'+4'],['CAR',10,'+0']],
@@ -960,7 +975,7 @@ const chars = [
   ]
 },
 {
-  id:'nephile', accent:'var(--c-nephile)', name:'Nefile Corven', subtitle:'Clériga (Domínio da Vida) 7 · Meio-elfa',
+  id:'nephile', accent:'var(--c-nephile)', name:'Nefile Corven', subtitle:'Clériga Domínio da Vida 7 · Meio-elfa',
   prepareLimit:10, prepareGroups:['Magias preparadas (escolhidas)'],
   ac:13, hp:45, speed:'9m', initValue:2, initFormula:'Destreza',
   abilities:[['FOR',9,'-1'],['DES',14,'+2'],['CON',12,'+1'],['INT',11,'+0'],['SAB',16,'+3'],['CAR',15,'+2']],
@@ -1025,7 +1040,7 @@ const chars = [
   ]
 },
 {
-  id:'thireon', accent:'var(--c-thireon)', name:'Tyrion', subtitle:'Guerreiro (Mestre de Batalha) 7 · Anão da Montanha',
+  id:'thireon', accent:'var(--c-thireon)', name:'Tyrion', subtitle:'Guerreiro Mestre de Batalha 7 · Anão da Montanha',
   ac:18, hp:71, speed:'9m', initValue:-1, initFormula:'Destreza',
   abilities:[['FOR',20,'+5'],['DES',8,'-1'],['CON',16,'+3'],['INT',12,'+1'],['SAB',14,'+2'],['CAR',10,'+0']],
   saves:'Força +8, Constituição +6',
@@ -1085,7 +1100,7 @@ const blocksEl = document.getElementById('blocks');
 chars.forEach((c,i)=>{
   const btn = document.createElement('button');
   btn.style.setProperty('--accent', c.accent);
-  btn.innerHTML = (c.id==='berrian' || c.id==='surina')
+  btn.innerHTML = (c.id==='berrian' || c.id==='surina' || c.id==='matthyas')
     ? `<span class="tab-dot" style="background:${c.accent}"></span><span class="tab-symbol tab-symbol--${c.id}" aria-hidden="true"></span>${c.name.split(' ')[0]}`
     : `<span class="tab-dot" style="background:${c.accent}"></span>${c.name.split(' ')[0]}`;
   btn.onclick = ()=>selectTab(c.id);
