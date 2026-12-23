@@ -78,6 +78,8 @@
     display:flex; flex-wrap:wrap; gap:8px;
     margin-bottom:24px;
   }
+  nav.tabs button{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;}
+  nav.tabs button.is-dragging{opacity:.78;transform:scale(.97);outline:2px dashed var(--accent);outline-offset:3px;position:relative;z-index:5;cursor:grabbing;}
   nav.tabs button{
     font-family:'Cinzel',serif;
     background:transparent;
@@ -1460,6 +1462,60 @@ chars.forEach((c,i)=>{
   foldSectionsIn(block);
 });
 
+// Reordenação dos personagens por pressão longa e arraste, inclusive em telas sensíveis ao toque.
+function setupCharacterTabReordering(){
+  const tabs=document.getElementById('tabs');
+  if(!tabs)return;
+  let pendingTimer=null;
+  let drag=null;
+  let suppressClick=false;
+  const clearPending=()=>{if(pendingTimer){clearTimeout(pendingTimer);pendingTimer=null;}};
+  const finishDrag=()=>{
+    clearPending();
+    if(!drag)return;
+    const moved=drag.dragging;
+    drag.button.classList.remove('is-dragging');
+    drag=null;
+    if(moved){
+      suppressClick=true;
+      saveState();
+      setTimeout(()=>{suppressClick=false;},500);
+    }
+  };
+  tabs.addEventListener('pointerdown',e=>{
+    const button=e.target.closest('button[id^="tab-"]');
+    if(!button || (e.pointerType==='mouse' && e.button!==0))return;
+    clearPending();
+    drag={button,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,dragging:false};
+    pendingTimer=setTimeout(()=>{
+      if(!drag || drag.button!==button)return;
+      drag.dragging=true;
+      button.classList.add('is-dragging');
+      try{button.setPointerCapture(e.pointerId);}catch(_err){}
+    },260);
+  });
+  tabs.addEventListener('pointermove',e=>{
+    if(!drag || drag.pointerId!==e.pointerId)return;
+    if(!drag.dragging){
+      if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>9){clearPending();drag=null;}
+      return;
+    }
+    e.preventDefault();
+    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('nav.tabs button[id^="tab-"]');
+    if(!target || target===drag.button)return;
+    const rect=target.getBoundingClientRect();
+    const sameRow=Math.abs(e.clientY-(rect.top+rect.height/2))<rect.height*.65;
+    const after=sameRow ? e.clientX>rect.left+rect.width/2 : e.clientY>rect.top+rect.height/2;
+    tabs.insertBefore(drag.button,after?target.nextSibling:target);
+  });
+  tabs.addEventListener('pointerup',e=>{if(drag && drag.pointerId===e.pointerId)finishDrag();});
+  tabs.addEventListener('pointercancel',e=>{if(drag && drag.pointerId===e.pointerId)finishDrag();});
+  tabs.addEventListener('lostpointercapture',e=>{if(drag && drag.pointerId===e.pointerId)finishDrag();});
+  tabs.addEventListener('click',e=>{
+    if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false;}
+  },true);
+}
+
 function selectTab(id){
   document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
   document.querySelectorAll('.statblock').forEach(b=>b.classList.remove('active'));
@@ -1579,7 +1635,7 @@ let preparedSpellSelections = {};
 
 function saveState(){
   try{
-    const state = {hp:{}, wsHp:{}, tempHp:{}, summons:[], resUsed:[], condActive:[], activeWildshape:{}, activeTab:null, preparedSpells:preparedSpellSelections};
+    const state = {hp:{}, wsHp:{}, tempHp:{}, summons:[], resUsed:[], condActive:[], activeWildshape:{}, activeTab:null, tabOrder:[...document.querySelectorAll('#tabs button[id^="tab-"]')].map(b=>b.id.replace('tab-','')), preparedSpells:preparedSpellSelections};
     document.querySelectorAll('.hp-input:not(.ws-hp-input):not(.summon-hp-input)').forEach(inp=>{
       state.hp[inp.dataset.id] = inp.dataset.current;
       if(Number(inp.dataset.tempHp)>0) state.tempHp[inp.dataset.id]=Number(inp.dataset.tempHp);
@@ -1786,6 +1842,12 @@ function loadState(overrideState=null){
   }
 
   if(state){
+    // Restaura a ordem personalizada dos nomes dos personagens.
+    if(Array.isArray(state.tabOrder)){
+      const ordered=state.tabOrder.map(id=>document.getElementById('tab-'+id)).filter(Boolean);
+      chars.forEach(ch=>{const button=document.getElementById('tab-'+ch.id);if(button && !ordered.includes(button))ordered.push(button);});
+      ordered.forEach(button=>document.getElementById('tabs').appendChild(button));
+    }
     // Reconciliar o estado recebido: uma sincronização pode remover recursos,
     // condições, formas ou invocações que estavam ativos neste dispositivo.
     document.querySelectorAll('.res-dot').forEach(dot=>{
@@ -1882,6 +1944,7 @@ function loadState(overrideState=null){
      selectTab((state && state.activeTab) || 'berrian');
      document.querySelectorAll('.spell-prep-open').forEach(button=>applyPreparedSpellUI(button.dataset.charid, preparedSpellSelections[button.dataset.charid] || []));
 }
+setupCharacterTabReordering();
 loadState();
 initializeCloudSave();
 
