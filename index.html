@@ -76,11 +76,13 @@
 
   nav.tabs{
     display:grid;
-    grid-template-columns:repeat(3,max-content);
+    grid-template-columns:repeat(3,var(--tab-width,max-content));
     justify-content:center;
     align-items:center;
     gap:8px;
-    margin-bottom:24px;
+    width:max-content;
+    max-width:100%;
+    margin:0 auto 24px;
   }
   nav.tabs button{touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;}
   nav.tabs button.is-edit-selected{outline:2px dashed var(--accent);outline-offset:3px;position:relative;z-index:5;}
@@ -92,8 +94,8 @@
     padding:10px 12px;
     border-radius:20px;
     justify-content:center;
-    justify-self:center;
-    width:max-content;
+    justify-self:stretch;
+    width:100%;
     min-width:0;
     cursor:pointer;
     font-size:14px;
@@ -1489,6 +1491,25 @@ chars.forEach((c,i)=>{
   };
   foldSectionsIn(block);
 });
+
+// Todas as abas usam a largura natural do maior nome, mantendo três colunas iguais.
+function syncCharacterTabWidths(){
+  const nav=document.getElementById('tabs');
+  if(!nav)return;
+  const buttons=[...nav.querySelectorAll('button[id^="tab-"]')];
+  if(!buttons.length)return;
+  const widths=buttons.map(button=>{
+    const previousWidth=button.style.width;
+    button.style.width='max-content';
+    const width=button.getBoundingClientRect().width;
+    button.style.width=previousWidth;
+    return width;
+  });
+  nav.style.setProperty('--tab-width',Math.ceil(Math.max(...widths))+'px');
+}
+syncCharacterTabWidths();
+window.addEventListener('resize',syncCharacterTabWidths);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncCharacterTabWidths);
 
 // Troca de posição por seleção: pressione um personagem e depois toque em outro.
 function setupCharacterTabReordering(){
