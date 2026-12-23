@@ -76,8 +76,8 @@
 
   nav.tabs{
     display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:8px;
+    grid-template-columns:1.25fr 1fr 1fr;
+    gap:3px;
     margin-bottom:24px;
   }
   nav.tabs button{touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;}
@@ -87,17 +87,24 @@
     background:transparent;
     border:1px solid var(--card-border);
     color:var(--parchment-dim);
-    padding:9px 8px;
-    border-radius:20px;
+    padding:9px 5px;
+    border-radius:0;
+    clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);
     justify-content:center;
     min-width:0;
     cursor:pointer;
     font-size:14px;
     transition:all .15s ease;
-    display:inline-flex; align-items:center; gap:7px;
+    display:inline-flex; align-items:center; gap:6px;
+    white-space:nowrap;
   }
-  .tab-dot{width:8px; height:8px; border-radius:50%; display:inline-block; opacity:.8;}
+  /* Trapézios alternados: base inferior maior, depois superior maior. */
+  nav.tabs button:nth-child(even){clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);}
+  nav.tabs button:nth-child(odd){clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);}
+  nav.tabs button#tab-nephile.active{color:#30270f;}
+  nav.tabs button#tab-nephile.active .tab-dot{background:#30270f!important;}
   nav.tabs button.active .tab-dot{opacity:1;background:var(--parchment)!important;box-shadow:none;}
+  nav.tabs button#tab-nephile.active .tab-dot{background:#30270f!important;}
   nav.tabs button:hover{color:var(--parchment); border-color:var(--parchment-dim);}
   nav.tabs button.active{
     color:var(--parchment);
@@ -105,6 +112,7 @@
     border-color:var(--accent, var(--gold));
     font-weight:700;
   }
+  nav.tabs button#tab-nephile.active{color:#30270f;}
 
   .statblock{display:none;}
   .statblock.active{display:block; animation:fade .25s ease;}
