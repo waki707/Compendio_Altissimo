@@ -75,7 +75,9 @@
   .dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:8px;}
 
   nav.tabs{
-    display:flex; flex-wrap:wrap; gap:8px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
     margin-bottom:24px;
   }
   nav.tabs button{touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;}
@@ -85,15 +87,17 @@
     background:transparent;
     border:1px solid var(--card-border);
     color:var(--parchment-dim);
-    padding:9px 16px;
+    padding:9px 8px;
     border-radius:20px;
+    justify-content:center;
+    min-width:0;
     cursor:pointer;
     font-size:14px;
     transition:all .15s ease;
     display:inline-flex; align-items:center; gap:7px;
   }
   .tab-dot{width:8px; height:8px; border-radius:50%; display:inline-block; opacity:.8;}
-  nav.tabs button.active .tab-dot{opacity:1;background:var(--parchment)!important;box-shadow:0 0 6px var(--parchment);}
+  nav.tabs button.active .tab-dot{opacity:1;background:var(--parchment)!important;box-shadow:none;}
   nav.tabs button:hover{color:var(--parchment); border-color:var(--parchment-dim);}
   nav.tabs button.active{
     color:var(--parchment);
