@@ -121,6 +121,7 @@
     text-align:left;
   }
   .tab-dot{
+    display:none!important;
     position:absolute;
     z-index:2;
     left:12px;
@@ -137,13 +138,13 @@
   /* Ícones personalizados ficam numa camada própria, maiores e sem recorte pela aba. */
   nav.tabs button.active{z-index:3;}
   .tab-symbol{
-    display:none;
+    display:block;
     position:absolute;
     z-index:4;
     left:8px;
     top:50%;
     transform:translateY(-50%);
-    background:currentColor;
+    background:var(--accent,var(--parchment-dim));
     -webkit-mask-repeat:no-repeat;
     mask-repeat:no-repeat;
     -webkit-mask-position:center;
@@ -184,9 +185,7 @@
   nav.tabs button#tab-berrian.active .tab-dot,
   nav.tabs button#tab-surina.active .tab-dot,
   nav.tabs button#tab-matthyas.active .tab-dot{opacity:0;}
-  nav.tabs button#tab-berrian.active .tab-symbol,
-  nav.tabs button#tab-surina.active .tab-symbol,
-  nav.tabs button#tab-matthyas.active .tab-symbol{display:block;}
+  nav.tabs button.active .tab-symbol{background:var(--parchment);}
   nav.tabs button.active .tab-dot{
     opacity:1;
     background:var(--parchment)!important;
@@ -280,9 +279,7 @@
   nav.tabs button#tab-nephile.active .tab-dot,
   nav.tabs button#tab-thireon.active .tab-dot,
   nav.tabs button#tab-aethelflaed.active .tab-dot{opacity:0;}
-  nav.tabs button#tab-nephile.active .tab-symbol,
-  nav.tabs button#tab-thireon.active .tab-symbol,
-  nav.tabs button#tab-aethelflaed.active .tab-symbol{display:block;}
+  nav.tabs button.active .tab-symbol{background:var(--parchment);}
 
 
   .statblock{display:none;}
