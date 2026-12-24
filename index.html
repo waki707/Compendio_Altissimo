@@ -78,7 +78,7 @@
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
     align-items:stretch;
-    gap:8px;
+    gap:7px;
     width:100%;
     max-width:100%;
     min-width:0;
@@ -93,26 +93,39 @@
     background:transparent;
     border:1px solid var(--card-border);
     color:var(--parchment-dim);
-    padding:9px 4px;
-    border-radius:24px;
+    padding:6px 5px 6px 12px;
+    border-radius:999px;
     justify-self:stretch;
     width:100%;
     min-width:0;
-    min-height:52px;
-    font-size:clamp(10px,3.15vw,14px);
+    min-height:46px;
+    font-size:clamp(11px,3.5vw,15px);
     transition:background .15s ease,border-color .15s ease,color .15s ease;
     display:inline-flex;
     align-items:center;
-    justify-content:center;
-    gap:6px;
+    justify-content:flex-start;
+    gap:5px;
     white-space:nowrap;
-    line-height:1.1;
+    line-height:1.05;
     overflow:visible;
   }
-  .tab-label{position:relative;z-index:2;display:block;min-width:0;max-width:100%;white-space:nowrap;letter-spacing:-.035em;}
-  .tab-dot{
+  .tab-label{
     position:relative;
     z-index:2;
+    display:block;
+    min-width:0;
+    max-width:100%;
+    white-space:nowrap;
+    letter-spacing:-.045em;
+    margin-left:16px;
+    text-align:left;
+  }
+  .tab-dot{
+    position:absolute;
+    z-index:2;
+    left:12px;
+    top:50%;
+    transform:translateY(-50%);
     width:9px;
     height:9px;
     min-width:9px;
@@ -121,13 +134,13 @@
     opacity:.9;
     flex:0 0 9px;
   }
-  /* Símbolos personalizados ficam numa camada própria, sem recorte pela aba. */
+  /* Ícones personalizados ficam numa camada própria, maiores e sem recorte pela aba. */
   nav.tabs button.active{z-index:3;}
   .tab-symbol{
     display:none;
     position:absolute;
     z-index:4;
-    left:9px;
+    left:8px;
     top:50%;
     transform:translateY(-50%);
     background:currentColor;
@@ -141,32 +154,29 @@
     opacity:1;
   }
   .tab-symbol--berrian{
-    left:10px;width:20px;height:24px;
+    left:8px;width:29px;height:34px;
     -webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_182819bb.png');
     mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_182819bb.png');
     -webkit-mask-size:contain;
     mask-size:contain;
   }
   .tab-symbol--surina{
-    left:9px;width:24px;height:21px;
+    left:7px;width:34px;height:29px;
     -webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');
     mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');
     -webkit-mask-size:contain;
     mask-size:contain;
   }
   .tab-symbol--matthyas{
-    left:8px;width:22px;height:22px;
+    left:7px;width:31px;height:31px;
     -webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_35fd200a.png');
     mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_35fd200a.png');
     -webkit-mask-size:contain;
     mask-size:contain;
   }
-  nav.tabs button#tab-berrian .tab-dot,
-  nav.tabs button#tab-matthyas .tab-dot,
-  nav.tabs button#tab-surina .tab-dot{position:absolute;left:12px;top:50%;transform:translateY(-50%);}
   nav.tabs button#tab-berrian .tab-label,
   nav.tabs button#tab-matthyas .tab-label,
-  nav.tabs button#tab-surina .tab-label{transform:translateX(7px);}
+  nav.tabs button#tab-surina .tab-label{margin-left:25px;transform:none;}
   nav.tabs button#tab-berrian.active .tab-dot,
   nav.tabs button#tab-surina.active .tab-dot,
   nav.tabs button#tab-matthyas.active .tab-dot{opacity:0;}
@@ -178,7 +188,8 @@
     background:var(--parchment)!important;
     box-shadow:none;
   }
-  nav.tabs button#tab-aethelflaed{letter-spacing:-.025em;padding-left:3px;padding-right:3px;}
+  nav.tabs button#tab-aethelflaed{letter-spacing:-.025em;padding-left:12px;padding-right:3px;}
+  nav.tabs button#tab-aethelflaed .tab-label{margin-left:16px;letter-spacing:-.065em;}
   nav.tabs button#tab-nephile .tab-dot{background:var(--c-nephile)!important;opacity:1;box-shadow:none;}
   nav.tabs button#tab-nephile.active .tab-dot{background:#161310!important;}
   nav.tabs button#tab-nephile.active{color:#30270f;}
@@ -192,17 +203,17 @@
   nav.tabs button#tab-nephile.active{color:#30270f;}
   @media (max-width:380px){
     nav.tabs{gap:6px;}
-    nav.tabs button{min-height:49px;padding-left:2px;padding-right:2px;font-size:clamp(9px,3vw,11.5px);gap:4px;}
-    .tab-dot{width:8px;height:8px;min-width:8px;flex-basis:8px;}
-    nav.tabs button#tab-berrian .tab-dot,
-    nav.tabs button#tab-matthyas .tab-dot,
-    nav.tabs button#tab-surina .tab-dot{left:8px;}
+    nav.tabs button{min-height:44px;padding-left:9px;padding-right:2px;font-size:clamp(10px,3.35vw,12.5px);gap:4px;}
+    .tab-dot{left:9px;width:8px;height:8px;min-width:8px;flex-basis:8px;}
+    .tab-label{margin-left:13px;letter-spacing:-.06em;}
     nav.tabs button#tab-berrian .tab-label,
     nav.tabs button#tab-matthyas .tab-label,
-    nav.tabs button#tab-surina .tab-label{transform:translateX(5px);}
-    .tab-symbol--berrian{left:7px;width:17px;height:21px;}
-    .tab-symbol--matthyas{left:6px;width:19px;height:19px;}
-    .tab-symbol--surina{left:7px;width:21px;height:19px;}
+    nav.tabs button#tab-surina .tab-label{margin-left:23px;}
+    nav.tabs button#tab-aethelflaed{padding-left:9px;}
+    nav.tabs button#tab-aethelflaed .tab-label{margin-left:13px;letter-spacing:-.075em;}
+    .tab-symbol--berrian{left:6px;width:25px;height:30px;}
+    .tab-symbol--matthyas{left:5px;width:27px;height:27px;}
+    .tab-symbol--surina{left:5px;width:29px;height:25px;}
   }
 
 
