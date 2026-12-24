@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<title>Compêndio 2.6 — Compêndio de Combate Altíssimo</title>
+<title>Compêndio 2.7 — Compêndio de Combate Altíssimo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -1768,6 +1768,8 @@ let cloudApplyingRemote = false;
 let cloudWriteInProgress = false;
 let cloudSaveTimer = null;
 let cloudLastUpdatedAt = null;
+let cloudInitRetryTimer = null;
+let cloudPollingStarted = false;
 
 function cloudHeaders(extra={}) {
   return {
@@ -1789,7 +1791,10 @@ async function fetchCloudState(){
 function queueCloudSave(state){
   if(!cloudReady || cloudApplyingRemote) return;
   clearTimeout(cloudSaveTimer);
-  cloudSaveTimer = setTimeout(()=>writeCloudState(state), 600);
+  cloudSaveTimer = setTimeout(()=>{
+    cloudSaveTimer = null;
+    writeCloudState(state);
+  }, 600);
 }
 
 async function writeCloudState(state){
@@ -1855,11 +1860,26 @@ async function initializeCloudSave(){
       saveState();
     }
     cloudReady = true;
-    setInterval(pollCloudState,4000);
+    if(!cloudPollingStarted){
+      cloudPollingStarted = true;
+      setInterval(pollCloudState,4000);
+    }
+    if(cloudInitRetryTimer){
+      clearTimeout(cloudInitRetryTimer);
+      cloudInitRetryTimer = null;
+    }
     console.info('[Compêndio] Salvamento compartilhado conectado.');
   }catch(err){
     cloudApplyingRemote = false;
-    console.warn('[Compêndio] Nuvem ainda não configurada. O salvamento local continua ativo.',err);
+    cloudReady = false;
+    console.warn('[Compêndio] Falha ao conectar à nuvem; o salvamento local continua ativo. Nova tentativa em 5 segundos.',err);
+    // Uma falha temporária na primeira leitura não pode desativar a sincronização para sempre.
+    if(!cloudInitRetryTimer){
+      cloudInitRetryTimer = setTimeout(()=>{
+        cloudInitRetryTimer = null;
+        initializeCloudSave();
+      },5000);
+    }
   }
 }
 
