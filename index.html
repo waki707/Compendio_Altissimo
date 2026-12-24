@@ -161,7 +161,7 @@
     mask-size:contain;
   }
   .tab-symbol--surina{
-    left:2px;width:56px;height:46px;
+    left:1px;width:64px;height:48px;
     -webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');
     mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');
     -webkit-mask-size:contain;
@@ -176,7 +176,7 @@
   }
   nav.tabs button#tab-berrian .tab-label{margin-left:31px;transform:none;}
   nav.tabs button#tab-matthyas .tab-label{margin-left:21px;transform:none;}
-  nav.tabs button#tab-surina .tab-label{margin-left:38px;transform:none;}
+  nav.tabs button#tab-surina .tab-label{margin-left:34px;transform:none;}
   /* Bolinha não selecionada fica no mesmo centro que o símbolo personalizado. */
   nav.tabs button#tab-berrian .tab-dot{left:20px;}
   nav.tabs button#tab-matthyas .tab-dot{left:15px;}
@@ -216,7 +216,7 @@
     .tab-label{margin-left:13px;letter-spacing:-.06em;}
     nav.tabs button#tab-berrian .tab-label{margin-left:29px;}
     nav.tabs button#tab-matthyas .tab-label{margin-left:19px;}
-    nav.tabs button#tab-surina .tab-label{margin-left:34px;}
+    nav.tabs button#tab-surina .tab-label{margin-left:31px;}
     nav.tabs button#tab-berrian .tab-dot{left:17px;}
     nav.tabs button#tab-matthyas .tab-dot{left:14px;}
     nav.tabs button#tab-surina .tab-dot{left:19px;}
@@ -235,7 +235,7 @@
     .tab-symbol--aethelflaed{left:6px;width:26px;height:26px;}
     .tab-symbol--berrian{left:6px;width:30px;height:34px;}
     .tab-symbol--matthyas{left:2px;width:27px;height:27px;}
-    .tab-symbol--surina{left:1px;width:45px;height:38px;}
+    .tab-symbol--surina{left:0;width:52px;height:40px;}
   }
 
   /* Símbolos dos demais personagens: imagens do próprio projeto. */
@@ -259,7 +259,7 @@
   }
   nav.tabs button#tab-nephile .tab-label{margin-left:27px;}
   nav.tabs button#tab-thireon .tab-label{margin-left:27px;}
-  nav.tabs button#tab-aethelflaed .tab-label{margin-left:24px;}
+  nav.tabs button#tab-aethelflaed .tab-label{margin-left:20px;}
   nav.tabs button#tab-nephile .tab-dot{left:18px;}
   nav.tabs button#tab-thireon .tab-dot{left:18px;}
   nav.tabs button#tab-aethelflaed .tab-dot{left:18px;}
@@ -1208,9 +1208,7 @@ const blocksEl = document.getElementById('blocks');
 chars.forEach((c,i)=>{
   const btn = document.createElement('button');
   btn.style.setProperty('--accent', c.accent);
-  btn.innerHTML = (c.id==='berrian' || c.id==='surina' || c.id==='matthyas')
-    ? `<span class="tab-dot" style="background:${c.accent}"></span><span class="tab-symbol tab-symbol--${c.id}" aria-hidden="true"></span><span class="tab-label">${c.name.split(' ')[0]}</span>`
-    : `<span class="tab-dot" style="background:${c.accent}"></span><span class="tab-label">${c.name.split(' ')[0]}</span>`;
+  btn.innerHTML = `<span class="tab-dot" style="background:${c.accent}"></span><span class="tab-symbol tab-symbol--${c.id}" aria-hidden="true"></span><span class="tab-label">${c.name.split(' ')[0]}</span>`;
   btn.onclick = ()=>selectTab(c.id);
   btn.id = 'tab-'+c.id;
   tabsEl.appendChild(btn);
