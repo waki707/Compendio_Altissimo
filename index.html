@@ -299,7 +299,7 @@
   .card .name{font-size:26px;margin:0;color:var(--parchment);display:flex;align-items:center;flex-wrap:nowrap;gap:12px;width:100%;min-width:0;}
   .sheet-name-text{display:block;min-width:0;flex:0 1 auto;}
   .sheet-name-symbol{
-    display:inline-block;flex:0 0 60px;width:60px;height:60px;margin-left:auto;
+    display:inline-block;flex:0 0 72px;width:72px;height:72px;margin-left:auto;
     background:var(--parchment);
     -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
     -webkit-mask-position:center;mask-position:center;
@@ -307,15 +307,17 @@
     opacity:.99;filter:drop-shadow(0 2px 3px rgba(0,0,0,.32));
   }
   .sheet-name-symbol--berrian{-webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_9cc4270b.png');mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_9cc4270b.png');}
-  .sheet-name-symbol--nephile{-webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_610823fb.png');mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_610823fb.png');}
+  .sheet-name-symbol--nephile{flex-basis:60px;width:60px;height:60px;-webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_610823fb.png');mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_610823fb.png');}
   .sheet-name-symbol--thireon{-webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_6cebdade.png');mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_6cebdade.png');}
-  .sheet-name-symbol--aethelflaed{-webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_b488d35.png');mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_b488d35.png');}
+  .sheet-name-symbol--aethelflaed{transform:translateY(-6px);-webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_b488d35.png');mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_b488d35.png');}
   .sheet-name-symbol--matthyas{-webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_35fd200a.png');mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_35fd200a.png');}
-  .sheet-name-symbol--surina{flex-basis:104px;width:104px;height:78px;-webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');}
+  .sheet-name-symbol--surina{flex-basis:120px;width:120px;height:90px;-webkit-mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');mask-image:url('https://raw.githubusercontent.com/waki707/Compendio_Altissimo/main/referencias/image_d8012801.png');}
   @media(max-width:480px){
     .card .name{gap:8px;font-size:24px;}
-    .sheet-name-symbol{flex-basis:48px;width:48px;height:48px;}
-    .sheet-name-symbol--surina{flex-basis:84px;width:84px;height:64px;}
+    .sheet-name-symbol{flex-basis:58px;width:58px;height:58px;}
+    .sheet-name-symbol--nephile{flex-basis:48px;width:48px;height:48px;}
+    .sheet-name-symbol--aethelflaed{transform:translateY(-4px);}
+    .sheet-name-symbol--surina{flex-basis:94px;width:94px;height:72px;}
   }
   .card .subtitle{color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.04em; margin-top:2px;}
   hr.rule{border:none; border-top:1px solid var(--card-border); margin:16px 0;}
