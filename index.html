@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<title>Compêndio 2.7 — Compêndio de Combate Altíssimo</title>
+<title>Compêndio 2.8 — Compêndio de Combate Altíssimo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -2839,8 +2839,8 @@ function resolveHpInput(input){
             characterBar.style.width=newCharacterPct+'%';
             updateHpBarAppearance(characterBar,newCharacterPct);
             characterInput._hpTransitionTimer=null;
-          },200);
-        },200);
+          },50);
+        },150);
       }
     }
   }
@@ -2868,8 +2868,8 @@ function resolveHpInput(input){
         bar.style.width=pct+'%';
         updateHpBarAppearance(bar,pct);
         input._hpTransitionTimer=null;
-      },200);
-    },200);
+      },50);
+    },150);
   }else{
     if(bar){
       clearHpDamagePreview(bar);
