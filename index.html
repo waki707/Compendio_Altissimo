@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<title>Compêndio 2.8 — Compêndio de Combate Altíssimo</title>
+<title>Compêndio 2.9 — Compêndio de Combate Altíssimo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -862,6 +862,24 @@ function spellDescription(sp){
 }
 
 const CONDITIONS = ['Agarrado','Amedrontado','Atordoado','Caído','Cego','Enfeitiçado','Envenenado','Exausto','Impedido','Incapacitado','Invisível','Paralisado','Petrificado','Surdo','Inconsciente'];
+  const CONDITIONS_2024 = ['Amedrontado','Atordoado','Caído','Cego','Contido','Enfeitiçado','Envenenado','Exaustão','Imobilizado','Incapacitado','Inconsciente','Invisível','Paralisado','Petrificado','Surdo'];
+  const CONDITION_DESCRIPTIONS_2024 = {
+    'Amedrontado':'Você tem Desvantagem em Testes de Atributo e Jogadas de Ataque enquanto a fonte do medo estiver na sua linha de visão. Você não pode se aproximar voluntariamente dela.',
+    'Atordoado':'Você tem a condição Incapacitado, seu Deslocamento é 0 e só consegue falar hesitante. Falha automaticamente em salvaguardas de Força e Destreza. Jogadas de Ataque contra você têm Vantagem.',
+    'Caído':'Você só pode rastejar ou gastar metade do Deslocamento para se levantar. Seus ataques têm Desvantagem; ataques contra você têm Vantagem se o atacante estiver a até 1,5 m e Desvantagem se estiver mais longe.',
+    'Cego':'Você falha em Testes de Atributo que dependam da visão. Seus ataques têm Desvantagem e ataques contra você têm Vantagem.',
+    'Contido':'Seu Deslocamento é 0 e não pode aumentar. Seus ataques têm Desvantagem, ataques contra você têm Vantagem e você tem Desvantagem em salvaguardas de Destreza.',
+    'Enfeitiçado':'Você não pode atacar quem o enfeitiçou nem escolher essa criatura como alvo de efeitos que causem dano. Quem o enfeitiçou tem Vantagem em testes de atributo para interagir socialmente com você.',
+    'Envenenado':'Você tem Desvantagem em Jogadas de Ataque e Testes de Atributo.',
+    'Exaustão':'Cada nível impõe −2 em Testes de D20 e reduz o Deslocamento em 1,5 m. No nível 6, você morre. Um Descanso Longo reduz a Exaustão em 1 nível.',
+    'Imobilizado':'Seu Deslocamento é 0 e não pode aumentar. Você tem Desvantagem em ataques contra qualquer alvo que não seja quem o agarrou. Quem o agarrou pode arrastá-lo, mas sofre redução de metade do Deslocamento, a menos que você seja duas ou mais categorias de tamanho menor.',
+    'Incapacitado':'Você não pode realizar ações, Ações Bônus nem Reações, não pode falar e perde a Concentração.',
+    'Inconsciente':'Você tem as condições Incapacitado e Caído, solta o que estiver segurando e seu Deslocamento é 0. Falha automaticamente em salvaguardas de Força e Destreza; ataques contra você têm Vantagem e acertos a até 1,5 m são críticos. Você não percebe o entorno.',
+    'Invisível':'Você não pode ser visto sem magia ou sentido especial. Você é considerado fortemente obscurecido para se esconder. Seus ataques têm Vantagem e ataques contra você têm Desvantagem, a menos que o atacante consiga vê-lo.',
+    'Paralisado':'Você tem a condição Incapacitado, seu Deslocamento é 0 e não pode falar. Falha automaticamente em salvaguardas de Força e Destreza; ataques contra você têm Vantagem e acertos a até 1,5 m são críticos.',
+    'Petrificado':'Você vira uma substância sólida e inanimada (geralmente pedra), junto com objetos não mágicos que veste ou carrega; seu peso aumenta dez vezes e você para de envelhecer. Você tem Incapacitado, Deslocamento 0, falha automaticamente em salvaguardas de Força e Destreza, tem Resistência a todo dano e Imunidade a Envenenado.',
+    'Surdo':'Você não ouve e falha em Testes de Atributo que dependam da audição.'
+  };
   const CONDITION_DESCRIPTIONS = {
     'Agarrado':'Seu deslocamento fica 0. A condição termina se quem está agarrando ficar incapacitado ou se algum efeito afastar você para fora do alcance dessa criatura.',
     'Amedrontado':'Você tem desvantagem em testes de atributo e jogadas de ataque enquanto conseguir ver a fonte do medo. Também não pode se aproximar voluntariamente dela.',
@@ -1562,7 +1580,8 @@ chars.forEach((c,i)=>{
       </div>`;
   }
 
-  const condHtml = CONDITIONS.map(cond=>`<button type="button" class="cond-chip" data-charid="${c.id}" data-cond="${cond}" aria-pressed="false">${cond}</button>`).join('');
+  const characterConditions = c.id === 'berrian' ? CONDITIONS_2024 : CONDITIONS;
+  const condHtml = characterConditions.map(cond=>`<button type="button" class="cond-chip" data-charid="${c.id}" data-cond="${cond}" aria-pressed="false">${cond}</button>`).join('');
 
   block.innerHTML = `
     <div class="card" style="--accent:${c.accent}">
@@ -2575,7 +2594,7 @@ document.addEventListener('click', (e)=>{
     const charId = e.target.dataset.charid;
     const condition = e.target.dataset.cond;
     const description = document.getElementById('cond-description-'+charId);
-    if(description){ description.innerHTML = `<b>${condition}</b>${CONDITION_DESCRIPTIONS[condition] || ''}`; description.hidden = false; }
+    if(description){ const descriptions = charId === 'berrian' ? CONDITION_DESCRIPTIONS_2024 : CONDITION_DESCRIPTIONS; description.innerHTML = `<b>${condition}</b>${descriptions[condition] ? ' — ' + descriptions[condition] : ''}`; description.hidden = false; }
     updateCondSummary(charId);
   }
   if(e.target.closest('.ws-btn')){
