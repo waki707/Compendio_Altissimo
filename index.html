@@ -2638,6 +2638,8 @@ document.addEventListener('click', (e)=>{
       renderWildShape(charId, idx);
     }
     if(picker) picker.removeAttribute('open');
+    // Persiste imediatamente a forma escolhida/desmarcada e os PV da forma anterior.
+    saveState();
   }
   if(e.target.classList.contains('long-rest-btn')){
     e.target.closest('.rest-menu')?.removeAttribute('open');
