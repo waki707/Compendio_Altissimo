@@ -1558,7 +1558,9 @@ chars.forEach((c,i)=>{
             </div>
 ` : ''}`;
       });
-      const activeSpellOptions = groupsToRender.map(group=>{
+      spellsHtml += `</div>`;
+    });
+    const activeSpellOptions = groupsToRender.map(group=>{
         const options=group.items.map(sp=>{
           const key=encodeURIComponent(`${c.id}|${group.group}|${sp[0]}`);
           const concentration=SPELL_META[sp[0]]?.[3]==='Sim' || spellSummary(sp).includes('Conc.');
@@ -1574,8 +1576,6 @@ chars.forEach((c,i)=>{
           <div class="active-spells-toolbar"><button type="button" class="active-spells-action active-spells-edit" data-charid="${c.id}">Alterar magias</button><button type="button" class="active-spells-action active-spells-done" data-charid="${c.id}" hidden>Concluir</button></div>
           <div class="active-spells-empty">Nenhuma magia ativada.</div>${activeSpellOptions}
         </div>`;
-      spellsHtml += `</div>`;
-    });
   }
 
   let beastHtml = '';
