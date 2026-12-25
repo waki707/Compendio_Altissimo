@@ -751,7 +751,6 @@
   .active-spell-option.is-active details.spell{border:1px solid var(--accent);border-left:3px solid var(--accent);border-radius:0 5px 5px 0}
   .active-spell-option.is-active details.spell summary{color:var(--accent)}
   .active-spell-option.is-active .active-spell-toggle{border-color:var(--accent);background:var(--accent);color:var(--ink)}
-  .active-spells-empty{margin:4px 0;color:var(--parchment-dim);font:italic 13px 'EB Garamond',serif}
   @media(max-width:520px){.active-spell-option{gap:4px}}
   @media(max-width:520px){.spell-option{gap:4px}.spell-prep-toggle{flex-basis:21px;width:21px;height:21px}}
 
@@ -1571,7 +1570,6 @@ chars.forEach((c,i)=>{
       })).join('');
       spellsHtml += `<div class="active-spells-control"><button type="button" class="active-spells-toggle" data-charid="${c.id}" aria-label="Editar magias ativadas" aria-pressed="false" title="Editar magias ativadas"><span class="active-spells-glyph" aria-hidden="true"></span></button></div>
         <div class="active-spells-panel" id="active-spells-${c.id}" data-charid="${c.id}" hidden>
-          <div class="active-spells-empty">Nenhuma magia ativada.</div>
           <div class="active-spells-list">${activeSpellOptions}</div>
         </div>`;
   }
@@ -2519,8 +2517,6 @@ function applyActiveSpellUI(charId){
       if(option)list.appendChild(option);
     });
   }
-  const empty=panel.querySelector('.active-spells-empty');
-  if(empty)empty.hidden=editing||visible>0;
   control.setAttribute('aria-pressed',String(editing));
   control.setAttribute('aria-label',editing?'Confirmar magias ativadas':'Editar magias ativadas');
   control.title=editing?'Confirmar magias ativadas':'Editar magias ativadas';
@@ -2764,6 +2760,22 @@ document.addEventListener('click', (e)=>{
       const bar = document.getElementById('hpbar-'+id);
       if(bar){ bar.style.width = '100%'; updateHpBarAppearance(bar, 100); }
     }
+    // Descanso longo remove PV temporários de todas as fichas vinculadas ao personagem.
+    const tempHpInputs = [
+      ...document.querySelectorAll(`.hp-input[data-id="${id}"], .ws-hp-input[data-charid="${id}"], .summon-hp-input[data-charid="${id}"]`)
+    ];
+    tempHpInputs.forEach(inp=>{
+      inp.dataset.tempHp='0';
+      updateTempHpOverlay(inp,0);
+    });
+    // Magias ativadas são efeitos temporários; magias preparadas permanecem intactas.
+    delete activeSpellSelections[id];
+    const activePanel=document.getElementById('active-spells-'+id);
+    if(activePanel){
+      activePanel.hidden=true;
+      activePanel.classList.remove('editing');
+      applyActiveSpellUI(id);
+    }
     if(c.beast){
       const bi = document.querySelector(`.ws-hp-input[data-charid="${id}"]`);
       if(bi){
@@ -2777,6 +2789,7 @@ document.addEventListener('click', (e)=>{
     document.querySelectorAll(`.res-dot[data-charid="${id}"][data-reset="short"]`).forEach(d=>{d.classList.remove('used');d.setAttribute('aria-pressed','false');});
     document.querySelectorAll(`.cond-chip[data-charid="${id}"]`).forEach(ch=>{ch.classList.remove('active');ch.setAttribute('aria-pressed','false');});
     updateCondSummary(id);
+    saveState();
   }
   if(e.target.classList.contains('short-rest-btn')){
     e.target.closest('.rest-menu')?.removeAttribute('open');
