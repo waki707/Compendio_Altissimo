@@ -737,6 +737,21 @@
   .spell-option.is-prepared .spell-prep-toggle{border-color:var(--accent);background:var(--accent);color:var(--ink);font-weight:700;}
   .spell-option.is-prepared details.spell{border:1px solid var(--card-border);border-left:3px solid var(--accent);box-shadow:none;border-radius:0 5px 5px 0;}
   .spell-option.is-prepared details.spell summary{color:inherit;}
+  .active-spells-launch{display:inline-block;margin:12px 0 2px;padding:0;border:0;background:transparent;color:var(--parchment-dim);font:italic 13px 'EB Garamond',serif;opacity:.72;cursor:pointer}
+  .active-spells-launch:hover{opacity:1;color:var(--accent)}
+  .active-spells-panel{margin:4px 0 12px;padding:10px 12px;border:1px solid var(--card-border);border-radius:6px;background:rgba(255,255,255,.018)}
+  .active-spells-panel[hidden],.active-spell-option[hidden],.active-spell-group[hidden]{display:none!important}
+  .active-spells-toolbar{display:flex;justify-content:flex-end;gap:12px;margin-bottom:8px}
+  .active-spells-action{padding:2px 0;border:0;background:transparent;color:var(--parchment-dim);font:12px 'JetBrains Mono',monospace;cursor:pointer}
+  .active-spell-option{display:flex;align-items:stretch;gap:6px;margin:6px 0}
+  .active-spell-option details.spell{flex:1;min-width:0;margin:0}
+  .active-spell-toggle{display:none;align-self:center;flex:0 0 22px;width:22px;height:22px;border:1px solid var(--card-border);border-radius:50%;background:transparent;color:var(--parchment-dim);cursor:pointer}
+  .active-spells-panel.editing .active-spell-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .active-spell-option.is-active details.spell{border:1px solid var(--accent);border-left:3px solid var(--accent);border-radius:0 5px 5px 0}
+  .active-spell-option.is-active details.spell summary{color:var(--accent)}
+  .active-spell-option.is-active .active-spell-toggle{border-color:var(--accent);background:var(--accent);color:var(--ink)}
+  .active-spells-empty{margin:4px 0;color:var(--parchment-dim);font:italic 13px 'EB Garamond',serif}
+  @media(max-width:520px){.active-spells-panel{padding:8px}.active-spell-option{gap:4px}}
   @media(max-width:520px){.spell-option{gap:4px}.spell-prep-toggle{flex-basis:21px;width:21px;height:21px}}
 
 
@@ -1543,6 +1558,22 @@ chars.forEach((c,i)=>{
             </div>
 ` : ''}`;
       });
+      const activeSpellOptions = groupsToRender.map(group=>{
+        const options=group.items.map(sp=>{
+          const key=encodeURIComponent(`${c.id}|${group.group}|${sp[0]}`);
+          const concentration=SPELL_META[sp[0]]?.[3]==='Sim';
+          return `<div class="active-spell-option" data-active-spell-key="${key}" data-concentration="${concentration?'true':'false'}">
+            <button type="button" class="active-spell-toggle" data-charid="${c.id}" data-active-spell-key="${key}" aria-label="Ativar magia">＋</button>
+            <details class="spell"><summary>${sp[0]}<span class="lvl">${spellSummary(sp)}</span></summary><p>${spellDescription(sp)}</p></details>
+          </div>`;
+        }).join('');
+        return `<div class="active-spell-group" data-active-spell-group="${group.group}"><div class="spell-group-title">${group.group}</div>${options}</div>`;
+      }).join('');
+      spellsHtml += `<button type="button" class="active-spells-launch" data-charid="${c.id}" aria-expanded="false">Magias ativadas</button>
+        <div class="active-spells-panel" id="active-spells-${c.id}" data-charid="${c.id}" hidden>
+          <div class="active-spells-toolbar"><button type="button" class="active-spells-action active-spells-edit" data-charid="${c.id}">Alterar magias</button><button type="button" class="active-spells-action active-spells-done" data-charid="${c.id}" hidden>Concluir</button></div>
+          <div class="active-spells-empty">Nenhuma magia ativada.</div>${activeSpellOptions}
+        </div>`;
       spellsHtml += `</div>`;
     });
   }
@@ -1903,11 +1934,12 @@ async function initializeCloudSave(){
 }
 
 let preparedSpellSelections = {};
+let activeSpellSelections = {};
 let wildShapeHpState = {};
 
 function saveState(){
   try{
-    const state = {hp:{}, wsHp:{}, beastHp:{}, wildShapeHp:{...wildShapeHpState}, tempHp:{}, summons:[], resUsed:[], condActive:[], activeWildshape:{}, activeTab:null, tabOrder:[...document.querySelectorAll('#tabs button[id^="tab-"]')].map(b=>b.id.replace('tab-','')), preparedSpells:preparedSpellSelections};
+    const state = {hp:{}, wsHp:{}, beastHp:{}, wildShapeHp:{...wildShapeHpState}, tempHp:{}, summons:[], resUsed:[], condActive:[], activeWildshape:{}, activeTab:null, tabOrder:[...document.querySelectorAll('#tabs button[id^="tab-"]')].map(b=>b.id.replace('tab-','')), preparedSpells:preparedSpellSelections, activeSpells:activeSpellSelections};
     document.querySelectorAll('.hp-input:not(.ws-hp-input):not(.summon-hp-input)').forEach(inp=>{
       state.hp[inp.dataset.id] = inp.dataset.current;
       if(Number(inp.dataset.tempHp)>0) state.tempHp[inp.dataset.id]=Number(inp.dataset.tempHp);
@@ -2146,6 +2178,7 @@ function loadState(overrideState=null){
     const summonRoot=document.getElementById('summon-groups-aethelflaed');
     if(summonRoot) summonRoot.replaceChildren();
     preparedSpellSelections = state.preparedSpells || {};
+    activeSpellSelections = state.activeSpells || {};
     wildShapeHpState = state.wildShapeHp || {};
     Object.entries(state.beastHp || {}).forEach(([charId,saved])=>{
       const beastInput=document.querySelector(`.ws-hp-input:not(.summon-hp-input)[data-charid="${charId}"]:not([data-form-key])`);
@@ -2240,6 +2273,7 @@ function loadState(overrideState=null){
   updateSummonStatus('aethelflaed');
      selectTab((state && state.activeTab) || 'berrian');
      document.querySelectorAll('.spell-prep-open').forEach(button=>applyPreparedSpellUI(button.dataset.charid, preparedSpellSelections[button.dataset.charid] || []));
+     document.querySelectorAll('.active-spells-panel').forEach(panel=>applyActiveSpellUI(panel.dataset.charid));
 }
 setupCharacterTabReordering();
 loadState();
@@ -2464,6 +2498,28 @@ function updateCondSummary(charId){
   if(summary){ summary.setAttribute('aria-label', label); summary.title = label; }
 }
 
+function applyActiveSpellUI(charId){
+  const panel=document.getElementById('active-spells-'+charId);
+  if(!panel)return;
+  const selected=new Set(activeSpellSelections[charId]||[]);
+  const editing=panel.classList.contains('editing');
+  let visible=0;
+  panel.querySelectorAll('.active-spell-option').forEach(option=>{
+    const active=selected.has(option.dataset.activeSpellKey);
+    option.classList.toggle('is-active',active);
+    const btn=option.querySelector('.active-spell-toggle');
+    if(btn){btn.textContent=active?'✓':'＋';btn.setAttribute('aria-label',active?'Desativar magia':'Ativar magia');}
+    option.hidden=!editing&&!active;
+    if(!option.hidden)visible++;
+  });
+  panel.querySelectorAll('.active-spell-group').forEach(group=>{
+    group.hidden=!group.querySelector('.active-spell-option:not([hidden])');
+  });
+  const empty=panel.querySelector('.active-spells-empty');
+  if(empty)empty.hidden=editing||visible>0;
+  panel.querySelector('.active-spells-edit').hidden=editing;
+  panel.querySelector('.active-spells-done').hidden=!editing;
+}
 function applyPreparedSpellUI(charId, selected){
   const chosen = new Set(selected || []);
   const block = document.getElementById('block-'+charId);
@@ -2535,6 +2591,29 @@ document.addEventListener('toggle', (e)=>{
 }, true);
 
 document.addEventListener('click', (e)=>{
+  const launch=e.target.closest('.active-spells-launch');
+  if(launch){const panel=document.getElementById('active-spells-'+launch.dataset.charid);if(panel){panel.hidden=!panel.hidden;launch.setAttribute('aria-expanded',String(!panel.hidden));applyActiveSpellUI(launch.dataset.charid);}return;}
+  const edit=e.target.closest('.active-spells-edit');
+  if(edit){const panel=document.getElementById('active-spells-'+edit.dataset.charid);if(panel){panel.classList.add('editing');applyActiveSpellUI(edit.dataset.charid);}return;}
+  const done=e.target.closest('.active-spells-done');
+  if(done){const panel=document.getElementById('active-spells-'+done.dataset.charid);if(panel){panel.classList.remove('editing');applyActiveSpellUI(done.dataset.charid);saveState();}return;}
+  const activeToggle=e.target.closest('.active-spell-toggle');
+  if(activeToggle){
+    const charId=activeToggle.dataset.charid,key=activeToggle.dataset.activeSpellKey;
+    const panel=document.getElementById('active-spells-'+charId);
+    const option=activeToggle.closest('.active-spell-option');
+    const selected=[...(activeSpellSelections[charId]||[])];
+    const idx=selected.indexOf(key);
+    if(idx>=0)selected.splice(idx,1);
+    else{
+      if(option?.dataset.concentration==='true'){
+        for(let i=selected.length-1;i>=0;i--){const old=panel.querySelector(`.active-spell-option[data-active-spell-key="${CSS.escape(selected[i])}"]`);if(old?.dataset.concentration==='true')selected.splice(i,1);}
+      }
+      selected.push(key);
+    }
+    if(selected.length)activeSpellSelections[charId]=selected;else delete activeSpellSelections[charId];
+    applyActiveSpellUI(charId);saveState();return;
+  }
   document.querySelectorAll('details.cond-details[open]').forEach(menu=>{ if(!menu.contains(e.target)) menu.removeAttribute('open'); });
   document.querySelectorAll('details.rest-menu[open]').forEach(menu=>{ if(!menu.contains(e.target)) menu.removeAttribute('open'); });
   const bonusLink=e.target.closest('.bonus-entry-link');
