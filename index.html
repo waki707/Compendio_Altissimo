@@ -361,11 +361,11 @@
   .hp-temp-fill{position:absolute;right:0;top:0;height:100%;pointer-events:none;z-index:3;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);transition:width .25s ease;background:#c99b35;}
   .hp-temp-row{display:flex;align-items:center;gap:0;width:100%;margin:0 0 8px;padding-top:2px;flex:0 0 100%;box-sizing:border-box;max-height:40px;opacity:1;overflow:hidden;transition:max-height 1.05s ease,opacity 1.05s ease,margin-bottom 1.05s ease,padding-top 1.05s ease;}
   .hp-temp-row.hp-temp-row-hiding{max-height:0;opacity:0;margin-bottom:0;padding-top:0;}
-  .hp-temp-tracker{position:relative;display:flex;align-items:center;gap:4px;width:100%;min-height:30px;font-size:15px;color:var(--parchment-dim);}
+  .hp-temp-tracker{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:30px;font-size:15px;color:var(--parchment-dim);}
   .hp-temp-tracker b{color:var(--parchment);font-weight:600;white-space:nowrap;font-size:15px;}
-  .hp-temp-value{position:absolute;top:50%;transform:translateY(-50%);display:block;box-sizing:border-box;width:36px;min-width:36px;padding:0;text-align:left;color:#d7ad4d;font-family:'EB Garamond',serif;font-size:15px;font-weight:400;line-height:normal;pointer-events:none;user-select:none;}
+  .hp-temp-value{position:static;transform:none;display:block;box-sizing:border-box;width:auto;min-width:18px;padding:0;text-align:left;color:#d7ad4d;font-family:'EB Garamond',serif;font-size:15px;font-weight:400;line-height:normal;flex:0 0 auto;pointer-events:none;user-select:none;}
   .hp-temp-max-spacer{display:inline-block;white-space:pre;visibility:hidden;font-family:'EB Garamond',serif;font-size:15px;pointer-events:none;user-select:none;}
-  .hp-temp-bar{position:absolute;top:50%;transform:translateY(-50%);height:8px;background:transparent;overflow:hidden;clip-path:none;margin:0;}
+  .hp-temp-bar{position:relative;top:auto;transform:none;height:8px;background:transparent;overflow:hidden;clip-path:none;margin:0 0 0 4px;flex:1 1 auto;min-width:36px;}
   .hp-temp-bar-fill{position:absolute;left:0;top:0;height:100%;background:#c99b35;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);transition:width 1.05s ease;}
   .hp-temp-row[hidden]{display:none!important;}
   .hp-temp-damage-preview{position:absolute;top:0;height:100%;pointer-events:none;z-index:2;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);background:#c99b35;filter:brightness(.42) saturate(.72);}
@@ -1903,21 +1903,25 @@ async function initializeCloudSave(){
 }
 
 let preparedSpellSelections = {};
+let wildShapeHpState = {};
 
 function saveState(){
   try{
-    const state = {hp:{}, wsHp:{}, tempHp:{}, summons:[], resUsed:[], condActive:[], activeWildshape:{}, activeTab:null, tabOrder:[...document.querySelectorAll('#tabs button[id^="tab-"]')].map(b=>b.id.replace('tab-','')), preparedSpells:preparedSpellSelections};
+    const state = {hp:{}, wsHp:{}, wildShapeHp:{...wildShapeHpState}, tempHp:{}, summons:[], resUsed:[], condActive:[], activeWildshape:{}, activeTab:null, tabOrder:[...document.querySelectorAll('#tabs button[id^="tab-"]')].map(b=>b.id.replace('tab-','')), preparedSpells:preparedSpellSelections};
     document.querySelectorAll('.hp-input:not(.ws-hp-input):not(.summon-hp-input)').forEach(inp=>{
       state.hp[inp.dataset.id] = inp.dataset.current;
       if(Number(inp.dataset.tempHp)>0) state.tempHp[inp.dataset.id]=Number(inp.dataset.tempHp);
     });
     document.querySelectorAll('.ws-hp-input:not(.summon-hp-input)[data-charid]').forEach(inp=>{
-           state.wsHp[inp.dataset.charid] = inp.dataset.current;
-           if(Number(inp.dataset.tempHp)>0) state.tempHp[inp.dataset.charid]=Number(inp.dataset.tempHp);
-         });
+      const formKey=inp.dataset.formKey || (inp.dataset.charid+':0');
+      const saved={hp:Number(inp.dataset.current),tempHp:Math.max(0,Number(inp.dataset.tempHp)||0)};
+      wildShapeHpState[formKey]=saved;
+      state.wildShapeHp[formKey]=saved;
+      state.wsHp[formKey]=saved.hp;
+    });
          document.querySelectorAll('.summon-group').forEach(group=>{
            const hpInput = group.querySelector('.summon-hp-input');
-           state.summons.push({beastIndex:Number(group.dataset.beastIndex), instanceNumber:Number(group.dataset.instanceNumber)||1, hp:hpInput ? hpInput.dataset.current : null});
+           state.summons.push({beastIndex:Number(group.dataset.beastIndex), instanceNumber:Number(group.dataset.instanceNumber)||1, hp:hpInput ? hpInput.dataset.current : null, tempHp:hpInput ? Math.max(0,Number(hpInput.dataset.tempHp)||0) : 0});
          });
     document.querySelectorAll('.res-dot.used').forEach(d=>{
       state.resUsed.push(`${d.dataset.charid}|${d.dataset.key}|${d.dataset.idx}`);
@@ -2138,6 +2142,7 @@ function loadState(overrideState=null){
     const summonRoot=document.getElementById('summon-groups-aethelflaed');
     if(summonRoot) summonRoot.replaceChildren();
     preparedSpellSelections = state.preparedSpells || {};
+    wildShapeHpState = state.wildShapeHp || {};
     Object.keys(state.hp || {}).forEach(id=>{
       const inp = document.querySelector(`.hp-input[data-id="${id}"]`);
       const c = chars.find(ch=>ch.id===id);
@@ -2153,7 +2158,7 @@ function loadState(overrideState=null){
     });
     (state.summons || []).forEach(saved=>{
        const index = Number(saved.beastIndex);
-       if(Number.isInteger(index) && summonBeasts[index]) addSummonGroup('aethelflaed', index, saved.hp, true, saved.instanceNumber);
+       if(Number.isInteger(index) && summonBeasts[index]) addSummonGroup('aethelflaed', index, saved.hp, true, saved.instanceNumber, saved.tempHp);
      });
      (state.resUsed || []).forEach(key=>{
       const [charid, rkey, idx] = key.split('|');
@@ -2176,19 +2181,22 @@ function loadState(overrideState=null){
         const pickerLabel=document.getElementById(`ws-picker-label-${charId}`);
         if(pickerLabel) pickerLabel.textContent=chars.find(ch=>ch.id===charId)?.wildShapes?.[idx]?.name || 'Criatura selecionada';
         renderWildShape(charId, idx);
-        const wsVal = state.wsHp && state.wsHp[charId];
-        if(wsVal !== undefined){
-          const wsInp = document.querySelector(`.ws-hp-input[data-charid="${charId}"]`);
-          if(wsInp){
-            const val = parseFloat(wsVal);
-            const max = parseFloat(wsInp.dataset.max);
-            wsInp.value = val;
-            wsInp.dataset.current = val;
-            wsInp.classList.toggle('over', val > max);
-            const pct = Math.max(0, Math.min(100, (val / max) * 100));
-            const bar = document.getElementById('wshpbar-'+charId);
-            if(bar){ bar.style.width = pct + '%'; updateHpBarAppearance(bar, pct); }
-          }
+        const wsInp = document.querySelector(`.ws-hp-input[data-charid="${charId}"]`);
+        const formKey=charId+':'+idx;
+        const savedForm=wildShapeHpState[formKey];
+        const legacyVal=state.wsHp && state.wsHp[charId];
+        const wsVal=savedForm ? savedForm.hp : (state.wsHp && state.wsHp[formKey]!==undefined ? state.wsHp[formKey] : legacyVal);
+        if(wsInp && wsVal!==undefined){
+          const val = parseFloat(wsVal);
+          const max = parseFloat(wsInp.dataset.max);
+          wsInp.value = val;
+          wsInp.dataset.current = val;
+          wsInp.classList.toggle('over', val > max);
+          const pct = Math.max(0, Math.min(100, (val / max) * 100));
+          const bar = document.getElementById('wshpbar-'+charId);
+          if(bar){ bar.style.width = pct + '%'; updateHpBarAppearance(bar, pct); }
+          const temp=savedForm ? savedForm.tempHp : (state.tempHp && state.tempHp[formKey] || 0);
+          if(Number(temp)>0){wsInp.dataset.tempHp=String(temp);updateTempHpOverlay(wsInp,temp);}
         }
       }
     });
@@ -2207,7 +2215,8 @@ function loadState(overrideState=null){
   }
   if(state && state.tempHp){
     Object.entries(state.tempHp).forEach(([id,temp])=>{
-      const input=document.querySelector(`.hp-input[data-id="${id}"],.ws-hp-input[data-charid="${id}"]`);
+      if(id.startsWith('ws-') || id.startsWith('summon-')) return;
+      const input=document.querySelector(`.hp-input[data-id="${id}"]:not(.ws-hp-input)`);
       if(input){input.dataset.tempHp=Number(temp)||0;updateTempHpOverlay(input,Number(temp)||0);}
     });
   }
@@ -2230,7 +2239,7 @@ recalcHits();
 
 
 
-function renderSummonCard(beast, groupId, index, savedHp){
+function renderSummonCard(beast, groupId, index, savedHp, savedTempHp=0){
   const cardId=`summon-${groupId}-${index}`;
      const currentHp = savedHp !== null && savedHp !== undefined && Number.isFinite(Number(savedHp)) ? Number(savedHp) : beast.hp;
      const abilitiesHtml = beast.abilities.map(a=>`
@@ -2255,7 +2264,7 @@ function renderSummonCard(beast, groupId, index, savedHp){
       <div class="hp-row ws-hp-row">
         <div class="hp-tracker">
           <b>PV</b>
-          <input type="text" class="hp-input ws-hp-input summon-hp-input" data-max="${beast.hp}" data-current="${currentHp}" data-bar-id="${cardId}-bar" value="${currentHp}" aria-label="Pontos de vida de ${beast.name} ${index+1}" placeholder="ex: -5">
+          <input type="text" class="hp-input ws-hp-input summon-hp-input" data-max="${beast.hp}" data-current="${currentHp}" data-temp-hp="${Number(savedTempHp)||0}" data-bar-id="${cardId}-bar" value="${currentHp}" aria-label="Pontos de vida de ${beast.name} ${index+1}" placeholder="ex: -5">
           <span>/ ${beast.hp}</span>
           <div class="hp-bar"><div class="hp-bar-fill" id="${cardId}-bar" style="width:100%; background:var(--c-aethelflaed)"></div></div>
         </div>
@@ -2307,7 +2316,7 @@ function updateSummonStatus(charId){
   status.textContent=groups.length ? `${groups.length}/${summonLimitFor(activeTier)} criaturas` : '';
 }
 
-function addSummonGroup(charId, beastIndex, savedHp, restoring=false, savedInstanceNumber=null){
+function addSummonGroup(charId, beastIndex, savedHp, restoring=false, savedInstanceNumber=null, savedTempHp=0){
   const species=document.getElementById(`summon-species-${charId}`);
   if(!Number.isInteger(beastIndex) && (!species || species.value==='')) return false;
   const selectedIndex=Number.isInteger(beastIndex) ? beastIndex : Number(species.value);
@@ -2340,7 +2349,7 @@ function addSummonGroup(charId, beastIndex, savedHp, restoring=false, savedInsta
   const sameSpecies=existing.filter(group=>Number(group.dataset.beastIndex)===selectedIndex);
   const nextInstance=savedInstanceNumber!=null && Number.isFinite(Number(savedInstanceNumber)) ? Number(savedInstanceNumber) : sameSpecies.reduce((max,group)=>Math.max(max,Number(group.dataset.instanceNumber)||0),0)+1;
   const groupId=`${Date.now()}-${Math.floor(Math.random()*100000)}`;
-  const card=renderSummonCard(beast,groupId,nextInstance-1,savedHp);
+  const card=renderSummonCard(beast,groupId,nextInstance-1,savedHp,savedTempHp);
   const group=document.createElement('div');
   group.className='summon-group';
   group.dataset.groupId=groupId;
@@ -2350,12 +2359,21 @@ function addSummonGroup(charId, beastIndex, savedHp, restoring=false, savedInsta
   group.innerHTML=`<div class="summon-group-head"><div><b>${beast.name}</b><span class="summon-group-meta">ND ${beast.cr} · ${beast.env}</span></div><button type="button" class="summon-remove" data-group-id="${groupId}" aria-label="Remover ${beast.name}">Remover</button></div><div class="summon-cards">${card}</div>`;
   ndSection.querySelector('.summon-nd-groups').appendChild(group);
   recalcHits();
+  const summonInput=group.querySelector('.summon-hp-input');
+  if(summonInput && Number(savedTempHp)>0){summonInput.dataset.tempHp=String(Number(savedTempHp));updateTempHpOverlay(summonInput,Number(savedTempHp));}
   updateSummonStatus(charId);
   if(!restoring) saveState();
   return true;
 }
 
 function renderWildShape(charId, idx){
+  const previousInput=document.querySelector(`#ws-active-${charId} .ws-hp-input:not(.summon-hp-input)`);
+  if(previousInput){
+    const previousKey=previousInput.dataset.formKey || (charId+':'+(previousInput.dataset.formIndex||0));
+    wildShapeHpState[previousKey]={hp:Number(previousInput.dataset.current),tempHp:Math.max(0,Number(previousInput.dataset.tempHp)||0)};
+  }
+  const formKey=charId+':'+idx;
+  const savedForm=wildShapeHpState[formKey] || {};
   const c = chars.find(ch=>ch.id===charId);
   const w = c.wildShapes[idx];
   const actionsHtml = w.actions.map(a=>{
@@ -2393,7 +2411,7 @@ function renderWildShape(charId, idx){
       <div class="hp-row ws-hp-row">
         <div class="hp-tracker">
           <b>PV</b>
-          <input type="text" class="hp-input ws-hp-input" data-charid="${charId}" data-max="${w.hp}" data-current="${w.hp}" value="${w.hp}" placeholder="ex: -5">
+          <input type="text" class="hp-input ws-hp-input" data-charid="${charId}" data-form-index="${idx}" data-form-key="${formKey}" data-max="${w.hp}" data-current="${savedForm.hp!==undefined?savedForm.hp:w.hp}" data-temp-hp="${savedForm.tempHp||0}" value="${savedForm.hp!==undefined?savedForm.hp:w.hp}" placeholder="ex: -5">
           <span>/ ${w.hp}</span>
           <div class="hp-bar"><div class="hp-bar-fill" id="wshpbar-${charId}" style="width:100%; background:var(--accent)"></div></div>
         </div>
@@ -2410,6 +2428,8 @@ function renderWildShape(charId, idx){
       ${traitsHtml ? `<div class="section-title" style="margin-top:14px;">Traços da Forma</div>${traitsHtml}` : ''}
     </div>
   `;
+  const renderedInput=document.querySelector(`#ws-active-${charId} .ws-hp-input:not(.summon-hp-input)`);
+  if(renderedInput && Number(savedForm.tempHp)>0) updateTempHpOverlay(renderedInput,savedForm.tempHp);
   recalcHits();
 }
 
@@ -2657,8 +2677,8 @@ document.addEventListener('click', (e)=>{
 });
 
 function tempHpKey(input){
-  if(input.classList.contains('ws-hp-input')) return 'ws-'+input.dataset.charid;
-  if(input.classList.contains('summon-hp-input')) return 'summon-'+(input.dataset.barId||input.dataset.id||Math.random().toString(36).slice(2));
+  if(input.classList.contains('summon-hp-input')) return 'summon-'+(input.dataset.barId||input.dataset.id);
+  if(input.classList.contains('ws-hp-input')) return 'ws-'+(input.dataset.formKey || (input.dataset.charid+':'+(input.dataset.formIndex||0)));
   return input.dataset.id;
 }
 function syncTempHpGeometry(input,tempRow){
@@ -2671,22 +2691,12 @@ function syncTempHpGeometry(input,tempRow){
   if(!mainTracker||!tempTracker||!mainBar||!tempValue||!tempBar||!maxSpan)return;
   const trackerRect=tempTracker.getBoundingClientRect();
   const barRect=mainBar.getBoundingClientRect();
-  tempBar.style.left=(barRect.left-trackerRect.left)+'px';
-  // A barra temporária usa uma escala própria: seu comprimento total é
-  // ligeiramente menor que a barra normal, e 15 PV já a preenchem por completo.
-  tempBar.style.width=(barRect.width*0.94)+'px';
-  // Posiciona o valor no início dos algarismos do PV máximo, depois de "/ ".
-  let numberLeft=maxSpan.getBoundingClientRect().left;
-  const textNode=maxSpan.firstChild;
-  if(textNode&&textNode.nodeType===Node.TEXT_NODE&&textNode.length>=2){
-    const range=document.createRange();
-    range.setStart(textNode,2);
-    range.setEnd(textNode,2);
-    numberLeft=range.getBoundingClientRect().left;
-  }else{
-    numberLeft+=maxSpan.getBoundingClientRect().width;
-  }
-  tempValue.style.left=(numberLeft-trackerRect.left)+'px';
+  // A linha temporária segue seu próprio fluxo: rótulo, valor e barra.
+  // Assim o número nunca fica sobre o texto, mesmo em fichas estreitas.
+  tempValue.style.position='static';
+  tempValue.style.left='';
+  tempBar.style.left='';
+  tempBar.style.width=Math.max(36,Math.min(barRect.width*0.94,trackerRect.width-tempBar.offsetLeft-4))+'px';
 }
 function ensureTempHpRow(input){
   const row=input.closest('.hp-row');
@@ -2896,6 +2906,10 @@ function resolveHpInput(input){
       updateHpBarAppearance(bar,pct);
     }
     clearTempDamagePreview(input);
+  }
+  if(isWs && !isSummon){
+    const formKey=input.dataset.formKey || (id+':'+(input.dataset.formIndex||0));
+    wildShapeHpState[formKey]={hp:Number(result),tempHp:Number(temp)||0};
   }
   updateTempHpOverlay(input,temp);
   saveState();
